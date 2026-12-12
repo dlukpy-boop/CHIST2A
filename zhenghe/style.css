@@ -1,0 +1,39 @@
+*{box-sizing:border-box}body{margin:0;background:#051115;color:#faefd5;height:100dvh;display:grid;place-items:center;font-family:serif}main{width:min(100vw,177.77778dvh);aspect-ratio:16/9;container-type:inline-size;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#20444a,#0b272e 65%,#081d24)}
+article,header,nav,aside,#layers>*{position:absolute}header{top:6%;left:5%;letter-spacing:.2em;color:#dfc699;font:1.35cqw sans-serif}article{inset:0;display:grid;align-content:center;justify-items:center;pointer-events:none}small{font-size:1.45cqw;color:#e3c696;letter-spacing:.28em}small:before,small:after{content:'';display:inline-block;width:6cqw;height:1px;background:#b49c72;margin:0 2cqw;vertical-align:middle}
+h1{font-size:7.3cqw;letter-spacing:.15em;margin:1.5cqw 0 0 .15em;font-weight:500}p{font:1.4cqw sans-serif;color:#c5d5d3;letter-spacing:.08em;margin:1cqw 0 3cqw}
+button{pointer-events:auto;background:none;border:none;color:inherit;cursor:pointer;font:1.35cqw serif;padding:1cqw}#advance{background:#ebd2a4;color:#142c31;padding:1cqw 3cqw;letter-spacing:.12em;font-size:1.65cqw}#advance:hover{background:#fff1ce}
+nav,#track{display:flex;justify-content:space-between;align-items:center}nav{bottom:4%;left:4%;right:4%}#track{width:86%}#track button{border-top:1px solid #ffffff40;color:#bacbca;flex:auto}#track button[aria-current=true],#track button:hover{border-color:#e4b974;color:#f6d29a}nav>button{font-size:2cqw}button:disabled{opacity:.3;cursor:default}
+#layers>*{inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s;pointer-events:none;border:0}
+#layers>.active,#layers>.playing{opacity:1;pointer-events:auto}
+#layers>.playing{z-index:10;transition:none}
+#layers #intro,#layers #voyage{z-index:10;transition-duration:.25s}
+#layers .playing.playing.playing{transition-duration:0s}
+#layers #title,#layers #thorn{inset:10% auto auto 5%;width:40%;height:45%;object-fit:contain;z-index:1}
+#layers #map{inset:4% 5% 12%;width:90%;height:84%;z-index:1}
+.dim{filter:brightness(.5)}
+aside{top:55%;left:5%;max-width:38%;background:#071819cf;padding:2cqw;font-size:2cqw;z-index:2}
+body:not(.draft) :is(header,small,h1,p,#track){display:none}
+body:not(.draft) article{align-content:end;padding-bottom:4%;z-index:2}
+body:not(.draft) nav{z-index:2;pointer-events:none}
+body:not(.draft):has(#fleet.active) :is(article,nav){display:none}
+.draft article{background:#071e24cf;z-index:2}
+.draft header,.draft nav{z-index:3}
+#layers>:is(#cover,#gate,#court,#ocean,#fleet):not(.active){transition:opacity 0s 1s}
+#layers>:is(#cover,#gate,#court,#ocean,#fleet).active{z-index:1}
+#layers #map,#layers #title,#layers #thorn{z-index:2}
+#layers #title{width:53%;height:auto;inset:auto 2% 13% auto;filter:drop-shadow(0 .45cqw .38cqw #07182099)}
+#layers #thorn{inset:23% auto auto 4%;width:29%;height:34%;filter:drop-shadow(0 .4cqw .4cqw #30130c99);transition:opacity .4s}
+#layers #map{width:91%;height:77.2%;inset:5% auto auto 4.5%;outline:2px solid #e7c995;box-shadow:0 1cqw 3cqw #03151888;transition:opacity .45s}
+aside{top:auto;bottom:17%;left:5%;width:39%;max-width:39%;padding:1.55cqw 2cqw;line-height:1.55;background:#112629ed;border-left:.38cqw solid #e9b86c;font-size:1.72cqw;text-align:justify;box-shadow:0 .45cqw 2cqw #11080050}
+aside b{display:block;color:#ffda8d;font-size:2.24cqw;margin-bottom:.3em;letter-spacing:.1em}
+aside div+div{margin-top:.45em}
+#advance,nav>button{color:#ffe7b5;background:#0d2829ed;border:1px solid #e4be7c;box-shadow:0 .22cqw .6cqw #03121066;line-height:1.2;padding:.85cqw 1.65cqw}
+#advance:hover,nav>button:hover{background:#8c301d;color:#fff4d8}
+nav>button{font-size:1.65cqw;padding:.85cqw 1.1cqw}
+body[data-scene="0"] article{padding-left:43%}
+body[data-scene="0"] nav,#next{display:none}
+body[data-scene="0"] #advance{background:#922f1a;padding:.92cqw 3cqw}
+body[data-scene="0"] #advance:hover{background:#67200f}
+.landing #layers>:is(#gate,#ocean).active{transition:none}
+#layers #intro.playing,#layers #voyage.playing{transition:none}
+body:not([data-scene]) main{visibility:hidden}
