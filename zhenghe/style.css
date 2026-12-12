@@ -37,3 +37,11 @@ body[data-scene="0"] #advance:hover{background:#67200f}
 .landing #layers>:is(#gate,#ocean).active{transition:none}
 #layers #intro.playing,#layers #voyage.playing{transition:none}
 body:not([data-scene]) main{visibility:hidden}
+#layers #hull,#layers #compass{inset:5% auto auto 5%;width:32%;height:34%;object-fit:contain;filter:drop-shadow(0 .6cqw .6cqw #35140488);z-index:2;transition:opacity .45s}
+#status{position:absolute;z-index:20;background:#0d2829ed;color:#ffe7b5;left:50%;bottom:4%;transform:translateX(-50%);border:1px solid #e4be7c;font-size:1.55cqw}
+#replay{position:absolute;right:0;font-size:1.28cqw}
+body.loading :is(article,nav){visibility:hidden}
+body:not([data-scene]) main{visibility:visible}
+body:not([data-scene]) :is(article,nav){visibility:hidden}
+aside:not([hidden]){animation:appear .38s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(.7cqw)}}

@@ -1,20 +1,26 @@
 const $=s=>document.querySelector(s), media={}, pending={}
 let index=0,busy=false
 const backgrounds=['cover','gate','court','ocean','fleet']
-const assets=[['cover','title','intro'],['gate'],['court','thorn','voyage'],['ocean','map'],['fleet']]
+const assets=[['cover','title','intro'],['gate'],['court','thorn','voyage','hull','compass'],['ocean','map'],['fleet']]
 async function prepare(key){
  const frame=key in originals, path=frame?originals[key]:'assets/'+files[key]
  try{
- if(!(await fetch(path,{method:'HEAD',signal:AbortSignal.timeout(6000)})).ok)return
+
  const video=path.endsWith('.mp4')
  const el=document.createElement(frame?'iframe':video?'video':'img')
  el.id=key
  if(video){el.playsInline=true;el.preload='auto';el.loop=el.muted=key==='ocean'}
  el.title=key==='fleet'?scenes[4]:key==='map'?'航海地圖':files[key]
+ if(video){
+  el.src=path+'?stream=2'
+  $('#layers').append(el)
+  media[key]=el
+  return el
+ }
  const ok=new Promise(resolve=>{
  el[video?'onloadeddata':'onload']=()=>resolve(true)
  el.onerror=()=>resolve(false)
- setTimeout(()=>resolve(false),15000)
+ setTimeout(()=>resolve(false),60000)
  })
  el.src=path
  $('#layers').append(el)
@@ -48,11 +54,12 @@ function render(){
  el.classList.toggle('active',key===bg||key===detail||key==='title'&&!n)
  el.inert=!el.classList.contains('active')
  }
- if(n===3&&media.ocean?.paused)media.ocean?.play().catch(()=>{})
+ $('#replay').hidden=!(index===1||index===13)
  $('#ocean')?.classList.toggle('dim',detail==='map')
  $('aside').hidden=!copy
  document.body.dataset.scene=n
  $('aside').replaceChildren()
+ $('aside').getAnimations().forEach(a=>{a.cancel();a.play()})
  copy?.forEach((line,i)=>{
   const t=document.createElement(i?'div':'b');t.textContent=line;$('aside').append(t)
  })
@@ -67,32 +74,74 @@ function render(){
  ;[...$('#track').children].forEach((b,i)=>b.setAttribute('aria-current',i===n))
 }
 const played=new Set()
-async function go(to,linear=false){
+const statusButton=$('#status')
+let retry=null
+async function start(v){
+ if(v.error)v.load()
+ try{await v.play()}catch(err){
+  if(err.name!=='NotAllowedError')throw err
+  v.muted=true
+  await v.play()
+ }
+}
+async function transition(v,clip){
+ v.currentTime=0
+ const ended=new Promise((resolve,reject)=>{
+  v.onended=resolve
+  v.onerror=()=>reject(Error('video'))
+  v.onwaiting=()=>{statusButton.hidden=false}
+  v.onplaying=()=>{statusButton.hidden=true;v.classList.add('playing')}
+  v.onpause=()=>{if(!v.ended)reject(Error('paused'))}
+ })
+ try{
+  await Promise.all([start(v),ended])
+  played.add(clip)
+ }finally{
+  v.onended=v.onpause=v.onwaiting=v.onplaying=v.onerror=null
+ }
+}
+async function go(to,linear=false,replay=false){
  if(busy||to<0||to>=steps.length)return
  busy=true
- const n=steps[to][0], clip=linear&&to===index+1&&n!==steps[index][0]?({1:'intro',3:'voyage'})[n]:null
- const ready=Promise.all([backgrounds[n],steps[to][1],n===0?'title':null].filter(Boolean).map(load))
- const v=clip&&!played.has(clip)&&await load(clip)
- if(v){
- v.currentTime=0
- await new Promise(done=>{
- const timer=setTimeout(done,8000)
- v.onplaying=()=>{clearTimeout(timer);setTimeout(done,15000);v.classList.add('playing')}
- v.onended=()=>{played.add(clip);done()};v.onerror=done
- v.play().catch(done)
- })
- v.onplaying=null
- v.pause()
+ retry=null
+ document.body.classList.add('loading')
+ const n=steps[to][0], clip=replay||linear&&to===index+1&&n!==steps[index][0]?({1:'intro',3:'voyage'})[n]:null
+ const needs=[backgrounds[n],steps[to][1],n===0?'title':null].filter(Boolean)
+ const ready=Promise.all(needs.map(load))
+ const v=clip&&(replay||!played.has(clip))?await load(clip):null
+ statusButton.textContent=v?'過場載入中…':'畫面載入中…'
+ statusButton.hidden=true
+ const timer=setTimeout(()=>{if(!v||v.paused||v.readyState<3)statusButton.hidden=false},450)
+ try{
+  if(v)await transition(v,clip)
+  if(v)statusButton.textContent='畫面載入中…'
+  const loaded=await ready
+  if(loaded.some(x=>!x)){
+   needs.forEach(k=>{if(!media[k])delete pending[k]})
+   throw Error('asset')
+  }
+  if(n===3&&media.ocean.paused)await start(media.ocean)
+  document.body.classList.toggle('landing',!!v)
+  index=to
+  render()
+  statusButton.hidden=true
+ }catch(err){
+  console.warn(err)
+  retry=()=>go(to,linear,replay)
+  statusButton.textContent='載入未完成，點此重試'
+  statusButton.hidden=false
+ }finally{
+  clearTimeout(timer)
+  if(v)requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.remove('playing')))
+  document.body.classList.toggle('loading',!!retry)
+  busy=false
  }
- await ready
- document.body.classList.toggle("landing",!!v)
- index=to
- render()
- if(v)requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.remove('playing')))
- busy=false
 }
+statusButton.onclick=()=>retry?.()
+$('#replay').onclick=()=>go(index,false,true)
 function keys(e){
  if(e.defaultPrevented||e.repeat)return
+ if(retry&&e.key==='ArrowRight'){retry();return}
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1),true)}
 }
 document.addEventListener('keydown',keys)
