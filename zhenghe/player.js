@@ -54,7 +54,7 @@ function render(){
  el.classList.toggle('active',key===bg||key===detail||key==='title'&&!n)
  el.inert=!el.classList.contains('active')
  }
- $('#replay').hidden=!(index===1||index===13)
+ $('#replay').hidden=!(index===1||index===sea)
  $('#ocean')?.classList.toggle('dim',detail==='map')
  $('aside').hidden=!copy
  document.body.dataset.scene=n
@@ -69,6 +69,7 @@ function render(){
  $('h1').textContent=detail==='thorn'?'心中之刺':detail==='map'?'航海地圖':n?scenes[n]:'鄭和下西洋'
  $('p').textContent=missing?['待接入確認版封面、標題及過場影片','待接入宮門定格畫面',detail?'待接入標題及原教材講解':'待接入朝堂背景及過場影片',detail?'待接入第一版地圖及航線互動':'待接入海面循環影片','待接入已確認的第五幕原始專案'][n]:''
  $('#advance').textContent=(steps[index][3]||'')+'　→'
+ controls()
  $('#back').disabled=!index
  $('#next').disabled=index===steps.length-1
  ;[...$('#track').children].forEach((b,i)=>b.setAttribute('aria-current',i===n))
@@ -113,7 +114,13 @@ async function go(to,linear=false,replay=false){
  statusButton.hidden=true
  const timer=setTimeout(()=>{if(!v||v.paused||v.readyState<3)statusButton.hidden=false},450)
  try{
-  if(v)await transition(v,clip)
+  if(v){
+   if(clip==='voyage'){
+    document.body.classList.add('departing')
+    await new Promise(resolve=>setTimeout(resolve,500))
+   }
+   await transition(v,clip)
+  }
   if(v)statusButton.textContent='畫面載入中…'
   const loaded=await ready
   if(loaded.some(x=>!x)){
@@ -122,6 +129,7 @@ async function go(to,linear=false,replay=false){
   }
   if(n===3&&media.ocean.paused)await start(media.ocean)
   document.body.classList.toggle('landing',!!v)
+  document.body.classList.toggle('entering',index===1&&to===2)
   index=to
   render()
   statusButton.hidden=true
@@ -131,6 +139,7 @@ async function go(to,linear=false,replay=false){
   statusButton.textContent='載入未完成，點此重試'
   statusButton.hidden=false
  }finally{
+  document.body.classList.remove('departing')
   clearTimeout(timer)
   if(v)requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.remove('playing')))
   document.body.classList.toggle('loading',!!retry)
@@ -139,20 +148,101 @@ async function go(to,linear=false,replay=false){
 }
 statusButton.onclick=()=>retry?.()
 $('#replay').onclick=()=>go(index,false,true)
+const complete=new Set(),trail=[]
+const objects=[...document.querySelectorAll('#objects button')]
+const extra=$('#supplement')
+let scaleStep=-1
+const scaleNotes=[
+ ['船隊陣容','各次船隊最少60餘艘，最多200餘艘。每次二至三萬人，隨行軍民近三萬人。'],
+ ['主艦與護航','主艦寶船約四十至六十艘，另有戰船、運輸船、糧船等百多艘，配備精良。'],
+ ['飛燕式陣形　·　出版社示意','中央為大型紅帆寶船，外圍由不同大小的船隻分層護航，另有小型船隊列。陣形移動靈活，各船協作保護主艦。此為重構示意，並非確證的歷史配置。']
+]
+function describe(lines){
+ const a=$('aside')
+ a.replaceChildren()
+ a.hidden=!lines
+ lines?.forEach((line,i)=>{
+  const t=document.createElement(i?'div':'b');t.textContent=line;a.append(t)
+ })
+}
+function showScale(i){
+ scaleStep=i
+ describe(scaleNotes[i])
+ $('#scale').textContent=['船隊規模','查看編組','飛燕式','返回船隊'][i+1]
+}
+function bindFleet(){
+ const w=media.fleet.contentWindow,d=w.document
+ const update=()=>{
+  const focused=d.querySelector('main').classList.contains('focus')
+  $('#scale').hidden=$('#fleetBack').hidden=focused||index!==fleetIndex
+  if(focused&&index===fleetIndex){
+   showScale(-1)
+   if(d.querySelector('h2').textContent==='寶船')
+    d.querySelector('aside p').textContent='主艦，作戰能力強，主要供明朝官員及外國使節乘坐。據課堂簡報，長約146米、寬約50米。'
+  }
+ }
+ new MutationObserver(update).observe(d.querySelector('main'),{attributes:true,attributeFilter:['class']})
+}
+function choose(i){visit(starts[i])}
+objects.forEach((b,i)=>b.onclick=()=>choose(i))
+function visit(to){
+ if(busy)return
+ trail.push(index)
+ go(to,true)
+}
+function advance(){
+ if(busy)return
+ if(index===hall){
+  const first=objects.findIndex((_,i)=>!complete.has(i))
+  return first===-1?visit(mandate):choose(first)
+ }
+ const end=topics.findIndex(t=>t.at(-1)===steps[index])
+ if(end>=0){complete.add(end);return visit(hall)}
+ if(index===fleetIndex)return showScale(scaleStep===2?-1:scaleStep+1)
+ visit(index+1)
+}
+function back(){
+ if(busy)return
+ if(index===fleetIndex&&scaleStep>=0)return showScale(scaleStep-1)
+ if(trail.length)go(trail.pop())
+}
+$('#fleetBack').onclick=back
+$('#scale').onclick=advance
+function controls(){
+ const inHall=index===hall
+ $('#objects').hidden=!inHall
+ objects.forEach((b,i)=>b.classList.toggle('done',complete.has(i)))
+ $('#objects span').textContent=complete.size===3?'三項背景已講解完畢　·　可點選物件重溫':'點選明成祖、地圖或寶船模型　　'+complete.size+' / 3'
+ $('#advance').hidden=inHall&&complete.size!==3
+ if(inHall)$('#advance').textContent='聽旨　→'
+ document.body.classList.toggle('cutaway',index===starts[2]+2)
+ if(media.hull)media.hull.onclick=advance
+ extra.hidden=index!==starts[1]
+ extra.textContent='宋代海外交通圖例'
+ extra.onclick=()=>{
+  const open=extra.textContent==='返回講解'
+  describe(open?steps[index][2]:['宋代海外交通路線略圖','圖例　都城、市舶司、海外貿易路線。港口貿易貨物有絲、茶等。','南宋、臨安、明州、泉州、廣州、高麗、日本、占城、真臘、蒲甘、三佛齊、爪哇島、渤泥、天竺、大食、非洲、亞洲、大洋洲、南海、東海、渤海、黃河、長江。'])
+  extra.textContent=open?'宋代海外交通圖例':'返回講解'
+ }
+ $('#fleetBack').hidden=$('#scale').hidden=index!==fleetIndex
+ if(index===fleetIndex){
+  showScale(-1)
+  if(!media.fleet.dataset.bound){bindFleet();media.fleet.dataset.bound=1}
+ }
+}
+
 function keys(e){
- if(e.defaultPrevented||e.repeat)return
+ if(e.defaultPrevented||e.repeat||busy)return
  if(retry&&e.key==='ArrowRight'){retry();return}
- if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1),true)}
+ if(index===fleetIndex&&media.fleet.contentDocument.querySelector('main.focus')){
+  if(['ArrowLeft','Escape'].includes(e.key))media.fleet.contentDocument.querySelector('button').click()
+  return
+ }
+ if(index===hall&&['1','2','3'].includes(e.key))return choose(+e.key-1)
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.key==='ArrowRight'?advance():back()}
 }
 document.addEventListener('keydown',keys)
-scenes.forEach((s,i)=>{
- const b=document.createElement('button')
- b.textContent='0'+(i+1)+'　'+s
- b.onclick=()=>go(steps.findIndex(([n])=>n===i))
- $('#track').append(b)
-})
-$('#back').onclick=()=>go(index-1)
-$('#next').onclick=()=>go(index+1,true)
-$('#advance').onclick=()=>index===steps.length-1?go(0):go(index+1,true)
+$('#back').onclick=back
+$('#advance').onclick=advance
 preload(0)
 go(0)
