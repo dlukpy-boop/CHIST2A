@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鄭和下西洋 ｜ 船隊陣容</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071e24;display:grid;place-items:center;height:100dvh;font-family:"Songti TC","Noto Serif TC","Noto Serif CJK TC",serif;font-weight:bold;color:#fff0c8}
+main{width:min(100vw,177.7778dvh);aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size}
+canvas,#camera{position:absolute;width:100%;height:100%;transform-origin:0 0}
+#camera{transition:transform 1.35s cubic-bezier(.45,0,.16,1)}
+header,footer,aside,#tag{position:absolute;pointer-events:none;transition:opacity .35s}
+header{inset:0 0 auto;padding:2.8cqw 4%;background:linear-gradient(#02263199,transparent);text-shadow:0 2px 6px #003443}
+small{letter-spacing:.35em;font-size:1.25cqw}h1{margin:.2em 0;font-size:3.75cqw;letter-spacing:.15em;line-height:1.22}
+i{display:inline-block;background:#a53920;border:1px solid #ffde99;font: bold 1.1cqw serif;padding:.18em .3em;letter-spacing:0;vertical-align:middle;writing-mode:vertical-rl}
+footer{bottom:0;width:100%;padding:4% 4% 1.6%;background:linear-gradient(transparent,#03262de8);font-size:1.08cqw;display:flex;justify-content:space-between;align-items:center;letter-spacing:.07em}
+strong{font-size:1.35cqw}#tag,button{background:#103940;color:#ffebba;border:1px solid #e9bd72;padding:.45em 1em;font:inherit;font-size:1.4cqw;letter-spacing:.12em}
+#tag{transform:translate(-50%,-120%);opacity:0}
+aside{width:30%;top:26%;background:linear-gradient(120deg,#ffebba,#ebc78c);color:#30261a;padding:2.65%;outline:1px solid #986839;outline-offset:-.6cqw;box-shadow:0 .7cqw 3cqw #10222766;opacity:0}
+aside small{color:#933820}h2{font-size:3.4cqw;margin:.12em 0;letter-spacing:.15em;border-bottom:1px solid #a98250;padding-bottom:.2em}p{font-size:1.55cqw;line-height:1.8;min-height:5.6cqw}
+button{cursor:pointer}button:hover{background:#8b321d}
+.focus header,.focus strong{opacity:0}.focus aside{opacity:1;transition-delay:.76s;pointer-events:auto}
+</style>
+<main><div id="camera"><canvas width="1920" height="1080" aria-label="選擇船隻查看介紹"></canvas></div>
+<header><small>鄭和下西洋</small><h1>船隊陣容 <i>大明</i></h1></header>
+<footer><strong>◇　點選船隻，探索各船職責</strong>船隻比例為美術復原示意，並非確證的歷史尺寸。</footer>
+<div id="tag"></div><aside inert><small></small><h2></h2><p></p><button>←　返回船隊</button></aside></main>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),c=$('canvas'),ctx=c.getContext('2d'),card=$('aside'),tag=$('#tag')
+const pics=Array.from({length:6},(_,i)=>{let a=new Image;a.src=i+'.png';return a})
+// 圖檔、船名、說明、相對長度、中心及水線位置、可見邊界
+const ships=[
+[3,'糧船','運載糧食。',.63,.156,.704,81,12,1386,983],
+[4,'馬船','運輸軍需物資。',.83,.817,.694,84,21,1767,757],
+[5,'寶船','船隊中最重要的船隻，主要供明朝官員及外國使節乘坐。',1,.474,.867,52,4,1415,991],
+[2,'座船','負責護航及作戰。',.54,.204,.909,43,2,1715,878],
+[1,'戰船','負責軍事作戰及保護船隊。',.41,.806,.925,102,12,1566,869]
+].map(([id,name,info,r,x,y,l,u,w,h])=>({id,name,info,x:x*1920,y:y*1080,w:r*768,h:r*768*h/w,l,u,scale:r*768/w}))
+let active,hover,prev=0
+const sea=document.createElement('canvas');sea.width=1920;sea.height=1080
+const water=sea.getContext('2d')
+function frame(ms){
+ requestAnimationFrame(frame)
+ if(ms-prev<30)return
+ let dt=(ms-prev)/1000,t=ms/1000;prev=ms
+ water.drawImage(pics[0],0,0,1920,1080)
+ for(let y=637;y<1080;y+=2){
+ let d=(y-637)/443,dx=d*(9*Math.sin(y*.033-t*1.2)+5*Math.sin(y*.062+t*.78)),dy=d*(3*Math.sin(y*.027-t*1.01)+1.7*Math.cos(y*.07+t))
+ water.drawImage(pics[0],(12*d-dx)*.86,(y+dy)*941/1080,1672-21*d,1.95,0,y,1920,2)
+ }
+ ctx.drawImage(sea,0,0)
+ for(let s of ships){
+ let {x,y,w,h,id}=s,q=t*(.86+.085*id)+id*2.4
+ s.fade+=(+(!!active&&active!==s)-s.fade)*Math.min(1,dt*4)
+ s.glow+=(+(hover===s)-s.glow)*Math.min(1,dt*9)
+ ctx.save();ctx.globalAlpha=1-s.fade
+ ctx.translate(x+Math.sin(q*.67)*3,y+Math.sin(q)*4+2*Math.sin(q*1.63))
+ ctx.rotate(.011*Math.sin(q*.82)+.004*Math.sin(q*1.37))
+ let k=s.scale*(1+.026*s.glow)
+ ctx.scale(k,k);ctx.translate(-w/2/k*(1+.026*s.glow)-s.l,-h/s.scale-s.u)
+ s.inv=ctx.getTransform().inverse()
+ if(s.glow>.05){ctx.shadowColor='#ffdf86';ctx.shadowBlur=s.glow*17}
+ ctx.drawImage(pics[id],0,0);ctx.restore()
+ // 海面遮擋與碎浪
+ ctx.save();ctx.globalAlpha=1-s.fade;ctx.beginPath()
+ for(let j=-.51;j<=.51;j+=.003){
+ let a=j*w,b=y-h*.042+Math.sin(a*.047+t*1.35)*3+Math.cos(a*.093-t)*2+Math.sin(a*.43+t*2)*1.6
+ ctx.lineTo(x+a,b)
+ }
+ ctx.lineTo(x+w*.51,y+25);ctx.lineTo(x-w*.51,y+25);ctx.closePath();ctx.clip()
+ ctx.drawImage(sea,0,0)
+ for(let j=0;j<310;j++){
+ let a=Math.sin(j*731.21)*w*.43,b=y-h*.042+Math.sin(a*.047+t*1.35)*3+Math.cos(a*.093-t)*2+5*Math.sin(j*34+t)
+ ctx.fillStyle='rgba(255,222,161,'+(.39+.32*Math.sin(j+t*1.8))+')'
+ ctx.fillRect(x+a,b,2+j%11,1+j%3)
+ }ctx.restore()
+ }
+}
+// 後續拉高鏡頭及飛燕陣形可獨立調用此函式
+function cameraTo(z,x,y){$('#camera').style.transform='translate('+x*100+'%,'+y*100+'%) scale('+z+')'}
+function select(s){
+ active=s;hover=null;tag.style.opacity=0;c.style.cursor='default'
+ main.classList.toggle('focus',!!s);card.inert=!s
+ if(!s)return cameraTo(1,0,0)
+ let left=s.x<700,z=Math.min(3.6,1070/s.w),clamp=v=>Math.max(1-z,Math.min(0,v))
+ cameraTo(z,clamp((left?.33:.667)-z*s.x/1920),clamp(.51-z*(s.y-s.h*.53)/1080))
+ card.style.left=left?'65%':'5%'
+ $('aside small').textContent='船隊陣容　／　'+['','伍','肆','參','貳','壹'][s.id]
+ $('h2').textContent=s.name;$('p').textContent=s.info
+}
+function hit(e){
+ let r=c.getBoundingClientRect(),p=new DOMPoint((e.clientX-r.x)*1920/r.width,(e.clientY-r.y)*1080/r.height)
+ return [...ships].reverse().find(s=>{
+ if(!s.inv)return false
+ let {x,y}=p.matrixTransform(s.inv)
+ return x>=0&&y>=0&&x<s.mask.width&&y<s.mask.height&&s.mask.data[4*(Math.floor(y)*s.mask.width+Math.floor(x))+3]>45
+ })
+}
+c.onpointermove=e=>{
+ if(active)return
+ hover=hit(e);c.style.cursor=hover?'pointer':'default';tag.style.opacity=+!!hover
+ if(hover){tag.textContent=hover.name;tag.style.left=hover.x/19.2+'%';tag.style.top=(hover.y-hover.h)/10.8+'%'}
+}
+c.onpointerleave=()=>{hover=null;tag.style.opacity=0}
+c.onclick=e=>{if(!active&&hit(e))select(hit(e))}
+$('button').onclick=()=>select(null)
+onkeydown=e=>{if(e.key==='Escape')select(null)}
+Promise.all(pics.map(a=>a.decode())).then(()=>{
+ for(let s of ships){
+ let a=pics[s.id],m=document.createElement('canvas');m.width=a.width;m.height=a.height
+ let g=m.getContext('2d');g.drawImage(a,0,0);s.mask=g.getImageData(0,0,a.width,a.height);s.fade=s.glow=0
+ }requestAnimationFrame(frame)
+})
+</script></html>
