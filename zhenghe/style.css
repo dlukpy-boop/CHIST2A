@@ -63,3 +63,13 @@ aside:has(.close){padding-right:3.5cqw}
 .spot:after{animation:none;width:.72cqw;box-shadow:0 0 0 .28cqw #fff1ae66}
 [data-detail=open] .spot{visibility:hidden}
 nav button{background:#102729b8;border-color:#e6bf7799;width:3.1cqw;height:3.1cqw;font-size:1.8cqw}
+
+/* Classroom projection: readable teaching panels, not corner captions. */
+aside{font-size:2.55cqw;line-height:1.42;padding:2cqw 2.4cqw}
+aside h2{font-size:3.25cqw;margin-bottom:1cqw}
+[data-scene=court] .left{left:3%;bottom:10%;width:43%}
+[data-scene=ocean] .sea{left:3%;top:25%;width:49%}
+.corner,.low,.west,.right,.lower{font-size:2.55cqw;width:46%;bottom:9%}
+.thumb{width:15cqw;height:10cqw;margin:.8cqw .6cqw 0 0}
+aside:has(.thumb:nth-of-type(3)) .thumb{width:11cqw;height:8cqw}
+aside small{font-size:1.65cqw}
