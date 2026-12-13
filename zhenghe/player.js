@@ -264,9 +264,9 @@ function draw(enter=false){
  content.classList.remove('sea-scope')
  content.replaceChildren()
  content.dataset.scene=bg
- $('#back').hidden=!index||group!==null
- $('#next').hidden=!index||group!==null||['gate','arrival','review','ocean'].includes(bg)
- $('#next').setAttribute('aria-label',({court:'出海',ocean:'展開航海圖',fleet:'飛燕式陣形',conflict:'返航',tribute:'鄭和與哥倫布',pair:'總結'})[bg]||'繼續')
+ $('#back').hidden=!index
+ $('#next').hidden=!index||['gate','arrival','review'].includes(bg)
+ $('#next').setAttribute('aria-label',group!==null?'下一頁':({court:'出海',ocean:'展開航海圖',fleet:'飛燕式陣形',conflict:'返航',tribute:'鄭和與哥倫布',pair:'總結'})[bg]||'繼續')
  if(bg==='fleet')media.fleet.inert=group!==null
  if(bg==='court'){
  const thorn=button('thorn','<img src="assets/'+files.thorn+'" alt="心中之刺">',()=>choose(0,4))
@@ -315,6 +315,26 @@ async function reset(){
  if(panel){closing=true;panel.inert=true;panel.classList.add('closing');await animateSheet(panel,true);closing=false}
  copyOpen=false;group=null;draw()
 }
+// Hold the outgoing layer until the destination is ready, including iframe scenes.
+async function dissolve(key){
+ const outgoing=[...document.querySelectorAll('#layers>.active')].filter(el=>el!==media[key])
+ if(!outgoing.length||reduced)return show(key)
+ const incoming=media[key]
+ if(incoming.tagName==='VIDEO'){
+  incoming.play().catch(()=>{})
+  if(incoming.readyState<2)await Promise.race([
+   new Promise(resolve=>incoming.addEventListener('loadeddata',resolve,{once:true})),
+   new Promise(resolve=>setTimeout(resolve,3000))
+  ])
+ }
+ outgoing.forEach(el=>{el.inert=true;el.classList.add('outgoing')})
+ show(key)
+ const opts={duration:680,easing:'ease-in-out'}
+ const fades=outgoing.map(el=>el.animate([{opacity:1},{opacity:0}],opts))
+ fades.push(content.animate([{opacity:0},{opacity:1}],opts))
+ await Promise.allSettled(fades.map(a=>a.finished))
+ outgoing.forEach(el=>el.classList.remove('outgoing'))
+}
 function show(key){
  for(const [name,el] of Object.entries(media)){
  const active=name===key||key==='cover'&&name==='title'
@@ -334,17 +354,26 @@ filmPlayer.preload='auto'
 filmLayer.append(filmPlayer);$('main').append(filmLayer)
 let movieTicket=0
 function hideFilm(){delete filmLayer.dataset.phase;filmPlayer.pause();filmLayer.hidden=true;filmLayer.style.opacity='';filmLayer.querySelector('.play-film')?.remove();$('#skip').hidden=true}
-function movie(name){
+// A seekable local copy avoids replaying the opening zoom on servers without byte ranges.
+let returnSource
+function preloadReturn(){
+ return returnSource??=fetch('assets/'+files.voyage).then(async response=>{
+  if(!response.ok)throw Error(response.status)
+  return URL.createObjectURL(await response.blob())
+ }).catch(()=>null)
+}
+async function movie(name){
+ const prepared=name==='return'?await preloadReturn():null
  const ticket=++movieTicket,clip=filmPlayer
  const key=name==='return'?'voyage':name
  content.hidden=$('nav').hidden=true;content.inert=true
- filmLayer.hidden=false;filmLayer.style.opacity='1'
+ filmLayer.hidden=false;filmLayer.style.opacity='0'
  $('#skip').hidden=false;playing=clip
  clip.classList.toggle('mirror',name==='return')
  clip.muted=true;clip.defaultMuted=true
  const poster=media[current().bg]
  clip.poster=poster?.tagName==='IMG'?poster.src:''
- const newSrc=new URL('assets/'+files[key],location.href).href
+ const newSrc=prepared||new URL('assets/'+files[key],location.href).href
  return new Promise(resolve=>{
   let control,done=false,timer,frameSeen=false
   function finish(cancel=false){
@@ -356,20 +385,32 @@ function movie(name){
   }
   function offer(label='播放影片'){
    if(done||control)return
+   filmLayer.style.opacity='1'
    control=button('play-film',label,()=>{control.remove();control=null;clip.muted=true;clip.play().catch(()=>offer())},filmLayer)
   }
   function start(){clip.muted=true;clip.play().catch(()=>offer())}
   $('#skip').onclick=finish
   clip.onended=()=>finish()
-  clip.onerror=()=>offer('重新播放影片')
-  clip.onplaying=()=>{clearTimeout(timer);control?.remove();control=null;frameSeen=true;filmLayer.dataset.playing='true'}
+  clip.onerror=()=>finish()
+  clip.onplaying=()=>{
+   clearTimeout(timer);control?.remove();control=null
+   if(frameSeen)return
+   frameSeen=true
+   filmLayer.style.opacity='1'
+   if(!reduced)filmLayer.animate([{opacity:0},{opacity:1}],{duration:320})
+  }
   clip.onwaiting=clip.onstalled=()=>{clearTimeout(timer);timer=setTimeout(()=>offer(),5000)}
   if(clip.src!==newSrc){clip.src=newSrc;clip.load()}
   const position=name==='return'?3.5:0
-  if(clip.readyState>=1)clip.currentTime=position
-  else clip.onloadedmetadata=()=>{clip.currentTime=position}
   timer=setTimeout(()=>offer(),5000)
-  start()
+  if(position){
+   const seek=()=>{clip.currentTime=position;start()}
+   if(clip.readyState>=1)seek()
+   else clip.onloadedmetadata=seek
+  }else{
+   if(clip.readyState>=1)clip.currentTime=0
+   start()
+  }
  })
 }
 async function go(to,animate=false){
@@ -378,25 +419,28 @@ async function go(to,animate=false){
  // The intro now lands directly in the court. Its final frame dissolves into that scene.
  if(lesson[to].bg==='gate')to=2
  const s=lesson[to],layer=s.bg==='ocean'?'seaLoop':s.bg==='review'?'ocean':s.bg
- const film=animate?(to===2?'intro':s.film):null
+ let film=animate?(to===2?'intro':s.film):null
  const ready=Promise.all([load(layer),...(to?[]:[load('title')])])
  if(film){
   const cancelled=await movie(film)
+  if(filmLayer.style.opacity==='0'){hideFilm();film=null}
   if(cancelled){hideFilm();loading=false;content.inert=false;content.hidden=$('nav').hidden=false;draw();return}
  }
  const results=await ready
  if(results.some(x=>!x)){
-  loading=false;content.inert=false;delete pending[layer]
+  hideFilm();content.hidden=$('nav').hidden=false;loading=false;content.inert=false;delete pending[layer]
   button('retry','重新載入場景',()=>go(to,animate));return
  }
+ const changing=index!==to
  index=to
- show(layer)
+ if(film||!changing)show(layer)
  group=null;copyOpen=['edict','conflict'].includes(s.bg)
  if(copyOpen)sheetAnchor={x:50,y:50}
  if(s.bg==='ocean')resetSea()
  content.hidden=$('nav').hidden=false
  draw()
- if(layer==='ocean'||layer==='seaLoop')media[layer].play().catch(()=>{})
+ if(!film&&changing)await dissolve(layer)
+ if(media[layer].tagName==='VIDEO'&&media[layer].paused)media[layer].play().catch(()=>{})
  if(s.bg==='map')media.map.contentWindow.showRoute(s.level)
  if(film){
   filmLayer.dataset.phase='dissolve'
@@ -404,10 +448,12 @@ async function go(to,animate=false){
   filmLayer.getAnimations().forEach(a=>a.cancel());hideFilm()
  }
  loading=false;content.inert=false
- if(s.bg==='far'&&animate)media.far.animate([{transform:'scale(1.32)'},{transform:'scale(1)'}],{duration:2500,easing:'ease-out'})
+
  for(const row of s.groups?.flat()||[]){for(const id of Array.isArray(row[2])?row[2]:[])if(id!=='thorn')new Image().src=source(id)}
  const next=lesson[index+1]
- if(next)load(next.bg==='ocean'?'seaLoop':next.bg==='review'?'ocean':next.bg)
+ if(s.bg==='edict'||s.bg==='conflict')preloadReturn()
+ if(s.bg==='ocean')load('fleet')
+ else if(next)load(next.bg==='ocean'?'seaLoop':next.bg==='review'?'ocean':next.bg)
 }
 function leaveFleet(){
  if(current().bg!=='fleet')return false
@@ -417,7 +463,8 @@ function leaveFleet(){
  return true
 }
 function forward(){
- if(loading||current().bg==='arrival'||leaveFleet())return
+ if(loading||closing||current().bg==='arrival')return
+ leaveFleet()
  if(current().bg==='ocean')return seaForward()
  if(group!==null){
  if(++page>=current().groups[group].length)return reset()
@@ -426,7 +473,7 @@ function forward(){
  go(index+1,true)
 }
 function back(){
- if(loading||leaveFleet())return
+ if(loading||closing||leaveFleet())return
  if(current().bg==='ocean')return seaBack()
  if(group!==null){
  if(!page)return reset()
@@ -446,7 +493,7 @@ function keys(e){
  if(e.key==='Escape'&&(group!==null||copyOpen))return reset()
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
  e.preventDefault()
- if(playing)return e.key==='ArrowLeft'?$('#skip').onclick(true):$('#skip').click()
+ if(playing){if(e.key==='ArrowLeft')$('#skip').onclick(true);return}
  if(e.key==='ArrowLeft')back()
  else forward()
  }

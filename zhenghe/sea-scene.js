@@ -41,6 +41,17 @@ function openSeaRoute(event){
     if(e.key==='Escape'&&!seaRouteFrame.contentDocument.querySelector('dialog[open]')){e.preventDefault();e.stopPropagation();closeSeaRoute()}
    })
   }
+  const next=button('route-next','下一頁 →',()=>{closeSeaRoute();seaForward()},seaRouteDialog)
+  const mapKeys=e=>{
+   if(seaRouteFrame.contentDocument.querySelector('dialog[open]'))return
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.stopPropagation();e.preventDefault()
+    if(e.key==='ArrowRight')next.click()
+    else closeSeaRoute()
+   }
+  }
+  seaRouteDialog.addEventListener('keydown',mapKeys)
+  seaRouteFrame.addEventListener('load',()=>seaRouteFrame.contentDocument.addEventListener('keydown',mapKeys))
   seaRouteDialog.append(seaRouteFrame,close);$('main').append(seaRouteDialog)
   seaRouteDialog.addEventListener('cancel',e=>{e.preventDefault();closeSeaRoute()})
   seaRouteDialog.addEventListener('click',e=>{if(e.target===seaRouteDialog)closeSeaRoute()})

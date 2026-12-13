@@ -91,3 +91,11 @@ dialog button{position:absolute;right:.7cqw;top:.7cqw;width:3.6cqw;height:3.6cqw
 .impact-choices button,.compare-open{font-size:1.9cqw;background:#092d30f5;border-radius:.3em;color:#ffe4a8}
 .impact-choices button:hover,.compare-open:hover{background:#86391f}
 :is([data-scene=edict],[data-scene=conflict]) .study:not(.has-picture):not(:has(.tabs)){inset:auto auto 12% 4%;width:62%;height:auto;background:#06262de8;gap:.6cqw;padding:1.4cqw 2cqw}
+#layers>.outgoing:not(.active){visibility:visible;z-index:1;pointer-events:none}
+#content{z-index:2}
+#next,.route-next{width:auto;padding:0 .8em;white-space:nowrap;font-size:1.55cqw;font-weight:bold;background:#792b16;color:#fff4d5;border:2px solid #f6ce83;box-shadow:0 .15em .4em #160d0a88}
+#next:hover,.route-next:hover{background:#a34121}
+@keyframes revealLesson{from{opacity:0}to{opacity:1}}
+.sea-panel,.sea-timeline,.sea-selected-voyage,.study:not([data-enter]),.sea-route-dialog[open]{animation:revealLesson .36s ease-out}
+.route-next{position:absolute;top:.7cqw;right:4.7cqw;height:3.3cqw}
+main:has(.sea-route-dialog[open]) nav{visibility:hidden}
