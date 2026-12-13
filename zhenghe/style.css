@@ -116,3 +116,13 @@ dialog p{font-size:1.85cqw}
 .film-layer .film-video{display:block!important;visibility:visible!important;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
 #skip{z-index:40}
 .play-film{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:41;font-size:2.6cqw;padding:.7em 1.2em}
+
+.gallery{min-width:0;max-width:100%;display:flex;flex-wrap:nowrap}
+.gallery .plate{flex:1 1 0;min-width:0;width:0;overflow:hidden}
+.gallery .plate img{max-width:100%;height:7cqw}
+.gallery .plate span{white-space:normal}
+.study{overflow:visible;max-height:76%}
+.study p{font-size:2.4cqw}
+.scene-label{position:absolute;left:3%;top:5%;border:none;border-left:.38cqw solid #a93c24;border-radius:0;background:#fff0d6ed;color:#8e321c;font-size:3.1cqw;padding:.3em .65em;box-shadow:0 .4cqw 1cqw #07191b33}
+.caption .close{top:.2cqw;right:.3cqw;width:2.4cqw;height:2.4cqw;font-size:1.9cqw;padding:0;border:0;background:transparent;color:#714326}
+.caption h2{padding-right:2cqw}

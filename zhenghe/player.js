@@ -38,6 +38,7 @@ async function prepare(key){
    doc.head.append(style)
   }
   const watched=doc.querySelector(key==='fleet'?'main':'dialog')
+  doc.addEventListener('click',e=>{const para=e.target.closest('p');if(para&&para.closest(key==='fleet'?'aside':'dialog')){const title=doc.querySelector(key==='fleet'?'aside h2':'dialog h2')?.textContent||'航海圖';magnify(title,para.textContent)}})
   if(watched)new MutationObserver(()=>{
    if(current().bg!==key||loading)return
    const focused=key==='fleet'?watched.classList.contains('focus'):watched.open
@@ -64,7 +65,7 @@ async function prepare(key){
 }
 function load(key){return pending[key]??=prepare(key)}
 const content=$('#content'), modal=$('dialog')
-let index=0, group=null, page=0, playing=null, loading=false
+let index=0, group=null, page=0, playing=null, loading=false, copyOpen=false
 const current=()=>lesson[index]
 const source=id=>pictures[id]||'assets/'+files[id]
 function enlarge(id){
@@ -152,6 +153,7 @@ function chapter(s){
  })
 }
 function openIndex(s){
+ const existing=content.querySelector('.topic-index');if(existing){existing.remove();return}
  const menu=add('div','topic-index','')
  if(s.bg==='court'){
   ['宣揚國威','拓展貿易','航海技術先進','鄭和受命'].forEach((t,i)=>button('',t,()=>choose(i),menu))
@@ -176,6 +178,7 @@ function draw(){
  }
  if(bg==='ocean'){
  const seaPanel=add('div','horizon','<h2>1405 — 1433</h2><p>'+sea[0][1]+'</p>')
+ zoomable(seaPanel.querySelector('p'),'七下西洋',sea[0][1])
  button('','三朝遠航',()=>choose(0),seaPanel)
  button('','西洋與航程',()=>choose(1),seaPanel)
  button('','展開航海圖',forward,seaPanel)
@@ -183,10 +186,14 @@ function draw(){
  if(bg==='fleet')button('manifest','船隊規模與組成',()=>choose(0))
  if(s.copy){
  const [title,body,ids]=s.copy
+ button('scene-label',title,()=>{copyOpen=!copyOpen;draw()})
+ if(copyOpen){
  const strip=add('div','caption','<h2>'+title+'</h2><p>'+body+'</p>')
+ button('close','×',()=>{copyOpen=false;draw()},strip).setAttribute('aria-label','收起說明')
  zoomable(strip.querySelector('p'),title,body)
  if(ids)for(const id of ids)button('',captions[id],()=>enlarge(id),strip)
  if(bg==='conflict')button('','錫蘭山國事件',()=>choose(0),strip)
+ }
  }
  if(bg==='review'){
  const end=add('article','review','<h2>鄭和下西洋</h2>')
@@ -194,7 +201,7 @@ function draw(){
  button('','返回封面',()=>go(0),end)
  }
 }
-function reset(){choose(null)}
+function reset(){copyOpen=false;choose(null)}
 function show(key){
  for(const [name,el] of Object.entries(media)){
  const active=name===key||key==='cover'&&name==='title'
@@ -319,7 +326,7 @@ function keys(e){
  if(current().bg==='map'&&media.map.contentDocument.querySelector('dialog[open]'))return
  if(e.key==='Escape'&&group===null&&current().bg==='fleet')return leaveFleet()
  if(!loading&&current().bg==='court'&&/^[123]$/.test(e.key))return choose(+e.key-1)
- if(e.key==='Escape'&&group!==null)return reset()
+ if(e.key==='Escape'&&(group!==null||copyOpen))return reset()
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
  e.preventDefault()
  if(playing)return e.key==='ArrowLeft'?$('#skip').onclick(true):$('#skip').click()
