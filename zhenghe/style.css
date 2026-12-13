@@ -70,3 +70,49 @@ dialog p{font-size:1.85cqw}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
 .study .tabs{max-width:95%}.study p{text-wrap:pretty}.plate{flex-shrink:0}.plate img{background:#ffefd1}.object{touch-action:manipulation}
+
+/* Scene teaching sheets and enlarged classroom text. */
+.study{inset:auto auto 5% 3%;width:45%;max-height:70%;padding:1.6cqw 2cqw;gap:.8cqw;justify-content:flex-start;background:#fff0d6;color:#242b28;border-left:.38cqw solid #a93c24;box-shadow:0 .6cqw 2cqw #07191b66;overflow:auto;scrollbar-width:thin}
+.study.east{inset:auto 3% 5% auto;padding:1.6cqw 2cqw;background:#fff0d6}
+.study h2{color:#8e321c;font-size:3cqw;line-height:1.15}
+.study p{font-size:2.45cqw;line-height:1.48;text-align:justify}
+.study .tabs{order:5;max-width:100%;margin-top:.3cqw;border-top:1px solid #bf9c70;padding-top:.45cqw}
+.tabs button{font-size:1.7cqw;color:#694329;border:0;border-bottom:1px solid #bd9970;background:none;padding:.25em .4em}
+.tabs button.selected{background:#9e371f;color:#fff4d8}
+.study .close{top:.2cqw;right:.3cqw;width:2.4cqw;height:2.4cqw;font-size:1.9cqw;border:0;background:#fff0d6;color:#714326}
+.study h2{padding-right:1.5cqw}
+.gallery{display:flex;gap:.7cqw;width:100%;align-items:center}
+.plate{display:block;width:100%;padding:.4cqw;background:#e8d3ad;font-size:1.4cqw;border:1px solid #c1a477}
+.plate img,.study:not(:has(.plate + .plate)) .plate img{width:100%;height:8cqw;display:block;object-fit:contain;background:none}
+.plate span{display:block;font-size:1.4cqw;line-height:1.25}
+.zoomable{cursor:zoom-in;border-radius:.2cqw}
+.zoomable:hover,.zoomable:focus-visible{outline:2px solid #b58442;outline-offset:.25cqw}
+.text-dialog{width:88cqw;max-width:94vw;max-height:90dvh;padding:4cqw 5cqw;background:#fff1d5;color:#232d2a;text-align:left;border-left:.6cqw solid #a43c23}
+.text-dialog h2{font-size:3.7cqw;color:#92331b;margin-bottom:1.4cqw}
+.text-dialog p{font-size:3.25cqw;line-height:1.6}
+.text-dialog .close{right:1cqw;top:1cqw}
+[data-scene=ocean] .study{inset:auto 3% 4%;width:94%;max-height:70%;background:#fff0d6;padding:1.7cqw 2.2cqw}
+[data-scene=ocean] .study p{font-size:2.5cqw}
+[data-scene=ocean] .line{color:#66422d;border-color:#a33920;justify-content:flex-start;gap:3cqw;text-align:left;font-size:2cqw}
+[data-scene=ocean] .gallery{width:22cqw}
+[data-scene=ocean] .study .tabs{order:0}
+[data-scene=ocean]:has(.study) .logo{top:0;width:31%;height:18%}
+[data-scene=pair] .study{inset:23% 5% 5%;width:90%;max-height:none;background:#fff0d6;padding:2cqw 3cqw;border:0;border-left:.4cqw solid #a43c23}
+[data-scene=pair]:has(.study) .logo{left:32%;top:0;width:36%;height:22%}
+.column{width:100%;grid-template-columns:12cqw 1fr;gap:1cqw}
+.column b{color:#95371f;font-size:2.5cqw}
+.column p{font-size:2.45cqw}
+.study small{font-size:1.5cqw;color:#674d30}
+.topic-index{position:absolute;left:3%;top:24%;width:26%;display:grid;gap:1cqw;pointer-events:auto}
+.topic-index button{border-radius:0;text-align:left;font-size:2.2cqw;background:#fff0d6;color:#8f351d;border-left:.4cqw solid #a33920}
+.caption{width:57%;left:3%;bottom:5%;padding:1.6cqw 2cqw;background:#fff0d6;color:#242b28;border-left:.38cqw solid #a43c23;box-shadow:0 .6cqw 2cqw #07191b66}
+.caption h2{color:#92331b;font-size:3cqw}
+.caption p{font-size:2.45cqw}
+.caption button{color:#714326;background:#e5cda6;font-size:1.7cqw}
+[data-scene=near] .caption,[data-scene=far] .caption{width:48%;bottom:4%;left:3%}
+[data-scene=edict] .caption{width:48%;left:49%;bottom:4%}
+.horizon{width:70%;background:linear-gradient(90deg,#08272af5,#08272ac9 85%,transparent);padding:1.8cqw 3cqw}
+.film-layer{position:absolute;inset:0;z-index:30;background:#061317;display:grid;place-items:center;pointer-events:auto}
+.film-layer .film-video{display:block!important;visibility:visible!important;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+#skip{z-index:40}
+.play-film{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:41;font-size:2.6cqw;padding:.7em 1.2em}

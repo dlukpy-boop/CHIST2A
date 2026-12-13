@@ -12,13 +12,11 @@ async function prepare(key){
  if(video){
 
 
-  if(key==='voyage'){
-   try{
-    const response=await fetch(path)
-    if(!response.ok)throw Error(response.status)
-    el.src=URL.createObjectURL(await response.blob())
-   }catch{el.src=path}
-  }else el.src=path
+  el.src=path
+  el.setAttribute('playsinline','')
+  el.setAttribute('webkit-playsinline','')
+  el.muted=true
+  el.defaultMuted=true
   $('#layers').append(el)
   media[key]=el
   return el
@@ -90,9 +88,29 @@ function button(cls,label,action,parent){
  return b
 }
 function choose(i,j=0){group=i;page=j;draw()}
+const textDialog=document.createElement('dialog')
+textDialog.className='text-dialog'
+textDialog.setAttribute('aria-label','放大文字')
+$('main').append(textDialog)
+function magnify(title,body){
+ textDialog.replaceChildren()
+ button('close','×',()=>textDialog.close(),textDialog).setAttribute('aria-label','關閉放大文字')
+ add('h2','',title,textDialog)
+ add('p','',body,textDialog)
+ textDialog.showModal()
+}
+textDialog.onclick=e=>{if(e.target===textDialog)textDialog.close()}
+function zoomable(el,title,body){
+ el.classList.add('zoomable');el.tabIndex=0;el.role='button'
+ el.setAttribute('aria-label','放大文字：'+title)
+ el.onclick=()=>magnify(title,body)
+ el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();magnify(title,body)}}
+}
+
 function plates(ids,parent){
  if(typeof ids==='string')return add('small','',ids,parent)
- for(const id of ids||[])button('plate','<img src="'+source(id)+'" alt="'+captions[id]+'"><span>'+captions[id]+'</span>',()=>enlarge(id),parent)
+ const gallery=add('div','gallery','',parent)
+ for(const id of ids||[])button('plate','<img src="'+source(id)+'" alt="'+captions[id]+'"><span>'+captions[id]+'</span>',()=>enlarge(id),gallery)
 }
 function detail(s){
  const rows=s.groups[group], [title,body,ids]=rows[page]
@@ -103,14 +121,14 @@ function detail(s){
  rows.forEach(([label],i)=>{
  if(rows.length===1)return
  if(timeline)label=label.slice(0,3)
- if(s.bg==='court')label=[['海禁政策','海禁含義','朝貢貿易','冊封與賞賜','個人威望'],['宋元海貿','陸路受阻','海上商機'],['造船','隔艙','揭示結果','導航']][group][i]
+ if(s.bg==='court'&&group<3)label=[['海禁政策','海禁含義','朝貢貿易','冊封與賞賜','個人威望'],['宋元海貿','陸路受阻','海上商機'],['造船','隔艙','揭示結果','導航']][group][i]
  if(s.bg==='conflict')label=['錫蘭山國','處置','推論'][i]
  if(s.bg==='fleet')label=['船隊規模','組成','寶船尺寸'][i]
  button(i===page?'selected':'',label,()=>choose(group,i),tabs).setAttribute('aria-pressed',i===page)
  })
  if(s.bg==='pair'){
  add('h2','',title,panel)
- for(let i=1;i<=2;i++)add('div','column','<b>'+comparison[0][i]+'</b><p>'+rows[page][i]+'</p>',panel)
+ for(let i=1;i<=2;i++){const col=add('div','column','<b>'+comparison[0][i]+'</b><p>'+rows[page][i]+'</p>',panel);zoomable(col.querySelector('p'),title+' · '+comparison[0][i],rows[page][i])}
  add('small','','「發現」沿用歐洲航海史視角。比較歷史貢獻時，不能單憑船隊規模判斷。<br>齡記《亮點中國史2》第二版',panel)
  return
  }
@@ -119,8 +137,25 @@ function detail(s){
  for(let i=0;i<=page;i++)add('div','',rows[i][0].slice(0,3)+'<br>'+['1405 起 · 首六航','1424 起 · 暫停','1431–1433 · 第七航'][i],line)
  }
  add('h2','',title,panel)
- add('p','',body,panel)
+ const paragraph=add('p','lesson-text',body,panel)
+ zoomable(paragraph,title,body)
  plates(ids,panel)
+}
+function chapter(s){
+ if(s.logo===undefined)return
+ const name=['鄭和與哥倫布','下西洋的影響','','下西洋的概況','下西洋的背景'][s.logo]
+ const logo=button('logo','<img src="assets/n'+s.logo+'.png" alt="'+name+'">',()=>{
+  if(s.bg==='arrival')return forward()
+  if(group!==null)return reset()
+  if(s.bg==='court')return openIndex(s)
+  choose(0)
+ })
+}
+function openIndex(s){
+ const menu=add('div','topic-index','')
+ if(s.bg==='court'){
+  ['宣揚國威','拓展貿易','航海技術先進','鄭和受命'].forEach((t,i)=>button('',t,()=>choose(i),menu))
+ }
 }
 function draw(){
  const s=current(),bg=s.bg
@@ -130,13 +165,10 @@ function draw(){
  $('#next').hidden=!index||group!==null||['gate','arrival','review','ocean'].includes(bg)
  $('#next').setAttribute('aria-label',({court:'出海',ocean:'展開航海圖',fleet:'飛燕式陣形',conflict:'返航',tribute:'鄭和與哥倫布',pair:'總結'})[bg]||'繼續')
  if(bg==='fleet')media.fleet.inert=group!==null
- if(group!==null)return detail(s)
+ if(group!==null){detail(s);chapter(s);return}
  if(!index)return button('start','開始',forward)
  if(bg==='gate')return button('gate','進入朝堂',forward)
- if(s.logo!==undefined){
- const name=['鄭和與哥倫布','下西洋的影響','','下西洋的概況','下西洋的背景'][s.logo]
- const logo=button('logo','<img src="assets/n'+s.logo+'.png" alt="'+name+'">',()=>bg==='arrival'?forward():choose(bg==='court'?3:0))
- }
+ chapter(s)
  for(const [x,y,i,name,w,h] of s.spots||[]){
  const b=button('object','<span>'+name+'</span>',()=>bg==='arrival'?forward():choose(i))
  Object.assign(b.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'})
@@ -152,12 +184,13 @@ function draw(){
  if(s.copy){
  const [title,body,ids]=s.copy
  const strip=add('div','caption','<h2>'+title+'</h2><p>'+body+'</p>')
+ zoomable(strip.querySelector('p'),title,body)
  if(ids)for(const id of ids)button('',captions[id],()=>enlarge(id),strip)
  if(bg==='conflict')button('','錫蘭山國事件',()=>choose(0),strip)
  }
  if(bg==='review'){
  const end=add('article','review','<h2>鄭和下西洋</h2>')
- summary.forEach(([k,v],i)=>button('row','<b>'+k+'</b><span>'+v+'</span>',()=>go([2,3,15][i]),end))
+ summary.forEach(([k,v],i)=>button('row','<b>'+k+'</b><span>'+v+'</span>',()=>go([2,3,15][i],true),end))
  button('','返回封面',()=>go(0),end)
  }
 }
@@ -173,44 +206,52 @@ function show(key){
 let gateTimer
 function movie(name){
  const clip=media[name==='return'?'voyage':name]
+ const filmLayer=document.createElement('div')
+ filmLayer.className='film-layer'
+ filmLayer.setAttribute('aria-label','過場影片')
+ const previousParent=clip.parentElement
+ filmLayer.append(clip)
+ $('main').append(filmLayer)
+ clip.classList.add('film-video')
+ clip.inert=false
+ clip.classList.toggle('mirror',name==='return')
+ clip.muted=true;clip.defaultMuted=true
  playing=clip
  content.hidden=$('nav').hidden=true
  $('#skip').hidden=false
- clip.classList.toggle('mirror',name==='return')
  return new Promise(resolve=>{
- let retry
- function fail(){
- if(playing!==clip||retry)return
- retry=button('retry','重試影片',()=>{retry.remove();retry=null;clip.load();start()},$('main'))
- }
- function finish(cancel=false){
- if(!playing)return
- clip.pause()
- clip.onended=clip.onerror=clip.onplaying=clip.ontimeupdate=null
- playing=null
- $('#skip').hidden=true
- retry?.remove();resolve(cancel===true)
- }
- $('#skip').onclick=finish
- clip.onended=finish;clip.onerror=fail
- clip.onplaying=()=>{
-  if(name==='return'&&clip.currentTime<3.45){
-   clip.ontimeupdate=()=>{
-    if(clip.currentTime>=3.5){clip.ontimeupdate=null;show(clip.id)}
-   }
-  }else show(clip.id)
- }
- function start(){
- clip.muted=name==='return'
- clip.currentTime=name==='return'?3.5:0
- clip.play().catch(err=>{
-  if(playing!==clip)return
-  if(err.name!=='NotAllowedError')return fail()
-  clip.muted=true
-  clip.play().catch(fail)
- })
- }
- start()
+  let control,done=false,waitingTimer
+  function cleanup(cancel=false){
+   if(done)return
+   done=true;clearTimeout(waitingTimer)
+   clip.pause()
+   clip.onended=clip.onerror=clip.onplaying=clip.onwaiting=clip.onstalled=null
+   clip.classList.remove('film-video')
+   previousParent.append(clip)
+   filmLayer.remove();control?.remove()
+   playing=null;$('#skip').hidden=true
+   resolve(cancel===true)
+  }
+  function offerPlayback(){
+   if(done||control)return
+   control=button('play-film','播放影片',()=>{control.remove();control=null;start()},filmLayer)
+  }
+  function start(){
+   clip.muted=true
+   clip.play().catch(offerPlayback)
+  }
+  $('#skip').onclick=cleanup
+  clip.onended=()=>cleanup()
+  clip.onerror=()=>{
+   if(done)return
+   control?.remove()
+   control=button('play-film','重新載入影片',()=>{control.remove();control=null;clip.load();start()},filmLayer)
+  }
+  clip.onplaying=()=>{clearTimeout(waitingTimer);control?.remove();control=null}
+  clip.onwaiting=clip.onstalled=()=>{clearTimeout(waitingTimer);waitingTimer=setTimeout(offerPlayback,6000)}
+  clip.currentTime=name==='return'?3.5:0
+  waitingTimer=setTimeout(offerPlayback,6000)
+  start()
  })
 }
 async function go(to,animate=false){
@@ -274,7 +315,7 @@ function back(){
  go(index===2?0:index-1)
 }
 function keys(e){
- if(e.repeat||modal.open)return
+ if(e.repeat||modal.open||textDialog.open)return
  if(current().bg==='map'&&media.map.contentDocument.querySelector('dialog[open]'))return
  if(e.key==='Escape'&&group===null&&current().bg==='fleet')return leaveFleet()
  if(!loading&&current().bg==='court'&&/^[123]$/.test(e.key))return choose(+e.key-1)
