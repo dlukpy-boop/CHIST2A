@@ -74,7 +74,7 @@ function drawSea(){
  if(seaStage===2){
   add('h2','','七次下西洋',panel)
   add('p','','1405至1433年間，鄭和先後七次率領船隊遠航，歷時28年。首六次在明成祖時期進行，第七次在明宣宗時期進行。',panel)
-  if(seaVoyage>=0){const range=seaVoyages[seaVoyage];add('div','sea-selected-voyage','第'+(seaVoyage+1)+'次遠航<br><strong>'+range[0]+' — '+range[1]+'年</strong>',panel)}
+  if(seaVoyage>=0){const range=seaVoyages[seaVoyage];add('div','sea-selected-voyage','第'+(seaVoyage+1)+'次遠航　<strong>'+range[0]+' — '+range[1]+'年</strong>',panel)}
   const timeline=add('div','sea-timeline','')
   timeline.setAttribute('aria-label','七次下西洋起訖年份時間軸')
   seaVoyages.forEach(([start,end],i)=>{
