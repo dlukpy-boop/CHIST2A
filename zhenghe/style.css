@@ -73,3 +73,9 @@ aside h2{font-size:3.25cqw;margin-bottom:1cqw}
 .thumb{width:15cqw;height:10cqw;margin:.8cqw .6cqw 0 0}
 aside:has(.thumb:nth-of-type(3)) .thumb{width:11cqw;height:8cqw}
 aside small{font-size:1.65cqw}
+
+.timeline{left:5%;right:5%;bottom:12%;padding:2cqw 3cqw;border:0;background:#f5e8ccf5;font-size:2.4cqw}
+.timeline h2{font-size:3.2cqw}
+.timeline-track{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw;margin:1.5cqw 0 2cqw;border-top:.3cqw solid #a34a2c;padding-top:1cqw}
+.era{display:grid;gap:.5cqw;font-size:2cqw}.era b{font-size:2.7cqw;color:#86381d}.era.waiting{opacity:.3}
+.summary{width:65%;font-size:2.4cqw}.summary h2{font-size:3.4cqw}.summary-flow{font-size:2.8cqw;color:#86381d;margin:1cqw 0}.summary .row{grid-template-columns:8cqw 1fr}
