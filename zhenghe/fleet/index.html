@@ -8,7 +8,7 @@ header,footer,aside,#tag{position:absolute;pointer-events:none;transition:opacit
 header{inset:0 0 auto;padding:2.8cqw 4%;background:linear-gradient(#02263199,transparent);text-shadow:0 2px 6px #003443}
 small{letter-spacing:.35em;font-size:1.25cqw}h1{margin:.2em 0;font-size:3.75cqw;letter-spacing:.15em;line-height:1.22}
 i{display:inline-block;background:#a53920;border:1px solid #ffde99;font: bold 1.1cqw serif;padding:.18em .3em;letter-spacing:0;vertical-align:middle;writing-mode:vertical-rl}
-footer{bottom:0;width:100%;padding:4% 4% 1.6%;background:linear-gradient(transparent,#03262de8);font-size:1.08cqw;display:flex;justify-content:space-between;align-items:center;letter-spacing:.07em}
+footer{bottom:0;width:100%;padding:4% 4% 1.6%;background:linear-gradient(transparent,#03262de8);font-size:1.08cqw;display:flex;justify-content:flex-start;gap:3%;align-items:center;letter-spacing:.07em}
 strong{font-size:1.35cqw}#tag,button{background:#103940;color:#ffebba;border:1px solid #e9bd72;padding:.45em 1em;font:inherit;font-size:1.4cqw;letter-spacing:.12em}
 #tag{transform:translate(-50%,-120%);opacity:0}
 aside{width:30%;top:26%;background:linear-gradient(120deg,#ffebba,#ebc78c);color:#30261a;padding:2.65%;outline:1px solid #986839;outline-offset:-.6cqw;box-shadow:0 .7cqw 3cqw #10222766;opacity:0}
@@ -18,8 +18,8 @@ button{cursor:pointer}button:hover{background:#8b321d}
 </style>
 <main><div id="camera"><canvas width="1920" height="1080" aria-label="選擇船隻查看介紹"></canvas></div>
 <header><small>鄭和下西洋</small><h1>船隊陣容 <i>大明</i></h1></header>
-<footer><strong>◇　點選船隻，探索各船職責</strong>船隻比例為美術復原示意，並非確證的歷史尺寸。</footer>
-<div id="tag"></div><aside inert><small></small><h2></h2><p></p><button>←　返回船隊</button></aside></main>
+<footer><strong>船隊分工</strong>船隻比例為美術復原示意，並非確證的歷史尺寸。</footer>
+<div id="tag"></div><aside inert><small></small><h2></h2><p></p><button>×</button></aside></main>
 <script>
 const $=s=>document.querySelector(s),main=$('main'),c=$('canvas'),ctx=c.getContext('2d'),card=$('aside'),tag=$('#tag')
 const pics=Array.from({length:6},(_,i)=>{let a=new Image;a.src=i+'.png';return a})
@@ -35,6 +35,7 @@ let active,hover,prev=0
 const sea=document.createElement('canvas');sea.width=1920;sea.height=1080
 const water=sea.getContext('2d')
 function frame(ms){
+ if(window.frameElement?.inert){setTimeout(()=>requestAnimationFrame(frame),200);return}
  requestAnimationFrame(frame)
  if(ms-prev<30)return
  let dt=(ms-prev)/1000,t=ms/1000;prev=ms

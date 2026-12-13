@@ -1,7 +1,4 @@
 const $=s=>document.querySelector(s), media={}, pending={}
-let index=0,busy=false
-const backgrounds=['cover','gate','court','ocean','fleet']
-const assets=[['cover','title','intro'],['gate'],['court','thorn','voyage','hull','compass'],['ocean','map'],['fleet']]
 async function prepare(key){
  const frame=key in originals, path=frame?originals[key]:'assets/'+files[key]
  try{
@@ -9,10 +6,18 @@ async function prepare(key){
  const video=path.endsWith('.mp4')
  const el=document.createElement(frame?'iframe':video?'video':'img')
  el.id=key
- if(video){el.playsInline=true;el.preload='auto';el.loop=el.muted=key==='ocean'}
- el.title=key==='fleet'?scenes[4]:key==='map'?'航海地圖':files[key]
+ if(video){el.playsInline=true;el.preload='auto';el.loop=key==='ocean';el.muted=true}
+ if(frame)el.inert=true
+ if(frame)el.title=key==='fleet'?'船隊陣容':'航海地圖'
  if(video){
-  el.src=path+'?stream=2'
+  // A local blob keeps the return seek accurate even without HTTP range support.
+  if(key==='voyage'){
+   try{
+    const response=await fetch(path)
+    if(!response.ok)throw Error(response.status)
+    el.src=URL.createObjectURL(await response.blob())
+   }catch{el.src=path}
+  }else el.src=path
   $('#layers').append(el)
   media[key]=el
   return el
@@ -44,205 +49,185 @@ async function prepare(key){
  }catch{return}
 }
 function load(key){return pending[key]??=prepare(key)}
-function preload(n){assets[n]?.forEach(load)}
-function render(){
- const [n,detail,copy]=steps[index],bg=backgrounds[n]
- preload(n+1)
- const missing=!media[bg]||detail&&!media[detail]||n===0&&!media.title
- document.body.classList.toggle('draft',!!missing)
- for(const [key,el] of Object.entries(media)){
- el.classList.toggle('active',key===bg||key===detail||key==='title'&&!n)
- el.inert=!el.classList.contains('active')
+const content=$('#content'), modal=$('dialog')
+let index=0, group=null, page=0, playing=null, loading=false
+const current=()=>lesson[index]
+const source=id=>pictures[id]||'assets/'+files[id]
+function enlarge(id){
+ const picture=$('dialog img')
+ picture.src=source(id)
+ picture.alt=captions[id]
+ $('dialog p').textContent=captions[id]+(pictures[id]?'　｜　齡記《亮點中國史2》第二版 · 圖版 '+Number(pictures[id].slice(14,16))+'':'')
+ modal.showModal()
+}
+modal.onclick=()=>modal.close()
+function add(tag,cls,html,parent=content){
+ const el=document.createElement(tag)
+ el.className=cls
+ el.innerHTML=html
+ parent.append(el)
+ return el
+}
+function button(cls,label,action,parent){
+ const b=add('button',cls,label,parent)
+ b.onclick=action
+ return b
+}
+function card([title,body,items],pos){
+ const panel=add('aside',pos,'<h2>'+title+'</h2><p>'+body+'</p>')
+ if(group!==null){
+ const close=button('close','×',reset,panel)
+ close.setAttribute('aria-label','收起')
  }
- $('#replay').hidden=!(index===1||index===sea)
- $('#ocean')?.classList.toggle('dim',detail==='map')
- $('aside').hidden=!copy
- document.body.dataset.scene=n
- $('aside').replaceChildren()
- $('aside').getAnimations().forEach(a=>{a.cancel();a.play()})
- copy?.forEach((line,i)=>{
-  const t=document.createElement(i?'div':'b');t.textContent=line;$('aside').append(t)
+ if(typeof items==='string')add('small','',items,panel)
+ else for(const id of items||[]){
+ const b=button('thumb','<img src="'+source(id)+'" alt="'+captions[id]+'">',()=>enlarge(id),panel)
+ b.title=captions[id]
+ }
+}
+function draw(){
+ const s=current()
+ content.replaceChildren()
+ content.dataset.scene=s.bg
+ $('#back').hidden=!index
+ $('#next').hidden=!index||s.bg==='arrival'||index===lesson.length-1
+ if(!index)button('start','開始',forward)
+ if(s.logo!==undefined&&group===null){
+ const logo=add('img','logo','')
+ logo.src='assets/n'+s.logo+'.png'
+ logo.alt=['鄭和與哥倫布','下西洋的影響','','下西洋的概況','下西洋的背景'][s.logo]
+ }
+ if(s.bg==='pair'&&!s.table)button('compare','比較航行事蹟',forward)
+ if(s.table){
+ const table=add('article','table','<table>'+comparison.map((row,i)=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table><small>「發現」沿用歐洲航海史視角。比較歷史貢獻時，不能單憑船隊規模判斷。<br>資料來源　齡記《亮點中國史2》第二版</small>')
+ button('close','×',back,table)
+ }
+ if(s.count){
+ const panel=add('article','summary','<h2>鄭和下西洋</h2>')
+ for(const [key,value] of summary.slice(0,s.count))add('div','row','<b>'+key+'</b><span>'+value+'</span>',panel)
+ if(s.count===3)button('home','↺　封面',()=>go(0),panel)
+ }
+ for(const [x,y,i,name] of s.spots||[]){
+ const b=button('spot','',()=>{
+ if(s.bg==='arrival')return go(index+1,true)
+ group=i;page=0;draw()
  })
- if(detail==='map')media.map?.contentWindow.showRoute(steps[index][4])
-
- $('#number').textContent='第 0'+(n+1)+' 幕　／　'+scenes[n]
- $('h1').textContent=detail==='thorn'?'心中之刺':detail==='map'?'航海地圖':n?scenes[n]:'鄭和下西洋'
- $('p').textContent=missing?['待接入確認版封面、標題及過場影片','待接入宮門定格畫面',detail?'待接入標題及原教材講解':'待接入朝堂背景及過場影片',detail?'待接入第一版地圖及航線互動':'待接入海面循環影片','待接入已確認的第五幕原始專案'][n]:''
- $('#advance').textContent=(steps[index][3]||'')+'　→'
- controls()
- $('#back').disabled=!index
- $('#next').disabled=index===steps.length-1
- ;[...$('#track').children].forEach((b,i)=>b.setAttribute('aria-current',i===n))
+ b.setAttribute('aria-label',name)
+ b.style.left=x+'%';b.style.top=y+'%'
+ }
+ if(group!==null){
+ const position=s.bg==='court'?'left':group===2?'lower':'right'
+ card(s.groups[group][page],position)
+ }else if(s.copy)card(s.copy,s.position)
 }
-const played=new Set()
-const statusButton=$('#status')
-let retry=null
-async function start(v){
- if(v.error)v.load()
- try{await v.play()}catch(err){
-  if(err.name!=='NotAllowedError')throw err
-  v.muted=true
-  await v.play()
+function reset(){group=null;page=0;draw()}
+function show(key){
+ for(const [name,el] of Object.entries(media)){
+ const active=name===key||key==='cover'&&name==='title'
+ el.classList.toggle('active',active)
+ el.inert=!active
+ if(!active&&el.tagName==='VIDEO')el.pause()
  }
 }
-async function transition(v,clip){
- v.currentTime=0
- const ended=new Promise((resolve,reject)=>{
-  v.onended=resolve
-  v.onerror=()=>reject(Error('video'))
-  v.onwaiting=()=>{statusButton.hidden=false}
-  v.onplaying=()=>{statusButton.hidden=true;v.classList.add('playing')}
-  v.onpause=()=>{if(!v.ended)reject(Error('paused'))}
- })
- try{
-  await Promise.all([start(v),ended])
-  played.add(clip)
- }finally{
-  v.onended=v.onpause=v.onwaiting=v.onplaying=v.onerror=null
+function movie(name){
+ const clip=media[name==='return'?'voyage':name]
+ playing=clip
+ content.hidden=$('nav').hidden=true
+ $('#skip').hidden=false
+ clip.classList.toggle('mirror',name==='return')
+ return new Promise(resolve=>{
+ function finish(){
+ if(!playing)return
+ clip.pause()
+ clip.onended=clip.onerror=clip.onplaying=clip.ontimeupdate=null
+ playing=null
+ $('#skip').hidden=true
+ resolve()
  }
-}
-async function go(to,linear=false,replay=false){
- if(busy||to<0||to>=steps.length)return
- busy=true
- retry=null
- document.body.classList.add('loading')
- const n=steps[to][0], clip=replay||linear&&to===index+1&&n!==steps[index][0]?({1:'intro',3:'voyage'})[n]:null
- const needs=[backgrounds[n],steps[to][1],n===0?'title':null].filter(Boolean)
- const ready=Promise.all(needs.map(load))
- const v=clip&&(replay||!played.has(clip))?await load(clip):null
- statusButton.textContent=v?'過場載入中…':'畫面載入中…'
- statusButton.hidden=true
- const timer=setTimeout(()=>{if(!v||v.paused||v.readyState<3)statusButton.hidden=false},450)
- try{
-  if(v){
-   if(clip==='voyage'){
-    document.body.classList.add('departing')
-    await new Promise(resolve=>setTimeout(resolve,500))
+ $('#skip').onclick=finish
+ clip.onended=clip.onerror=finish
+ clip.onplaying=()=>{
+  if(name==='return'&&clip.currentTime<3.45){
+   clip.ontimeupdate=()=>{
+    if(clip.currentTime>=3.5){clip.ontimeupdate=null;show(clip.id)}
    }
-   await transition(v,clip)
-  }
-  if(v)statusButton.textContent='畫面載入中…'
-  const loaded=await ready
-  if(loaded.some(x=>!x)){
-   needs.forEach(k=>{if(!media[k])delete pending[k]})
-   throw Error('asset')
-  }
-  if(n===3&&media.ocean.paused)await start(media.ocean)
-  document.body.classList.toggle('landing',!!v)
-  document.body.classList.toggle('entering',index===1&&to===2)
-  index=to
-  render()
-  statusButton.hidden=true
- }catch(err){
-  console.warn(err)
-  retry=()=>go(to,linear,replay)
-  statusButton.textContent='載入未完成，點此重試'
-  statusButton.hidden=false
- }finally{
-  document.body.classList.remove('departing')
-  clearTimeout(timer)
-  if(v)requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.remove('playing')))
-  document.body.classList.toggle('loading',!!retry)
-  busy=false
+  }else show(clip.id)
  }
-}
-statusButton.onclick=()=>retry?.()
-$('#replay').onclick=()=>go(index,false,true)
-const complete=new Set(),trail=[]
-const objects=[...document.querySelectorAll('#objects button')]
-const extra=$('#supplement')
-let scaleStep=-1
-const scaleNotes=[
- ['船隊陣容','各次船隊最少60餘艘，最多200餘艘。每次二至三萬人，隨行軍民近三萬人。'],
- ['主艦與護航','主艦寶船約四十至六十艘，另有戰船、運輸船、糧船等百多艘，配備精良。'],
- ['飛燕式陣形　·　出版社示意','中央為大型紅帆寶船，外圍由不同大小的船隻分層護航，另有小型船隊列。陣形移動靈活，各船協作保護主艦。此為重構示意，並非確證的歷史配置。']
-]
-function describe(lines){
- const a=$('aside')
- a.replaceChildren()
- a.hidden=!lines
- lines?.forEach((line,i)=>{
-  const t=document.createElement(i?'div':'b');t.textContent=line;a.append(t)
+ clip.muted=name==='return'
+ clip.currentTime=name==='return'?3.5:0
+ clip.play().catch(err=>{
+  if(playing!==clip)return
+  if(err.name!=='NotAllowedError')return finish()
+  clip.muted=true
+  clip.play().catch(finish)
+ })
  })
 }
-function showScale(i){
- scaleStep=i
- describe(scaleNotes[i])
- $('#scale').textContent=['船隊規模','查看編組','飛燕式','返回船隊'][i+1]
-}
-function bindFleet(){
- const w=media.fleet.contentWindow,d=w.document
- const update=()=>{
-  const focused=d.querySelector('main').classList.contains('focus')
-  $('#scale').hidden=$('#fleetBack').hidden=focused||index!==fleetIndex
-  if(focused&&index===fleetIndex){
-   showScale(-1)
-   if(d.querySelector('h2').textContent==='寶船')
-    d.querySelector('aside p').textContent='主艦，作戰能力強，主要供明朝官員及外國使節乘坐。據課堂簡報，長約146米、寬約50米。'
-  }
+async function go(to,animate=false){
+ if(loading||!lesson[to])return
+ loading=true
+ const s=lesson[to]
+ const ready=Promise.all([load(s.bg),...(to?[]:[load('title')])])
+ if(animate&&s.film){
+ await load(s.film==='return'?'voyage':s.film)
+ await movie(s.film)
  }
- new MutationObserver(update).observe(d.querySelector('main'),{attributes:true,attributeFilter:['class']})
-}
-function choose(i){visit(starts[i])}
-objects.forEach((b,i)=>b.onclick=()=>choose(i))
-function visit(to){
- if(busy)return
- trail.push(index)
- go(to,true)
-}
-function advance(){
- if(busy)return
- if(index===hall){
-  const first=objects.findIndex((_,i)=>!complete.has(i))
-  return first===-1?visit(mandate):choose(first)
+ const results=await ready
+ content.hidden=$('nav').hidden=false
+ loading=false
+ if(results.some(x=>!x)){
+ delete pending[s.bg]
+ if(!to)delete pending.title
+ button('retry','重新載入',()=>go(to))
+ return
  }
- const end=topics.findIndex(t=>t.at(-1)===steps[index])
- if(end>=0){complete.add(end);return visit(hall)}
- if(index===fleetIndex)return showScale(scaleStep===2?-1:scaleStep+1)
- visit(index+1)
+ index=to
+ show(s.bg)
+ if(s.bg==='ocean')media.ocean.play().catch(()=>{})
+ if(s.bg==='map')media.map.contentWindow.showRoute(s.level)
+ reset()
+ const next=lesson[index+1]
+ if(s.bg==='court')load('voyage')
+ if(next){
+ load(next.bg)
+ if(next.film)load(next.film==='return'?'voyage':next.film)
+ if(next.logo!==undefined)new Image().src='assets/n'+next.logo+'.png'
+ }
+}
+function leaveFleet(){
+ if(current().bg!=='fleet')return false
+ const doc=media.fleet.contentDocument
+ if(doc.querySelector('aside').inert)return false
+ doc.querySelector('button').click()
+ return true
+}
+function forward(){
+ if(loading||current().bg==='arrival'||leaveFleet())return
+ if(group!==null){
+ if(++page>=current().groups[group].length)return reset()
+ return draw()
+ }
+ go(index+1,true)
 }
 function back(){
- if(busy)return
- if(index===fleetIndex&&scaleStep>=0)return showScale(scaleStep-1)
- if(trail.length)go(trail.pop())
-}
-$('#fleetBack').onclick=back
-$('#scale').onclick=advance
-function controls(){
- const inHall=index===hall
- $('#objects').hidden=!inHall
- objects.forEach((b,i)=>b.classList.toggle('done',complete.has(i)))
- $('#objects span').textContent=complete.size===3?'三項背景已講解完畢　·　可點選物件重溫':'點選明成祖、地圖或寶船模型　　'+complete.size+' / 3'
- $('#advance').hidden=inHall&&complete.size!==3
- if(inHall)$('#advance').textContent='聽旨　→'
- document.body.classList.toggle('cutaway',index===starts[2]+2)
- if(media.hull)media.hull.onclick=advance
- extra.hidden=index!==starts[1]
- extra.textContent='宋代海外交通圖例'
- extra.onclick=()=>{
-  const open=extra.textContent==='返回講解'
-  describe(open?steps[index][2]:['宋代海外交通路線略圖','圖例　都城、市舶司、海外貿易路線。港口貿易貨物有絲、茶等。','南宋、臨安、明州、泉州、廣州、高麗、日本、占城、真臘、蒲甘、三佛齊、爪哇島、渤泥、天竺、大食、非洲、亞洲、大洋洲、南海、東海、渤海、黃河、長江。'])
-  extra.textContent=open?'宋代海外交通圖例':'返回講解'
+ if(loading||leaveFleet())return
+ if(group!==null){
+ if(!page)return reset()
+ page--;return draw()
  }
- $('#fleetBack').hidden=$('#scale').hidden=index!==fleetIndex
- if(index===fleetIndex){
-  showScale(-1)
-  if(!media.fleet.dataset.bound){bindFleet();media.fleet.dataset.bound=1}
- }
+ go(index-1)
 }
-
 function keys(e){
- if(e.defaultPrevented||e.repeat||busy)return
- if(retry&&e.key==='ArrowRight'){retry();return}
- if(index===fleetIndex&&media.fleet.contentDocument.querySelector('main.focus')){
-  if(['ArrowLeft','Escape'].includes(e.key))media.fleet.contentDocument.querySelector('button').click()
-  return
+ if(e.repeat||modal.open)return
+ if(e.key==='Escape'&&group!==null)return reset()
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+ e.preventDefault()
+ if(playing)return $('#skip').click()
+ if(e.key==='ArrowLeft')back()
+ else forward()
  }
- if(index===hall&&['1','2','3'].includes(e.key))return choose(+e.key-1)
- if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.key==='ArrowRight'?advance():back()}
 }
-document.addEventListener('keydown',keys)
 $('#back').onclick=back
-$('#advance').onclick=advance
-preload(0)
+$('#next').onclick=forward
+document.addEventListener('keydown',keys)
 go(0)
