@@ -105,7 +105,7 @@ function draw(){
  button('close','×',back,table)
  }
  if(s.count){
- const panel=add('article','summary','<h2>鄭和下西洋</h2>')
+ const panel=add('article','summary','<h2>鄭和下西洋</h2><div class="summary-flow">背景　→　概況　→　影響</div>')
  for(const [key,value] of summary.slice(0,s.count))add('div','row','<b>'+key+'</b><span>'+value+'</span>',panel)
  if(s.count===3)button('home','↺　封面',()=>go(0),panel)
  }
@@ -120,7 +120,13 @@ function draw(){
  if(group!==null){
  const position=s.bg==='court'?'left':group===2?'lower':'right'
  card(s.groups[group][page],position)
- }else if(s.copy)card(s.copy,s.position)
+ }else if(s.copy){
+ const reigns=['明成祖　1402 — 1424','明仁宗　1424 — 1425','明宣宗　1425 — 1435'];
+ const stage=reigns.indexOf(s.copy[0]);
+ if(s.bg==='ocean'&&stage>=0){
+ const panel=add('article','timeline','<h2>三朝遠航</h2><div class="timeline-track">'+['1405–1424｜首六次遠航','1424–1425｜暫停遠航','1431–1433｜第七次遠航'].map((v,i)=>'<div class="era '+(i<=stage?'revealed':'waiting')+'"><b>'+['明成祖','明仁宗','明宣宗'][i]+'</b><span>'+ (i<=stage?v:'')+'</span></div>').join('')+'</div><p>'+s.copy[1]+'</p>');
+ }else card(s.copy,s.position)
+ }
 }
 function reset(){group=null;page=0;draw()}
 function show(key){
