@@ -50,8 +50,8 @@ function openSeaRoute(event){
 function drawSea(){
  if(current().bg!=='ocean')return
  content.replaceChildren();content.dataset.scene='ocean';content.classList.add('sea-scope')
- $('#back').hidden=false;$('#next').hidden=true
- const heading=add('header','sea-heading','<h1>鄭和七下西洋</h1><p>1405 — 1433</p>')
+ $('#back').hidden=false;$('#next').hidden=false;$('#next').setAttribute('aria-label',seaStage===4?'船隊分工':'繼續')
+ const heading=add('header','sea-heading','<img src="assets/n3.png" alt="下西洋的概況">')
  const steps=add('div','sea-steps','')
  steps.setAttribute('aria-label','海上船隊教學內容')
  ;['鄭和其人','七次下西洋','船隊規模','航程範圍'].forEach((label,i)=>{

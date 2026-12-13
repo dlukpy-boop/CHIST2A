@@ -245,7 +245,7 @@ function chapter(s){
  if(s.logo===undefined)return
  const name=['鄭和與哥倫布','下西洋的影響','','下西洋的概況','下西洋的背景'][s.logo]
  const logo=button('logo','<img src="assets/n'+s.logo+'.png" alt="'+name+'">',()=>{
-  if(s.bg==='arrival')return forward()
+  if(s.bg==='arrival')return
   if(group!==null)return reset()
   if(s.bg==='court')return openIndex(s)
   choose(0)
@@ -277,7 +277,7 @@ function draw(enter=false){
  if(bg==='gate')return button('gate','進入朝堂',forward)
  chapter(s)
  for(const [x,y,i,name,w,h] of s.spots||[]){
- const b=button('object','<span>'+name+'</span>',()=>bg==='arrival'?forward():choose(i))
+ const b=button('object','<span>'+name+'</span>',()=>bg==='arrival'?go(index+1,true):choose(i))
  Object.assign(b.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'})
  b.setAttribute('aria-label',name)
  }
@@ -288,6 +288,11 @@ function draw(enter=false){
  button('','西洋與航程',()=>choose(1),seaPanel)
  button('','展開航海圖',forward,seaPanel)
  }
+ if(bg==='tribute'){
+  const choices=add('div','impact-choices','')
+  effects.forEach((rows,i)=>button('',rows[0][0],()=>choose(i),choices))
+ }
+ if(bg==='pair')button('compare-open','比較航行事蹟',()=>choose(0))
  if(bg==='fleet')button('manifest','船隊規模與組成',()=>choose(0))
  if(s.copy){
  const [title,body,ids]=s.copy
@@ -386,7 +391,8 @@ async function go(to,animate=false){
  }
  index=to
  show(layer)
- group=null;copyOpen=false
+ group=null;copyOpen=['edict','conflict'].includes(s.bg)
+ if(copyOpen)sheetAnchor={x:50,y:50}
  if(s.bg==='ocean')resetSea()
  content.hidden=$('nav').hidden=false
  draw()
@@ -411,7 +417,7 @@ function leaveFleet(){
  return true
 }
 function forward(){
- if(loading||leaveFleet())return
+ if(loading||current().bg==='arrival'||leaveFleet())return
  if(current().bg==='ocean')return seaForward()
  if(group!==null){
  if(++page>=current().groups[group].length)return reset()
@@ -425,6 +431,9 @@ function back(){
  if(group!==null){
  if(!page)return reset()
  page--;return draw()
+ }
+ if(current().bg==='fleet'){
+  return go(lesson.findIndex(s=>s.bg==='ocean')).then(()=>setSeaStage(4))
  }
  go(index===2?0:index-1)
 }
@@ -445,4 +454,10 @@ function keys(e){
 $('#back').onclick=back
 $('#next').onclick=forward
 document.addEventListener('keydown',keys)
-go(0)
+function openChapter(){
+ const target=location.hash.slice(1)
+ const start=lesson.findIndex(s=>s.bg===target)
+ go(Math.max(0,start))
+}
+window.addEventListener('hashchange',openChapter)
+openChapter()

@@ -34,3 +34,5 @@
 .sea-route-dialog::backdrop{background:#04121655}
 
 main:has(.sea-scope) nav{top:3%;bottom:auto;right:2%}
+.sea-scope .sea-heading{top:0;height:22%;width:32%}
+.sea-heading img{width:100%;height:100%;object-fit:contain}
