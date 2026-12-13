@@ -31,7 +31,22 @@ async function prepare(key){
  el.src=path
  $('#layers').append(el)
  if(!await ok){el.remove();return}
- if(frame)el.contentWindow.addEventListener('keydown',keys)
+ if(frame){
+  el.contentWindow.addEventListener('keydown',keys)
+  const doc=el.contentDocument
+  if(key==='map'){
+   const style=doc.createElement('style')
+   style.textContent='.sheet p,.sheet li{font-size:1.95cqw;line-height:1.48}.atlas .maptools button{font-size:1.52cqw;padding:.45em .55em}.maphead p{font-size:1.32cqw}.maphead{top:1%}.maphead h2{font-size:3.55cqw}.compare-table td{font-size:1.6cqw}'
+   doc.head.append(style)
+  }
+  const watched=doc.querySelector(key==='fleet'?'main':'dialog')
+  if(watched)new MutationObserver(()=>{
+   if(current().bg!==key||loading)return
+   const focused=key==='fleet'?watched.classList.contains('focus'):watched.open
+   $('nav').hidden=focused
+   if(key==='fleet')content.hidden=focused
+  }).observe(watched,{attributes:true,attributeFilter:['class','open']})
+ }
  if(key==='title'){
   const c=document.createElement('canvas'),g=c.getContext('2d')
   c.width=el.naturalWidth;c.height=el.naturalHeight
@@ -112,8 +127,9 @@ function draw(){
  content.replaceChildren()
  content.dataset.scene=bg
  $('#back').hidden=!index||group!==null
- $('#next').hidden=!index||group!==null||['gate','arrival','review'].includes(bg)
+ $('#next').hidden=!index||group!==null||['gate','arrival','review','ocean'].includes(bg)
  $('#next').setAttribute('aria-label',({court:'出海',ocean:'展開航海圖',fleet:'飛燕式陣形',conflict:'返航',tribute:'鄭和與哥倫布',pair:'總結'})[bg]||'繼續')
+ if(bg==='fleet')media.fleet.inert=group!==null
  if(group!==null)return detail(s)
  if(!index)return button('start','開始',forward)
  if(bg==='gate')return button('gate','進入朝堂',forward)
@@ -227,6 +243,7 @@ async function go(to,animate=false){
  if(s.bg==='far'&&animate)media.far.animate([{transform:'scale(1.32)'},{transform:'scale(1)'}],{duration:2500,easing:'ease-out'})
  const next=lesson[index+1]
  if(s.bg==='court')load('voyage')
+ if(s.bg==='ocean')load('fleet')
  if(next){
  load(next.bg==='review'?'ocean':next.bg)
  if(next.film)load(next.film==='return'?'voyage':next.film)
@@ -258,6 +275,8 @@ function back(){
 }
 function keys(e){
  if(e.repeat||modal.open)return
+ if(current().bg==='map'&&media.map.contentDocument.querySelector('dialog[open]'))return
+ if(e.key==='Escape'&&group===null&&current().bg==='fleet')return leaveFleet()
  if(!loading&&current().bg==='court'&&/^[123]$/.test(e.key))return choose(+e.key-1)
  if(e.key==='Escape'&&group!==null)return reset()
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){

@@ -40,10 +40,10 @@ h2{font-size:3.1cqw;color:#ffcf83;letter-spacing:.04em}
 p,.row{font-size:2.28cqw;line-height:1.48}
 small{display:block;font-size:1.6cqw;margin-top:1cqw}
 article,dialog,.horizon,.caption{pointer-events:auto}
-article,.horizon,.caption{background:linear-gradient(90deg,#041e22fa,#07272bf2 80%,#07272b00);padding:3cqw 6cqw 3cqw 3cqw}
+article,.horizon,.caption{background:linear-gradient(90deg,#041e22fa,#07272bf7 91%,#07272b00);padding:3cqw 6cqw 3cqw 3cqw}
 .study{inset:0 auto 0 0;width:55%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1cqw;animation:open .32s ease-out}
 @keyframes open{from{transform:translateX(-2cqw)}}
-.study.east{left:auto;right:0;background:linear-gradient(-90deg,#041e22fa,#07272bf2 80%,transparent);padding:3cqw 3cqw 3cqw 6cqw}
+.study.east{left:auto;right:0;background:linear-gradient(-90deg,#041e22fa,#07272bf7 91%,transparent);padding:3cqw 3cqw 3cqw 6cqw}
 .tabs{display:flex;gap:.55cqw;flex-wrap:wrap}
 .tabs button,.caption button,.horizon button{border-radius:0;border:0;border-bottom:.14cqw solid #d5ad68;padding:.36em .54em;font-size:1.82cqw}
 .selected{background:#a53920}
@@ -52,7 +52,7 @@ article,.horizon,.caption{background:linear-gradient(90deg,#041e22fa,#07272bf2 8
 .plate{display:flex;align-items:center;gap:1cqw;background:#fff0d6;color:#352717;border:none;border-radius:0;padding:.3cqw .9cqw}
 .plate:hover{color:white}
 .plate img{width:15cqw;height:7.4cqw;object-fit:contain}
-.plate:only-of-type img{height:13cqw;width:21cqw}
+.study:not(:has(.plate + .plate)) .plate img{height:12cqw;width:20cqw}
 dialog{background:#fff1d2;color:#292318;max-width:96vw;max-height:98dvh;text-align:center;padding:1cqw 4cqw;border:0}
 dialog::backdrop{background:#061010cc}
 dialog img{width:78cqw;height:43cqw;object-fit:contain}
@@ -68,3 +68,5 @@ dialog p{font-size:1.85cqw}
 .row{display:grid;grid-template-columns:10cqw 1fr;width:100%;text-align:left;border:none;border-radius:0;border-top:1px solid #bd9559;padding:1.6cqw 0}
 .review h2,.row:last-of-type{margin-bottom:1.6cqw}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.study .tabs{max-width:95%}.study p{text-wrap:pretty}.plate{flex-shrink:0}.plate img{background:#ffefd1}.object{touch-action:manipulation}
