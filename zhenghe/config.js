@@ -35,7 +35,7 @@ const topics=[
 ]
 const pictures={"39": "history/slide-14-image39.png", "31": "history/slide-08-image31.png", "63": "history/slide-33-image63-web.png", "32": "history/slide-10-image32.png", "40": "history/slide-14-image40.png", "80": "history/slide-41-image80-web.png", "35": "history/slide-12-image35.jpeg", "43": "history/slide-17-image43.png", "64": "history/slide-33-image64.png", "34": "history/slide-11-image34.png", "65": "history/slide-34-image65.jpeg", "27": "history/slide-06-image27.png", "61": "history/slide-32-image61.png", "42": "history/slide-15-image42.png", "79": "history/slide-41-image79.png", "69": "history/slide-36-image69.png", "38": "history/slide-13-image38.png", "62": "history/slide-33-image62.jpeg", "28": "history/slide-06-image28.png", "51": "history/slide-22-image51-web.png", "41": "history/slide-15-image41.jpeg", "37": "history/slide-13-image37.png", "78": "history/slide-40-image78.png", "49": "history/slide-21-image49.jpeg", "70": "history/slide-36-image70.png", "50": "history/slide-21-image50.png"}
 const comparison=[["項目", "鄭和", "哥倫布"], ["首航年份", "1405", "1492"], ["航行次數", "七次", "四次"], ["船隊規模", "最少60餘艘，最多200餘艘", "最少3艘，最多17艘"], ["船隊人數", "每次二至三萬人", "最少約90人，最多千餘人"], ["航線", "中國至東南亞、西亞、非洲東岸", "西班牙至中南美洲"], ["影響", "宣揚明朝國威；建立朝貢貿易制度；積極拓展天朝朝貢體系", "「發現」中南美洲新大陸；開拓歐洲的殖民事業"]]
-Object.assign(files,{edict:'n8.webp',conflict:'n7.webp',arrival:'n10.webp',tribute:'n9.webp',pair:'n5.png',near:'formation-landing.jpg',far:'bow-landing.jpg',fleetFormation:'fleet-to-formation.mp4',formationBow:'formation-to-bow.mp4',envoys:'n11.mp4',edictConflict:'edict-to-conflict.mp4'})
+Object.assign(files,{edict:'n8.webp',conflict:'n7.webp',arrival:'n10.webp',tribute:'n9.webp',pair:'n5.png',near:'formation-landing.jpg',far:'bow-landing.jpg',fleetFormation:'fleet-to-formation.mp4',formationBow:'formation-to-bow.mp4',envoys:'n11.mp4'})
 const captions={
  27:'鄭和像',28:'明成祖像',31:'西洋的範圍',32:'明太祖像',34:'明成祖像',35:'宋代海外交通路線略圖',37:'明朝形勢圖（1433年）',38:'明朝形勢圖圖例',39:'遠航船隻復原示意',40:'水密隔艙示意',41:'航海圖',42:'羅盤',43:'鄭和航海路線略圖',49:'飛燕式陣形示意',50:'飛燕',51:'鄭和下西洋浮雕',61:'蘇祿國王墓',62:'各國來朝圖',63:'「萬國來朝」印文',64:'「萬國來朝」印',65:'泉州市舶司遺址',69:'絲織品',70:'青花瓷',78:'鄭和航海圖',79:'東南亞',80:'印尼爪哇島三寶廟',
  hull:'水密隔艙剖面',compass:'水羅盤',thorn:'心中之刺'
@@ -88,7 +88,7 @@ const lesson=[
  {bg:'fleet',groups:[fleetNotes]},
  {bg:'near',film:'fleetFormation',copy:['飛燕式陣形','中央為紅帆寶船，各類船隻分層護航，移動靈活，外圍另有小型船隊列。這是當時世界上規模最大的遠洋航海行動，航程、時間和組織規模均達當時的頂峰。',[49,50]]},
  {bg:'edict',film:'formationBow',copy:['詔諭各國','鄭和每到一國，便向君主宣讀明帝詔諭，贈送禮物，邀請各國使節隨船隊訪華。']},
- {bg:'conflict',film:'edictConflict',groups:[conflict.slice(1)],copy:conflict[0]},
+ {bg:'conflict',groups:[conflict.slice(1)],copy:conflict[0]},
  {bg:'arrival',film:'return',logo:1,spots:[[42,51,0,'鄭和',12,54]]},
  {bg:'tribute',logo:1,film:'envoys',groups:effects,spots:[[19,39,0,'明成祖',16,38],[72,59,0,'外國使節',37,44],[22,84,1,'貿易貨物',40,27],[80,25,2,'長頸鹿',24,16],[33,38,3,'地圖',10,16]]},
  {bg:'pair',logo:0,groups:[comparison.slice(1)]},

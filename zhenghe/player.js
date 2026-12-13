@@ -331,7 +331,7 @@ async function dissolve(key){
  }
  outgoing.forEach(el=>{el.inert=true;el.classList.add('outgoing')})
  show(key)
- const opts={duration:680,easing:'ease-in-out'}
+ const opts={duration:current().bg==='conflict'?1100:680,easing:'ease-in-out'}
  const fades=outgoing.map(el=>el.animate([{opacity:1},{opacity:0}],opts))
  fades.push(content.animate([{opacity:0},{opacity:1}],opts))
  await Promise.allSettled(fades.map(a=>a.finished))
