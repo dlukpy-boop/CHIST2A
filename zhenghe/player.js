@@ -65,7 +65,11 @@ async function prepare(key){
    const focused=key==='fleet'?watched.classList.contains('focus'):watched.open
    if(focused){
     const panel=doc.querySelector(key==='fleet'?'aside':'.sheet')
-    panel.animate([{transform:'translateY(12cqw) scale(.025,.003)'},{transform:'scale(1,.008)',offset:.45},{transform:'scale(1,1)'}],{duration:enterDuration,easing:'cubic-bezier(.22,.7,.2,1)'})
+    panel.inert=true;panel.dataset.motion='opening'
+    panel.animate([{transform:'translateY(12cqw) scale(.025,.003)'},{transform:'scale(1,.008)',offset:.45},{transform:'scale(1,1)'}],{duration:enterDuration,easing:'cubic-bezier(.22,.7,.2,1)'}).finished.catch(()=>{}).then(()=>{
+     panel.dataset.motion='ready'
+     panel.inert=key==='fleet'&&!watched.classList.contains('focus')
+    })
    }
    $('nav').hidden=focused
    if(key==='fleet')content.hidden=focused

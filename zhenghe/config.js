@@ -8,7 +8,7 @@ const files = {
  voyage:'V03_朝堂至大海.mp4',
  ocean:'BG01_大明船隊_海面循環.mp4'
 }
-const originals={map:'map/index.html?v=20',fleet:'fleet/index.html?v=22'}
+const originals={map:'map/index.html?v=20',fleet:'fleet/index.html?v=23'}
 const scenes=['封面','步入皇宮','永樂朝堂','大海及航海地圖','大明船隊']
 files.hull='13.webp'
 files.compass='14.webp'

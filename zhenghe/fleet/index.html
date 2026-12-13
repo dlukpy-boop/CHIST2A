@@ -98,6 +98,7 @@ function select(s){
  $('aside small').textContent='船隊陣容　／　'+['','伍','肆','參','貳','壹'][s.id]
  $('aside h2').textContent=s.name;$('aside>p').textContent=s.info
  $('#ship-extra').open=false
+ $('aside>p').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.click()}}
  $('#ship-extra').hidden=s.id!==5
 }
 function hit(e){
