@@ -89,13 +89,15 @@ function draw(){
  const s=current()
  content.replaceChildren()
  content.dataset.scene=s.bg
+ content.dataset.detail=group===null?'closed':'open'
  $('#back').hidden=!index
  $('#next').hidden=!index||s.bg==='arrival'||index===lesson.length-1
  if(!index)button('start','開始',forward)
- if(s.logo!==undefined&&group===null){
+ const chapterLogo=s.logo??(s.bg==='court'?4:s.bg==='ocean'&&!s.count?3:s.bg==='tribute'?1:undefined)
+ if(chapterLogo!==undefined){
  const logo=add('img','logo','')
- logo.src='assets/n'+s.logo+'.png'
- logo.alt=['鄭和與哥倫布','下西洋的影響','','下西洋的概況','下西洋的背景'][s.logo]
+ logo.src='assets/n'+chapterLogo+'.png'
+ logo.alt=['鄭和與哥倫布','下西洋的影響','','下西洋的概況','下西洋的背景'][chapterLogo]
  }
  if(s.bg==='pair'&&!s.table)button('compare','比較航行事蹟',forward)
  if(s.table){
@@ -185,7 +187,7 @@ async function go(to,animate=false){
  show(s.bg)
  if(s.bg==='ocean')media.ocean.play().catch(()=>{})
  if(s.bg==='map')media.map.contentWindow.showRoute(s.level)
- reset()
+ if(s.bg==='tribute'&&animate){group=0;page=0;draw()}else reset()
  const next=lesson[index+1]
  if(s.bg==='court')load('voyage')
  if(next){
