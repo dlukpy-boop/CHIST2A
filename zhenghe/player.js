@@ -6,7 +6,7 @@ async function prepare(key){
  const video=path.endsWith('.mp4')
  const el=document.createElement(frame?'iframe':video?'video':'img')
  el.id=key
- if(video){el.playsInline=true;el.preload='auto';el.loop=key==='ocean';el.muted=true}
+ if(video){el.playsInline=true;el.preload='auto';el.loop=key==='ocean'||key==='seaLoop';el.muted=true}
  if(frame)el.inert=true
  if(frame)el.title=key==='fleet'?'船隊陣容':'航海地圖'
  if(video){
@@ -260,6 +260,8 @@ function openIndex(s){
 }
 function draw(enter=false){
  const s=current(),bg=s.bg
+ if(bg==='ocean')return drawSea()
+ content.classList.remove('sea-scope')
  content.replaceChildren()
  content.dataset.scene=bg
  $('#back').hidden=!index||group!==null
@@ -370,7 +372,7 @@ async function go(to,animate=false){
  loading=true;content.inert=true
  // The intro now lands directly in the court. Its final frame dissolves into that scene.
  if(lesson[to].bg==='gate')to=2
- const s=lesson[to],layer=s.bg==='review'?'ocean':s.bg
+ const s=lesson[to],layer=s.bg==='ocean'?'seaLoop':s.bg==='review'?'ocean':s.bg
  const film=animate?(to===2?'intro':s.film):null
  const ready=Promise.all([load(layer),...(to?[]:[load('title')])])
  if(film){
@@ -385,9 +387,10 @@ async function go(to,animate=false){
  index=to
  show(layer)
  group=null;copyOpen=false
+ if(s.bg==='ocean')resetSea()
  content.hidden=$('nav').hidden=false
  draw()
- if(layer==='ocean')media.ocean.play().catch(()=>{})
+ if(layer==='ocean'||layer==='seaLoop')media[layer].play().catch(()=>{})
  if(s.bg==='map')media.map.contentWindow.showRoute(s.level)
  if(film){
   filmLayer.dataset.phase='dissolve'
@@ -398,7 +401,7 @@ async function go(to,animate=false){
  if(s.bg==='far'&&animate)media.far.animate([{transform:'scale(1.32)'},{transform:'scale(1)'}],{duration:2500,easing:'ease-out'})
  for(const row of s.groups?.flat()||[]){for(const id of Array.isArray(row[2])?row[2]:[])if(id!=='thorn')new Image().src=source(id)}
  const next=lesson[index+1]
- if(next)load(next.bg==='review'?'ocean':next.bg)
+ if(next)load(next.bg==='ocean'?'seaLoop':next.bg==='review'?'ocean':next.bg)
 }
 function leaveFleet(){
  if(current().bg!=='fleet')return false
@@ -409,6 +412,7 @@ function leaveFleet(){
 }
 function forward(){
  if(loading||leaveFleet())return
+ if(current().bg==='ocean')return seaForward()
  if(group!==null){
  if(++page>=current().groups[group].length)return reset()
  return draw()
@@ -417,6 +421,7 @@ function forward(){
 }
 function back(){
  if(loading||leaveFleet())return
+ if(current().bg==='ocean')return seaBack()
  if(group!==null){
  if(!page)return reset()
  page--;return draw()
@@ -424,6 +429,7 @@ function back(){
  go(index===2?0:index-1)
 }
 function keys(e){
+ if(seaRouteDialog?.open)return
  if(e.repeat||closing||modal.open||textDialog.open)return
  if(current().bg==='map'&&media.map.contentDocument.querySelector('dialog[open]'))return
  if(e.key==='Escape'&&group===null&&current().bg==='fleet')return leaveFleet()
