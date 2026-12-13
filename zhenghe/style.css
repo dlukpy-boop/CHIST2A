@@ -99,3 +99,21 @@ dialog button{position:absolute;right:.7cqw;top:.7cqw;width:3.6cqw;height:3.6cqw
 .sea-panel,.sea-timeline,.sea-selected-voyage,.study:not([data-enter]),.sea-route-dialog[open]{animation:revealLesson .36s ease-out}
 .route-next{position:absolute;top:.7cqw;right:4.7cqw;height:3.3cqw}
 main:has(.sea-route-dialog[open]) nav{visibility:hidden}
+
+/* Rounded teaching cards share the existing ink and warm-gold palette. */
+.study,.review,dialog,.sea-scope .sea-panel{border-radius:1.2cqw;box-shadow:0 .8cqw 2.8cqw #02111366}
+.study:after{border-radius:inherit}
+.scene-label,.topic-index button,.event-link{border-radius:.7cqw}
+.tabs button,.image-picks button{border-radius:.45cqw}
+.comparison-study{left:6%;top:8%;width:88%;height:84%;gap:1cqw;padding:2cqw 2.8cqw}
+.comparison-scroll{flex:1;min-height:0;overflow:auto;scrollbar-color:#d6b77c #08292b}
+.voyage-comparison{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;text-align:left;font-size:1.95cqw;line-height:1.42}
+.voyage-comparison th,.voyage-comparison td{padding:.75cqw 1cqw;vertical-align:top;border-bottom:1px solid #dfbe7a55;overflow-wrap:anywhere}
+.voyage-comparison thead{position:sticky;top:0;z-index:1;background:#0b3035}
+.voyage-comparison thead th{font-size:2.4cqw;color:#ffdc99}
+.voyage-comparison th:first-child{width:18%;color:#ffdc99}
+.voyage-comparison tbody th{font-size:1.95cqw;font-weight:600}
+.voyage-comparison td{width:41%}
+.voyage-comparison .new-row{animation:comparison-row .5s ease-out both;background:#bf864315}
+.comparison-progress{font-size:1.45cqw;color:#dfc89f;text-align:right}
+@keyframes comparison-row{from{opacity:0;transform:translateY(.8cqw)}to{opacity:1;transform:translateY(0)}}

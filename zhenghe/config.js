@@ -8,7 +8,7 @@ const files = {
  voyage:'V03_朝堂至大海.mp4',
  ocean:'BG01_大明船隊_海面循環.mp4'
 }
-const originals={map:'map/index.html?v=4',fleet:'fleet/index.html?v=8'}
+const originals={map:'map/index.html?v=20',fleet:'fleet/index.html?v=20'}
 const scenes=['封面','步入皇宮','永樂朝堂','大海及航海地圖','大明船隊']
 files.hull='13.webp'
 files.compass='14.webp'
@@ -35,7 +35,7 @@ const topics=[
 ]
 const pictures={"39": "history/slide-14-image39.png", "31": "history/slide-08-image31.png", "63": "history/slide-33-image63-web.png", "32": "history/slide-10-image32.png", "40": "history/slide-14-image40.png", "80": "history/slide-41-image80-web.png", "35": "history/slide-12-image35.jpeg", "43": "history/slide-17-image43.png", "64": "history/slide-33-image64.png", "34": "history/slide-11-image34.png", "65": "history/slide-34-image65.jpeg", "27": "history/slide-06-image27.png", "61": "history/slide-32-image61.png", "42": "history/slide-15-image42.png", "79": "history/slide-41-image79.png", "69": "history/slide-36-image69.png", "38": "history/slide-13-image38.png", "62": "history/slide-33-image62.jpeg", "28": "history/slide-06-image28.png", "51": "history/slide-22-image51-web.png", "41": "history/slide-15-image41.jpeg", "37": "history/slide-13-image37.png", "78": "history/slide-40-image78.png", "49": "history/slide-21-image49.jpeg", "70": "history/slide-36-image70.png", "50": "history/slide-21-image50.png"}
 const comparison=[["項目", "鄭和", "哥倫布"], ["首航年份", "1405", "1492"], ["航行次數", "七次", "四次"], ["船隊規模", "最少60餘艘，最多200餘艘", "最少3艘，最多17艘"], ["船隊人數", "每次二至三萬人", "最少約90人，最多千餘人"], ["航線", "中國至東南亞、西亞、非洲東岸", "西班牙至中南美洲"], ["影響", "宣揚明朝國威；建立朝貢貿易制度；積極拓展天朝朝貢體系", "「發現」中南美洲新大陸；開拓歐洲的殖民事業"]]
-Object.assign(files,{edict:'n8.webp',conflict:'n7.webp',arrival:'n10.webp',tribute:'n9.webp',pair:'n5.png',near:'formation-landing.jpg',far:'bow-landing.jpg',fleetFormation:'fleet-to-formation.mp4',formationBow:'formation-to-bow.mp4',envoys:'n11.mp4'})
+Object.assign(files,{edict:'n8.webp',conflict:'n7.webp',arrival:'n10.webp',tribute:'n9.webp',pair:'n5.png',near:'formation-landing.jpg',far:'bow-landing.jpg',fleetFormation:'fleet-to-formation.mp4',formationBow:'formation-to-bow.mp4',envoys:'n11.mp4',edictConflict:'edict-to-conflict.mp4'})
 const captions={
  27:'鄭和像',28:'明成祖像',31:'西洋的範圍',32:'明太祖像',34:'明成祖像',35:'宋代海外交通路線略圖',37:'明朝形勢圖（1433年）',38:'明朝形勢圖圖例',39:'遠航船隻復原示意',40:'水密隔艙示意',41:'航海圖',42:'羅盤',43:'鄭和航海路線略圖',49:'飛燕式陣形示意',50:'飛燕',51:'鄭和下西洋浮雕',61:'蘇祿國王墓',62:'各國來朝圖',63:'「萬國來朝」印文',64:'「萬國來朝」印',65:'泉州市舶司遺址',69:'絲織品',70:'青花瓷',78:'鄭和航海圖',79:'東南亞',80:'印尼爪哇島三寶廟',
  hull:'水密隔艙剖面',compass:'水羅盤',thorn:'心中之刺'
@@ -48,7 +48,7 @@ const effects=[
  ['蘇祿國王來華','東南亞的蘇祿國王訪華，後來病逝於中國。',[61]],
  ['「萬國來朝」','明朝「天朝上國」的聲威遠播海外，達到宣揚國威的目的。',[64,63]]
  ],[
- ['促進貿易','《亮點中國史2》以「解除海禁」描述明成祖的政策。他在廣州、泉州、寧波重設市舶司，管理外國使團貿易，向朝貢貨物徵收關稅。',[65]],
+ ['促進貿易','明成祖在廣州、泉州、寧波重設市舶司，管理外國使團貿易，向朝貢貨物徵收關稅。',[65]],
  ['從朝貢到買賣','西洋使者來華朝貢，獲准在中國買賣。海外貿易興旺，帶動製瓷、絲織等手工業發展。',[70,69]]
  ],[
  ['文化交流','船隊把中國的物產、生產技術和風俗帶到各國，又帶回各地特產。榜葛剌進貢的長頸鹿，被稱為「麒麟」。'],
@@ -63,20 +63,20 @@ const sea=[
  ['七下西洋','1405 至 1433 年間，鄭和先後七次率領船隊出使西洋，歷時28年。'],
  ['明成祖　1402 — 1424','明成祖派鄭和出海，首六次遠航在他在位期間進行。',[34]],
  ['明仁宗　1424 — 1425','明仁宗在位期間，遠航暫停。'],
- ['明宣宗　1425 — 1435','明宣宗復航。按《亮點中國史2》的記述，鄭和在第七次下西洋途中病逝。'],
+ ['明宣宗　1425 — 1435','明宣宗復航。鄭和在第七次下西洋途中病逝。'],
  ['西洋','當時的「西洋」是指南海、印度洋、波斯灣一帶。',[31]],
- ['航程範圍','船隊從劉家港南下東南亞，西經印度洋，分航波斯灣，最遠到達非洲東岸，走訪三十餘國。課本記總航程七萬多海里。圖中地名不代表鄭和本人均曾到訪。',[43]]
+ ['航程範圍','船隊從劉家港南下東南亞，西經印度洋，分航波斯灣，最遠到達非洲東岸，走訪三十餘國。總航程七萬多里。',[43]]
 ]
 const fleetNotes=[
- ['船隊陣容','按航行事蹟比較表，船隊最少60餘艘，最多200餘艘，每次二至三萬人。課本另概述船隊約二百多艘，隨行軍民近三萬人，組織嚴密。',[51]],
+ ['船隊陣容','船隊最少60餘艘，最多200餘艘，每次二至三萬人。船隊約二百多艘，隨行軍民近三萬人，組織嚴密。',[51]],
  ['寶船與護航船隻','主艦寶船約四十至六十艘，另有戰船、運輸船、糧船等百多艘，配備精良。'],
- ['寶船有多大？','寶船作戰能力強，主要供明朝官員及外國使節乘坐。《亮點中國史2》列長約146米、寬約50米，實際尺寸尚有爭議。']
+ ['寶船有多大？','寶船作戰能力強，主要供明朝官員及外國使節乘坐。長約146米、寬約50米。']
 ]
 const conflict=[
  ['平息糾紛','遇有不順從的，鄭和會以武力降服。他也曾協助各國掃除盜賊、平息內亂。'],
  ['錫蘭山國','南亞強國錫蘭山國經常欺負鄰國。國王亞烈苦奈兒發兵圍攻到訪的船隊，鄭和反擊，俘獲國王及其家屬，押回中國。','整理自鄭一均《鄭和全傳》'],
- ['明成祖的處置','明成祖釋放亞烈苦奈兒，另選賢者為新王。教材把此事與「奠定東南亞和平」相連，事發地錫蘭則位於南亞。','鄭一均《鄭和全傳》節述及《亮點中國史2》'],
- ['從事件看明朝聲威','一種推論是，鄭和打敗強國，明成祖又寬待被俘國王，使各國認為明朝無意侵略，並折服於其軍力，因而聲威遠播。']
+ ['明成祖的處置','明成祖釋放亞烈苦奈兒，另選賢者為新王。','鄭一均《鄭和全傳》節述及《亮點中國史2》'],
+ ['從事件看明朝聲威','鄭和打敗強國，明成祖又寬待被俘國王，使各國認為明朝無意侵略，並折服於其軍力，因而聲威遠播。']
 ]
 const audience=['鄭和受命','鄭和是明成祖的親信、得力太監，奉命出使西洋。',[27,28]]
 const lesson=[
@@ -86,11 +86,9 @@ const lesson=[
  {bg:'ocean',film:'voyage',logo:3,groups:[sea.slice(1,4),sea.slice(4)]},
  ...Array.from({length:5},(_,level)=>({bg:'map',level})),
  {bg:'fleet',groups:[fleetNotes]},
- {bg:'near',film:'fleetFormation',copy:['飛燕式陣形','中央為紅帆寶船，各類船隻分層護航，移動靈活。陣形屬復原示意，實際配置未有定論。',[49,50]]},
- {bg:'far',film:'formationBow',copy:['遠洋航海','外圍另有小型船隊列。這是當時世界上規模最大的遠洋航海行動，航程、時間和組織規模均達當時的頂峰。']},
- {bg:'edict',copy:['詔諭各國','鄭和每到一國，便向君主宣讀明帝詔諭，贈送禮物，邀請各國使節隨船隊訪華。']},
- // n6.mp4 shows the returning envoys. Keep it out of the dispute scene.
- {bg:'conflict',groups:[conflict.slice(1)],copy:conflict[0]},
+ {bg:'near',film:'fleetFormation',copy:['飛燕式陣形','中央為紅帆寶船，各類船隻分層護航，移動靈活，外圍另有小型船隊列。這是當時世界上規模最大的遠洋航海行動，航程、時間和組織規模均達當時的頂峰。',[49,50]]},
+ {bg:'edict',film:'formationBow',copy:['詔諭各國','鄭和每到一國，便向君主宣讀明帝詔諭，贈送禮物，邀請各國使節隨船隊訪華。']},
+ {bg:'conflict',film:'edictConflict',groups:[conflict.slice(1)],copy:conflict[0]},
  {bg:'arrival',film:'return',logo:1,spots:[[42,51,0,'鄭和',12,54]]},
  {bg:'tribute',logo:1,film:'envoys',groups:effects,spots:[[19,39,0,'明成祖',16,38],[72,59,0,'外國使節',37,44],[22,84,1,'貿易貨物',40,27],[80,25,2,'長頸鹿',24,16],[33,38,3,'地圖',10,16]]},
  {bg:'pair',logo:0,groups:[comparison.slice(1)]},

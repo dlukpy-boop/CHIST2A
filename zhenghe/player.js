@@ -34,16 +34,10 @@ async function prepare(key){
   const doc=el.contentDocument
   if(key==='map'){
    const style=doc.createElement('style')
-   style.textContent=`.sheet{width:80cqw!important;min-height:32cqw;max-height:45cqw;background:rgba(5,29,34,.82)!important;backdrop-filter:blur(3px);border:1px solid #e7c98a88;padding:2.5cqw 3cqw}.sheet p,.sheet li{font-size:2.35cqw!important;line-height:1.45}.sheet h2{font-size:3.3cqw}.sheet .credit{display:none!important}.sheet img{height:28cqw;cursor:zoom-in}.atlas .maptools button{font-size:1.52cqw;padding:.45em .55em}.maphead p{font-size:1.32cqw}`
+   style.textContent=`.sheet{border-radius:1.2cqw;width:80cqw!important;min-height:32cqw;max-height:45cqw;background:rgba(5,29,34,.82)!important;backdrop-filter:blur(3px);border:1px solid #e7c98a88;padding:2.5cqw 3cqw}.sheet p,.sheet li{font-size:2.35cqw!important;line-height:1.45}.sheet h2{font-size:3.3cqw}.sheet .credit{display:none!important}.sheet img{height:28cqw;cursor:zoom-in}.atlas .maptools button{font-size:1.52cqw;padding:.45em .55em}.maphead p{font-size:1.32cqw}`
    doc.head.append(style)
   }
   if(key==='fleet'){
-   const style=doc.createElement('style')
-   style.textContent=`aside{left:10%!important;top:13%;width:80%;height:74%;padding:3cqw 4cqw;background:rgba(5,29,34,.79);backdrop-filter:blur(3px);color:#fff0d4;outline:none;border:1px solid #e7c98a99;box-shadow:0 .7cqw 2.5cqw #02111366;display:flex;flex-direction:column;justify-content:center;transition:none;overflow:hidden}aside small{color:#e8c994}aside h2{color:#ffdc99;width:47%;font-size:3.3cqw;letter-spacing:.04em;border:0}aside p{width:47%;font-size:2.65cqw;line-height:1.55;min-height:0;cursor:zoom-in}aside button{position:absolute;top:1cqw;right:1cqw;font-size:2.2cqw;border:0;padding:0;width:3.6cqw;height:3.6cqw;background:none}.focus aside{transition-delay:0s}.ship-portrait{position:absolute;right:3cqw;top:6cqw;width:43%;height:28cqw;object-fit:contain;cursor:zoom-in}`
-   doc.head.append(style)
-   const picture=doc.createElement('img');picture.className='ship-portrait'
-   doc.querySelector('aside').append(picture)
-   picture.onclick=()=>{const img=$('dialog img');img.src=picture.src;img.alt=picture.alt;$('dialog p').textContent=picture.alt;modal.showModal()}
    const close=doc.querySelector('aside button'),nativeClose=close.onclick
    close.addEventListener('click',async e=>{
     e.preventDefault();e.stopImmediatePropagation()
@@ -71,10 +65,6 @@ async function prepare(key){
    const focused=key==='fleet'?watched.classList.contains('focus'):watched.open
    if(focused){
     const panel=doc.querySelector(key==='fleet'?'aside':'.sheet')
-    if(key==='fleet'){
-     const name=doc.querySelector('aside h2').textContent,id={'戰船':1,'座船':2,'糧船':3,'馬船':4,'寶船':5}[name]
-     const img=doc.querySelector('.ship-portrait');img.src=''+id+'.png';img.alt=name
-    }
     panel.animate([{transform:'translateY(12cqw) scale(.025,.003)'},{transform:'scale(1,.008)',offset:.45},{transform:'scale(1,1)'}],{duration:enterDuration,easing:'cubic-bezier(.22,.7,.2,1)'})
    }
    $('nav').hidden=focused
@@ -214,6 +204,7 @@ function sheet(title,body,ids,enter=false){
  return panel
 }
 function detail(s,enter=false){
+ if(s.bg==='pair')return drawComparison(enter)
  const rows=s.groups[group], [title,body,ids]=rows[page]
  const panel=sheet(title,s.bg==='pair'?'':body,s.bg==='pair'?null:ids,enter)
  const tabs=add('div','tabs','',panel)
@@ -226,19 +217,34 @@ function detail(s,enter=false){
   if(s.bg==='fleet')label=['船隊規模','組成','寶船尺寸'][i]
   button(i===page?'selected':'',label,()=>choose(group,i),tabs).setAttribute('aria-pressed',i===page)
  })
- if(s.bg==='pair'){
-  const prose=panel.querySelector('.prose');prose.replaceChildren()
-  for(let i=1;i<=2;i++){
-   const col=add('div','column','<b>'+comparison[0][i]+'</b><p>'+rows[page][i]+'</p>',prose)
-   zoomable(col.querySelector('p'),title+' · '+comparison[0][i],rows[page][i])
-  }
-  if(page===rows.length-1)add('small','','「發現」沿用歐洲航海史視角。比較歷史貢獻時，不能單憑船隊規模判斷。',prose)
- }
  if(timeline){
   const line=add('div','line','',panel.querySelector('.prose'))
   panel.querySelector('.prose').prepend(line)
   for(let i=0;i<=page;i++)add('div','',rows[i][0].slice(0,3)+'<br>'+['1405 起 · 首六航','1424 起 · 暫停','1431–1433 · 第七航'][i],line)
  }
+ revealSheet(panel)
+}
+function drawComparison(enter=false){
+ const rows=comparison.slice(1)
+ const panel=add('article','study comparison-study','')
+ panel.setAttribute('aria-label','鄭和與哥倫布比較表')
+ if(enter)panel.dataset.enter='true'
+ button('close','×',reset,panel).setAttribute('aria-label','收起')
+ add('h2','','鄭和與哥倫布',panel)
+ const wrap=add('div','comparison-scroll','',panel)
+ const table=add('table','voyage-comparison','',wrap)
+ table.innerHTML='<thead><tr><th scope="col">項目</th><th scope="col">鄭和</th><th scope="col">哥倫布</th></tr></thead>'
+ const body=add('tbody','','',table)
+ rows.slice(0,page+1).forEach(([title,left,right],i)=>{
+  const row=add('tr',i===page?'new-row':'','',body)
+  add('th','',title,row).scope='row'
+  for(const [name,text] of [['鄭和',left],['哥倫布',right]]){
+   const cell=add('td','',text,row)
+   zoomable(cell,title+' · '+name,text)
+  }
+ })
+ add('div','comparison-progress','已顯示 '+(page+1)+' / '+rows.length+' 項',panel)
+ wrap.scrollTop=wrap.scrollHeight
  revealSheet(panel)
 }
 function chapter(s){
@@ -266,7 +272,8 @@ function draw(enter=false){
  content.dataset.scene=bg
  $('#back').hidden=!index
  $('#next').hidden=!index||['gate','arrival','review'].includes(bg)
- $('#next').setAttribute('aria-label',group!==null?'下一頁':({court:'出海',ocean:'展開航海圖',fleet:'飛燕式陣形',conflict:'返航',tribute:'鄭和與哥倫布',pair:'總結'})[bg]||'繼續')
+ $('#next').textContent=bg==='pair'&&group!==null?(page<comparison.length-2?'下一項 →':'總結 →'):'下一頁 →'
+ $('#next').setAttribute('aria-label',group!==null?(bg==='pair'?(page<comparison.length-2?'下一項':'總結'):'下一頁'):({court:'出海',ocean:'展開航海圖',fleet:'飛燕式陣形',conflict:'返航',tribute:'鄭和與哥倫布',pair:'總結'})[bg]||'繼續')
  if(bg==='fleet')media.fleet.inert=group!==null
  if(bg==='court'){
  const thorn=button('thorn','<img src="assets/'+files.thorn+'" alt="心中之刺">',()=>choose(0,4))
@@ -288,12 +295,7 @@ function draw(enter=false){
  button('','西洋與航程',()=>choose(1),seaPanel)
  button('','展開航海圖',forward,seaPanel)
  }
- if(bg==='tribute'){
-  const choices=add('div','impact-choices','')
-  effects.forEach((rows,i)=>button('',rows[0][0],()=>choose(i),choices))
- }
  if(bg==='pair')button('compare-open','比較航行事蹟',()=>choose(0))
- if(bg==='fleet')button('manifest','船隊規模與組成',()=>choose(0))
  if(s.copy){
  const [title,body,ids]=s.copy
  button('scene-label',title,()=>{if(copyOpen)return reset();sheetAnchor={...anchor};copyOpen=true;draw(true)})
@@ -305,7 +307,7 @@ function draw(enter=false){
  }
  if(bg==='review'){
  const end=add('article','review','<h2>鄭和下西洋</h2>')
- summary.forEach(([k,v],i)=>button('row','<b>'+k+'</b><span>'+v+'</span>',()=>go([2,3,15][i],true),end))
+ summary.forEach(([k,v],i)=>button('row','<b>'+k+'</b><span>'+v+'</span>',()=>go(lesson.findIndex(s=>s.bg===['court','ocean','tribute'][i]),true),end))
  button('','返回封面',()=>go(0),end)
  }
 }
@@ -458,8 +460,9 @@ async function go(to,animate=false){
 function leaveFleet(){
  if(current().bg!=='fleet')return false
  const doc=media.fleet.contentDocument
+ if(!doc.querySelector('#overview').hidden){doc.querySelector('#overview button').click();return true}
  if(doc.querySelector('aside').inert)return false
- doc.querySelector('button').click()
+ doc.querySelector('aside button').click()
  return true
 }
 function forward(){
@@ -467,7 +470,8 @@ function forward(){
  leaveFleet()
  if(current().bg==='ocean')return seaForward()
  if(group!==null){
- if(++page>=current().groups[group].length)return reset()
+ if(page+1>=current().groups[group].length){if(current().bg==='pair')return go(index+1,true);return reset()}
+ page++
  return draw()
  }
  go(index+1,true)
@@ -502,7 +506,7 @@ $('#back').onclick=back
 $('#next').onclick=forward
 document.addEventListener('keydown',keys)
 function openChapter(){
- const target=location.hash.slice(1)
+ const hash=location.hash.slice(1),target=hash==='far'?'edict':hash
  const start=lesson.findIndex(s=>s.bg===target)
  go(Math.max(0,start))
 }

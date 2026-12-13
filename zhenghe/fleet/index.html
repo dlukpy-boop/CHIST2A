@@ -15,11 +15,24 @@ aside{width:34%;top:20%;background:linear-gradient(120deg,#ffebba,#ebc78c);color
 aside small{color:#933820}h2{font-size:3.4cqw;margin:.12em 0;letter-spacing:.15em;border-bottom:1px solid #a98250;padding-bottom:.2em}p{font-size:2.1cqw;line-height:1.5;min-height:5.6cqw}
 button{cursor:pointer}button:hover{background:#8b321d}
 .focus header,.focus strong{opacity:0}.focus aside{opacity:1;transition-delay:.76s;pointer-events:auto}
+
+[hidden]{display:none!important}
+aside{width:32%;top:22%;padding:2.2cqw 2.4cqw;border:1px solid #e7c98a99;border-radius:1.2cqw;outline:none;background:rgba(5,29,34,.88);color:#fff0d4;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 .7cqw 2.5cqw #02111366;transform-origin:center;overflow:hidden}
+aside small{color:#e8c994;font-size:1.2cqw}aside h2{color:#ffdc99;font-size:3.1cqw;border:0;letter-spacing:.08em;padding-right:2cqw}
+aside p{font-size:2.15cqw;line-height:1.5;min-height:0;margin:.7em 0;cursor:zoom-in}
+aside button,#overview>button{position:absolute;top:.7cqw;right:.7cqw;width:3cqw;height:3cqw;padding:0;border:0;border-radius:50%;font-size:2cqw;background:transparent}
+.focus aside{transition-delay:0s}.focus footer{opacity:0;pointer-events:none}
+details{border-top:1px solid #e7c98a55;padding-top:.7cqw;font-size:1.7cqw}summary{cursor:pointer;color:#ffdc99}details p{font-size:2cqw}
+footer{pointer-events:none}#fleet-overview{pointer-events:auto;font-size:1.65cqw;border-radius:.7cqw;margin-left:1cqw}
+#overview{position:absolute;left:4%;top:20%;width:30%;padding:2cqw 2.3cqw;border:1px solid #e7c98a99;border-radius:1.2cqw;background:#051d22ed;box-shadow:0 .7cqw 2.5cqw #02111366}
+#overview h2{font-size:2.5cqw;color:#ffdc99;border:0;padding-right:1cqw}#overview p{font-size:2cqw;line-height:1.8;min-height:0;margin-bottom:0}#overview b{color:#ffdc99;margin-right:.5em}
+#overview{z-index:3}.focus footer{visibility:hidden}
+.ship-hotspot{position:absolute;opacity:0;z-index:1;pointer-events:auto;background:transparent;border:0;padding:0;font-size:0}.ship-hotspot:focus-visible{opacity:1;outline:2px solid #ffdc99;font-size:1.5cqw;color:#ffe9b7}.focus #ship-controls{display:none}
 </style>
 <main><div id="camera"><canvas width="1920" height="1080" aria-label="選擇船隻查看介紹"></canvas></div>
 <header><small>鄭和下西洋</small><h1>船隊陣容 <i>大明</i></h1></header>
-<footer><strong>船隊分工</strong>船隻比例為美術復原示意，並非確證的歷史尺寸。</footer>
-<div id="tag"></div><aside inert><small></small><h2></h2><p></p><button>×</button></aside></main>
+<footer><strong>船隊分工</strong><button id="fleet-overview" aria-expanded="false">船隊規模與組成</button></footer><article id="overview" hidden><button aria-label="收起船隊規模">×</button><h2>船隊規模與組成</h2><p><b>40至60艘</b>寶船<br><b>百多艘</b>其他船隻<br><b>近三萬人</b>隨行軍民</p></article>
+<div id="tag"></div><aside inert><small></small><h2></h2><p tabindex="0" role="button" aria-label="放大船隻介紹"></p><details id="ship-extra"><summary>寶船尺寸</summary><p>長約146米，寬約50米。</p></details><button aria-label="收起船隻介紹">×</button></aside><div id="ship-controls" role="group" aria-label="選擇船隻"></div></main>
 <script>
 const $=s=>document.querySelector(s),main=$('main'),c=$('canvas'),ctx=c.getContext('2d'),card=$('aside'),tag=$('#tag')
 const pics=Array.from({length:6},(_,i)=>{let a=new Image;a.src=i+'.png';return a})
@@ -31,6 +44,7 @@ const ships=[
 [2,'座船','負責護航及作戰。',.54,.204,.909,43,2,1715,878],
 [1,'戰船','負責軍事作戰及保護船隊。',.41,.806,.925,102,12,1566,869]
 ].map(([id,name,info,r,x,y,l,u,w,h])=>({id,name,info,x:x*1920,y:y*1080,w:r*768,h:r*768*h/w,l,u,scale:r*768/w}))
+ships.forEach(s=>{const b=document.createElement('button');b.textContent=s.name;b.setAttribute('aria-label','介紹'+s.name);b.className='ship-hotspot';Object.assign(b.style,{left:(s.x-s.w/2)/19.2+'%',top:(s.y-s.h)/10.8+'%',width:s.w/19.2+'%',height:s.h/10.8+'%'});b.onclick=()=>select(s);$('#ship-controls').append(b)})
 let active,hover,prev=0
 const sea=document.createElement('canvas');sea.width=1920;sea.height=1080
 const water=sea.getContext('2d')
@@ -75,14 +89,15 @@ function frame(ms){
 // 後續拉高鏡頭及飛燕陣形可獨立調用此函式
 function cameraTo(z,x,y){$('#camera').style.transform='translate('+x*100+'%,'+y*100+'%) scale('+z+')'}
 function select(s){
- active=s;hover=null;tag.style.opacity=0;c.style.cursor='default'
+ overview(false);active=s;hover=null;tag.style.opacity=0;c.style.cursor='default'
  main.classList.toggle('focus',!!s);card.inert=!s
  if(!s)return cameraTo(1,0,0)
  let left=s.x<700,z=Math.min(3.6,1070/s.w),clamp=v=>Math.max(1-z,Math.min(0,v))
  cameraTo(z,clamp((left?.33:.667)-z*s.x/1920),clamp(.51-z*(s.y-s.h*.53)/1080))
  card.style.left=left?'65%':'5%'
  $('aside small').textContent='船隊陣容　／　'+['','伍','肆','參','貳','壹'][s.id]
- $('h2').textContent=s.name;$('p').textContent=s.info
+ $('h2').textContent=s.name;$('aside>p').textContent=s.info
+ $('#ship-extra').hidden=s.id!==5
 }
 function hit(e){
  let r=c.getBoundingClientRect(),p=new DOMPoint((e.clientX-r.x)*1920/r.width,(e.clientY-r.y)*1080/r.height)
@@ -99,8 +114,11 @@ c.onpointermove=e=>{
 }
 c.onpointerleave=()=>{hover=null;tag.style.opacity=0}
 c.onclick=e=>{if(!active&&hit(e))select(hit(e))}
-$('button').onclick=()=>select(null)
-onkeydown=e=>{if(e.key==='Escape')select(null)}
+$('aside button').onclick=()=>select(null)
+function overview(open){$('#overview').hidden=!open;$('#fleet-overview').setAttribute('aria-expanded',open)}
+$('#fleet-overview').onclick=()=>overview($('#overview').hidden)
+$('#overview button').onclick=()=>overview(false)
+onkeydown=e=>{if(e.key==='Escape'){select(null);overview(false)}}
 Promise.all(pics.map(a=>a.decode())).then(()=>{
  for(let s of ships){
  let a=pics[s.id],m=document.createElement('canvas');m.width=a.width;m.height=a.height
