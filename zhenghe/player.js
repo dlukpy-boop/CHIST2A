@@ -154,8 +154,9 @@ function magnify(title,body){
  add('h2','',title,textDialog)
  add('p','',body,textDialog)
  sheetAnchor={...anchor}
+ textDialog.inert=true;textDialog.dataset.motion='opening'
  textDialog.showModal()
- animateSheet(textDialog).then(()=>textDialog.getAnimations().forEach(a=>a.cancel()))
+ animateSheet(textDialog).then(()=>{textDialog.getAnimations().forEach(a=>a.cancel());textDialog.inert=false;textDialog.dataset.motion='ready'})
 }
 async function closeText(){
  if(textDialog.dataset.closing)return

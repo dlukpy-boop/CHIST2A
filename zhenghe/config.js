@@ -86,7 +86,7 @@ const lesson=[
  {bg:'ocean',film:'voyage',logo:3,groups:[sea.slice(1,4),sea.slice(4)]},
  ...Array.from({length:5},(_,level)=>({bg:'map',level})),
  {bg:'fleet',groups:[fleetNotes]},
- {bg:'near',film:'fleetFormation',copy:['飛燕式陣形','中央為紅帆寶船，各類船隻分層護航，移動靈活，外圍另有小型船隊列。這是當時世界上規模最大的遠洋航海行動，航程、時間和組織規模均達當時的頂峰。',[49,50]]},
+ {bg:'near',film:'fleetFormation',copy:['飛燕式陣形','中央為紅帆寶船，各類船隻分層護航，移動靈活，外圍另有小型船隊列。',[49,50]]},
  {bg:'edict',film:'formationBow',copy:['詔諭各國','鄭和每到一國，便向君主宣讀明帝詔諭，贈送禮物，邀請各國使節隨船隊訪華。']},
  {bg:'conflict',groups:[conflict.slice(1)],copy:conflict[0]},
  {bg:'arrival',film:'return',logo:1,spots:[[42,51,0,'鄭和',12,54]]},
