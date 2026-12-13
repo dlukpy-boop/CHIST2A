@@ -53,6 +53,17 @@ async function prepare(key){
     nativeClose();doc.querySelector('aside').getAnimations().forEach(a=>a.cancel());close.disabled=false
    },true)
   }
+  if(key==='map'){
+   const d=doc.querySelector('dialog');let folding=false
+   const fold=async()=>{
+    if(folding)return;folding=true
+    const panel=doc.querySelector('.sheet')
+    await panel.animate([{transform:'scale(1,1)'},{transform:'scale(1,.008)',offset:.55},{transform:'scale(.025,.003)'}],{duration:exitDuration,easing:'ease-in',fill:'forwards'}).finished.catch(()=>{})
+    doc.defaultView.closeDetail();panel.getAnimations().forEach(a=>a.cancel());folding=false
+   }
+   doc.addEventListener('click',e=>{if(e.target.closest('#close')){e.preventDefault();e.stopImmediatePropagation();fold()}},true)
+   d.addEventListener('cancel',e=>{e.preventDefault();fold()})
+  }
   const watched=doc.querySelector(key==='fleet'?'main':'dialog')
   doc.addEventListener('click',e=>{if(key==='map'&&e.target.matches('.sheet img')){const pic=$('dialog img');pic.src=e.target.src;pic.alt=e.target.alt;$('dialog p').textContent=e.target.alt;modal.showModal();return}const para=e.target.closest('p');if(para&&para.closest(key==='fleet'?'aside':'dialog')){const title=doc.querySelector(key==='fleet'?'aside h2':'dialog h2')?.textContent||'航海圖';magnify(title,para.textContent)}})
   if(watched)new MutationObserver(()=>{
@@ -107,7 +118,8 @@ function animateSheet(panel,reverse=false){
 }
 function revealSheet(panel){
  if(!panel.dataset.enter)return
- animateSheet(panel).then(()=>{panel.getAnimations().forEach(a=>a.cancel())})
+ panel.inert=true;panel.dataset.motion='opening'
+ animateSheet(panel).then(()=>{panel.getAnimations().forEach(a=>a.cancel());panel.inert=false;panel.dataset.motion='ready'})
 }
 const current=()=>lesson[index]
 const source=id=>pictures[id]||'assets/'+files[id]
@@ -144,14 +156,21 @@ textDialog.setAttribute('aria-label','放大文字')
 $('main').append(textDialog)
 function magnify(title,body){
  textDialog.replaceChildren()
- button('close','×',()=>textDialog.close(),textDialog).setAttribute('aria-label','關閉放大文字')
+ button('close','×',closeText,textDialog).setAttribute('aria-label','關閉放大文字')
  add('h2','',title,textDialog)
  add('p','',body,textDialog)
  sheetAnchor={...anchor}
  textDialog.showModal()
  animateSheet(textDialog).then(()=>textDialog.getAnimations().forEach(a=>a.cancel()))
 }
-textDialog.onclick=e=>{if(e.target===textDialog)textDialog.close()}
+async function closeText(){
+ if(textDialog.dataset.closing)return
+ textDialog.dataset.closing='true'
+ await animateSheet(textDialog,true)
+ textDialog.close();textDialog.getAnimations().forEach(a=>a.cancel());delete textDialog.dataset.closing
+}
+textDialog.onclick=e=>{if(e.target===textDialog)closeText()}
+textDialog.addEventListener('cancel',e=>{e.preventDefault();closeText()})
 function zoomable(el,title,body){
  el.classList.add('zoomable');el.tabIndex=0;el.role='button'
  el.setAttribute('aria-label','放大文字：'+title)
@@ -286,7 +305,7 @@ function draw(enter=false){
 async function reset(){
  if(closing)return
  const panel=content.querySelector('.study')
- if(panel){closing=true;panel.classList.add('closing');await animateSheet(panel,true);closing=false}
+ if(panel){closing=true;panel.inert=true;panel.classList.add('closing');await animateSheet(panel,true);closing=false}
  copyOpen=false;group=null;draw()
 }
 function show(key){
@@ -307,15 +326,17 @@ filmPlayer.setAttribute('playsinline','');filmPlayer.setAttribute('webkit-playsi
 filmPlayer.preload='auto'
 filmLayer.append(filmPlayer);$('main').append(filmLayer)
 let movieTicket=0
-function hideFilm(){filmPlayer.pause();filmLayer.hidden=true;filmLayer.style.opacity='';filmLayer.querySelector('.play-film')?.remove();$('#skip').hidden=true}
+function hideFilm(){delete filmLayer.dataset.phase;filmPlayer.pause();filmLayer.hidden=true;filmLayer.style.opacity='';filmLayer.querySelector('.play-film')?.remove();$('#skip').hidden=true}
 function movie(name){
  const ticket=++movieTicket,clip=filmPlayer
  const key=name==='return'?'voyage':name
- content.hidden=$('nav').hidden=true
+ content.hidden=$('nav').hidden=true;content.inert=true
  filmLayer.hidden=false;filmLayer.style.opacity='1'
  $('#skip').hidden=false;playing=clip
  clip.classList.toggle('mirror',name==='return')
  clip.muted=true;clip.defaultMuted=true
+ const poster=media[current().bg]
+ clip.poster=poster?.tagName==='IMG'?poster.src:''
  const newSrc=new URL('assets/'+files[key],location.href).href
  return new Promise(resolve=>{
   let control,done=false,timer,frameSeen=false
@@ -346,7 +367,7 @@ function movie(name){
 }
 async function go(to,animate=false){
  if(loading||closing||!lesson[to])return
- loading=true
+ loading=true;content.inert=true
  // The intro now lands directly in the court. Its final frame dissolves into that scene.
  if(lesson[to].bg==='gate')to=2
  const s=lesson[to],layer=s.bg==='review'?'ocean':s.bg
@@ -354,11 +375,11 @@ async function go(to,animate=false){
  const ready=Promise.all([load(layer),...(to?[]:[load('title')])])
  if(film){
   const cancelled=await movie(film)
-  if(cancelled){hideFilm();loading=false;content.hidden=$('nav').hidden=false;draw();return}
+  if(cancelled){hideFilm();loading=false;content.inert=false;content.hidden=$('nav').hidden=false;draw();return}
  }
  const results=await ready
  if(results.some(x=>!x)){
-  loading=false;delete pending[layer]
+  loading=false;content.inert=false;delete pending[layer]
   button('retry','重新載入場景',()=>go(to,animate));return
  }
  index=to
@@ -369,10 +390,11 @@ async function go(to,animate=false){
  if(layer==='ocean')media.ocean.play().catch(()=>{})
  if(s.bg==='map')media.map.contentWindow.showRoute(s.level)
  if(film){
+  filmLayer.dataset.phase='dissolve'
   await filmLayer.animate([{opacity:1},{opacity:0}],{duration:reduced?0:1050,easing:'ease-in-out',fill:'forwards'}).finished.catch(()=>{})
   filmLayer.getAnimations().forEach(a=>a.cancel());hideFilm()
  }
- loading=false
+ loading=false;content.inert=false
  if(s.bg==='far'&&animate)media.far.animate([{transform:'scale(1.32)'},{transform:'scale(1)'}],{duration:2500,easing:'ease-out'})
  for(const row of s.groups?.flat()||[]){for(const id of Array.isArray(row[2])?row[2]:[])if(id!=='thorn')new Image().src=source(id)}
  const next=lesson[index+1]
