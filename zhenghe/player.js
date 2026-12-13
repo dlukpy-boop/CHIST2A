@@ -386,12 +386,12 @@ async function movie(name){
   function offer(label='播放影片'){
    if(done||control)return
    filmLayer.style.opacity='1'
-   control=button('play-film',label,()=>{control.remove();control=null;clip.muted=true;clip.play().catch(()=>offer())},filmLayer)
+   control=button('play-film',label,()=>{control.remove();control=null;clip.muted=true;if(clip.error)clip.load();clip.play().catch(()=>offer())},filmLayer)
   }
   function start(){clip.muted=true;clip.play().catch(()=>offer())}
   $('#skip').onclick=finish
   clip.onended=()=>finish()
-  clip.onerror=()=>finish()
+  clip.onerror=()=>offer('影片載入失敗，點按重試')
   clip.onplaying=()=>{
    clearTimeout(timer);control?.remove();control=null
    if(frameSeen)return
