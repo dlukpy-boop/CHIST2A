@@ -51,3 +51,15 @@ td:nth-child(2){width:43%}
 .row{display:grid;grid-template-columns:6cqw 1fr;border-top:1px solid #b69769;padding:1.25cqw 0}
 .row b{color:#853819}
 .home{font-size:1.45cqw}
+
+/* Chapter-specific first pass: preserve artwork and separate teaching overlays. */
+[data-scene=court] .logo{left:2%;top:2%;width:29%;height:21%}
+[data-scene=ocean] .logo{left:3%;top:2%;width:34%;height:20%}
+[data-scene=tribute] .logo{left:2%;top:2%;width:27%;height:18%}
+[data-scene=ocean] .sea{top:26%;left:3%;width:36%}
+[data-scene=court] .left{left:3%;bottom:5%;width:33%}
+aside{border:0;border-left:.3cqw solid #a34a2c;border-radius:0;background:#f5e8ccf5;box-shadow:0 .25cqw .8cqw #18242344;padding:1.35cqw 1.65cqw;animation:none}
+aside:has(.close){padding-right:3.5cqw}
+.spot:after{animation:none;width:.72cqw;box-shadow:0 0 0 .28cqw #fff1ae66}
+[data-detail=open] .spot{visibility:hidden}
+nav button{background:#102729b8;border-color:#e6bf7799;width:3.1cqw;height:3.1cqw;font-size:1.8cqw}
