@@ -116,4 +116,5 @@ main:has(.sea-route-dialog[open]) nav{visibility:hidden}
 .voyage-comparison td{width:41%}
 .voyage-comparison .new-row{animation:comparison-row .5s ease-out both;background:#bf864315}
 .comparison-progress{font-size:1.45cqw;color:#dfc89f;text-align:right}
+.comparison-study:not([data-enter]){animation:none}
 @keyframes comparison-row{from{opacity:0;transform:translateY(.8cqw)}to{opacity:1;transform:translateY(0)}}

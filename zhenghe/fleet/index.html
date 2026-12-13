@@ -96,7 +96,8 @@ function select(s){
  cameraTo(z,clamp((left?.33:.667)-z*s.x/1920),clamp(.51-z*(s.y-s.h*.53)/1080))
  card.style.left=left?'65%':'5%'
  $('aside small').textContent='船隊陣容　／　'+['','伍','肆','參','貳','壹'][s.id]
- $('h2').textContent=s.name;$('aside>p').textContent=s.info
+ $('aside h2').textContent=s.name;$('aside>p').textContent=s.info
+ $('#ship-extra').open=false
  $('#ship-extra').hidden=s.id!==5
 }
 function hit(e){
