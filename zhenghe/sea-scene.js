@@ -28,6 +28,20 @@ function seaBack(){
  if(seaStage)return closeSeaPanel()
  go(index-1)
 }
+let routeTimer
+function replaySeaRoute(){
+ clearTimeout(routeTimer)
+ const frame=seaRouteFrame.contentWindow
+ if(!frame.showRoute||!seaRouteDialog.open)return
+ let level=0
+ function advance(){
+  if(!seaRouteDialog.open||seaRouteFrame.contentDocument.querySelector('dialog[open]'))return
+  frame.showRoute(++level)
+  if(level<4)routeTimer=setTimeout(advance,2150)
+ }
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)frame.showRoute(4)
+ else advance()
+}
 function closeSeaRoute(){seaRouteDialog?.close();seaRouteTrigger?.focus()}
 function openSeaRoute(event){
  seaRouteTrigger=event?.currentTarget
@@ -37,15 +51,20 @@ function openSeaRoute(event){
   seaRouteDialog.setAttribute('aria-label','航海路線圖')
   const close=document.createElement('button');close.className='sea-route-close';close.textContent='×';close.setAttribute('aria-label','關閉航海路線圖');close.onclick=closeSeaRoute
   seaRouteFrame=document.createElement('iframe');seaRouteFrame.title='原有鄭和航海路線圖'
-  seaRouteFrame.src=originals.map
+  seaRouteFrame.src=originals.map.split('?')[0]+'?v=97a94bc'
   seaRouteFrame.onload=()=>{
    seaRouteFrame.contentDocument.querySelector('.maptools')?.style.setProperty('display','none')
-   seaRouteFrame.contentWindow.showRoute(4)
+   replay.disabled=false
+   replaySeaRoute()
    seaRouteFrame.contentDocument.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&!seaRouteFrame.contentDocument.querySelector('dialog[open]')){e.preventDefault();e.stopPropagation();closeSeaRoute()}
    })
   }
   const next=button('route-next','下一頁 →',()=>{closeSeaRoute();seaForward()},seaRouteDialog)
+  const replay=button('route-next route-replay','↻ 重播航線',replaySeaRoute,seaRouteDialog)
+  replay.style.right='15cqw'
+  replay.disabled=true
+  seaRouteDialog.addEventListener('close',()=>clearTimeout(routeTimer))
   const mapKeys=e=>{
    if(seaRouteFrame.contentDocument.querySelector('dialog[open]'))return
    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
@@ -61,6 +80,7 @@ function openSeaRoute(event){
   seaRouteDialog.addEventListener('click',e=>{if(e.target===seaRouteDialog)closeSeaRoute()})
  }
  seaRouteDialog.showModal()
+ replaySeaRoute()
 }
 function seaHeading(parent){
  return add('header','sea-heading','<img src="assets/n3.png" alt="下西洋的概況">',parent)
