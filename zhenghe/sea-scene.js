@@ -99,7 +99,7 @@ function drawSea(enter=false){
   ['鄭和其人','鄭和原名馬和，雲南昆陽人。明成祖賜他姓鄭，任用他為太監。他深受明成祖信任，奉命統率船隊出使西洋。',['zhengStatue',27]],
   ['七次下西洋（1405–1433年）','1405至1433年間，鄭和先後七次率領船隊遠航，歷時28年。首六次在明成祖時期進行，第七次在明宣宗時期進行。'],
   ['船隊規模',''],
-  ['航程範圍','鄭和船隊走訪三十餘國，總航程七萬多里，最遠到達非洲東岸。',[43]]
+  ['航程範圍','鄭和的船隊由劉家港出發，南下東南亞，往西到達印度洋、波斯灣，最遠至非洲東岸，走訪三十餘國。<br><br>總航程七萬多里，是當時世界上規模最大的遠洋航海行動！航程距離、航行時間與組織規模都是當時世界航海史的頂峰紀錄。',[43]]
  ]
  const [title,body,ids]=rows[seaStage-1]
  const panel=sheet(title,body,ids,enter)
@@ -126,8 +126,9 @@ function drawSea(enter=false){
   for(const [number,label] of [['40至60艘','寶船'],['百多艘','其他船隻'],['近三萬人','隨行軍民']])add('div','','<strong>'+number+'</strong><span>'+label+'</span>',stats)
  }
  if(seaStage===4){
-  button('sea-open-map','航海路線圖',openSeaRoute,prose)
-  button('sea-to-fleet','船隊分工 →',()=>go(lesson.findIndex(s=>s.bg==='fleet'),true),prose)
+  const actions=add('div','voyage-actions','',prose)
+  button('sea-open-map','航海路線圖',openSeaRoute,actions)
+  button('sea-to-fleet','船隊分工 →',()=>go(lesson.findIndex(s=>s.bg==='fleet'),true),actions)
  }
  revealSheet(panel)
 }
