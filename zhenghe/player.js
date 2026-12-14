@@ -234,7 +234,7 @@ function drawComparison(enter=false){
  overlay.setAttribute('aria-label','鄭和與哥倫布比較')
  if(enter)overlay.dataset.enter='true'
  button('close','×',reset,overlay).setAttribute('aria-label','收起比較')
- add('h2','comparison-title','鄭和與哥倫布',overlay)
+ add('div','comparison-title','<img src="assets/n0.png" alt="鄭和與哥倫布">',overlay)
  const wrap=add('div','comparison-scroll','',overlay)
  const table=add('table','voyage-comparison','',wrap)
  table.innerHTML='<colgroup><col class="compare-person-col"><col class="compare-topic-col"><col class="compare-person-col"></colgroup><thead><tr><th scope="col">鄭和</th><th scope="col">比較項目</th><th scope="col">哥倫布</th></tr></thead>'
