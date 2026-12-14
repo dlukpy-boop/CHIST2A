@@ -270,7 +270,7 @@ function openIndex(s){
 }
 function draw(enter=false){
  const s=current(),bg=s.bg
- if(bg==='ocean')return drawSea()
+ if(bg==='ocean')return drawSea(enter)
  content.classList.remove('sea-scope')
  content.replaceChildren()
  content.dataset.scene=bg
@@ -369,6 +369,7 @@ function preloadReturn(){
  }).catch(()=>null)
 }
 async function movie(name){
+ if(name==='seaTransition')new Image().src='assets/n3.png'
  const prepared=name==='return'?await preloadReturn():null
  const ticket=++movieTicket,clip=filmPlayer
  const key=name==='return'?'voyage':name
@@ -447,7 +448,7 @@ async function go(to,animate=false){
  if(copyOpen)sheetAnchor={x:50,y:50}
  if(s.bg==='ocean')resetSea()
  content.hidden=$('nav').hidden=false
- draw()
+ draw(immediateSea)
  if(!film&&changing)await dissolve(layer)
  if(media[layer].tagName==='VIDEO'&&media[layer].paused)media[layer].play().catch(()=>{})
  if(s.bg==='map')media.map.contentWindow.showRoute(s.level)

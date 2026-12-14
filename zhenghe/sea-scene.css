@@ -55,3 +55,5 @@ main:has(.sea-scope) nav{top:3%;bottom:auto;right:2%}
 .sea-preview .sea-person{pointer-events:auto}
 .sea-steps button{border-radius:.6cqw!important}
 .tabs:empty{display:none}
+
+.sea-study .sea-timeline span{font-size:1.65cqw}
