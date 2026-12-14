@@ -118,3 +118,19 @@ main:has(.sea-route-dialog[open]) nav{visibility:hidden}
 .comparison-progress{font-size:1.45cqw;color:#dfc89f;text-align:right}
 .comparison-study:not([data-enter]){animation:none}
 @keyframes comparison-row{from{opacity:0;transform:translateY(.8cqw)}to{opacity:1;transform:translateY(0)}}
+
+/* Keep the criterion in the middle; reveal the paired answers in reading order. */
+.voyage-comparison .compare-person-col{width:41%}
+.voyage-comparison .compare-topic-col{width:18%}
+.voyage-comparison thead th{width:auto!important;text-align:center}
+.voyage-comparison tbody th.compare-topic{width:18%;text-align:center;vertical-align:middle;background:#d1a25613;border-left:1px solid #dfbe7a44;border-right:1px solid #dfbe7a44;color:#ffdc99}
+.voyage-comparison tbody td{width:41%;text-align:center;vertical-align:middle}
+.voyage-comparison .new-row{animation:none;background:#bf864315}
+.voyage-comparison .new-row .compare-topic{animation:compare-topic-in .3s ease-out both}
+.voyage-comparison .new-row .compare-left{animation:compare-left-in .4s .35s ease-out both}
+.voyage-comparison .new-row .compare-right{animation:compare-right-in .4s .9s ease-out both}
+.comparison-study[data-enter] .new-row .compare-left{animation-delay:.7s}
+.comparison-study[data-enter] .new-row .compare-right{animation-delay:1.2s}
+@keyframes compare-topic-in{from{opacity:0;transform:translateY(.6cqw)}to{opacity:1;transform:translateY(0)}}
+@keyframes compare-left-in{from{opacity:0;transform:translateX(-1cqw)}to{opacity:1;transform:translateX(0)}}
+@keyframes compare-right-in{from{opacity:0;transform:translateX(1cqw)}to{opacity:1;transform:translateX(0)}}

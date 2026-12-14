@@ -237,15 +237,15 @@ function drawComparison(enter=false){
  add('h2','','鄭和與哥倫布',panel)
  const wrap=add('div','comparison-scroll','',panel)
  const table=add('table','voyage-comparison','',wrap)
- table.innerHTML='<thead><tr><th scope="col">項目</th><th scope="col">鄭和</th><th scope="col">哥倫布</th></tr></thead>'
+ table.innerHTML='<colgroup><col class="compare-person-col"><col class="compare-topic-col"><col class="compare-person-col"></colgroup><thead><tr><th scope="col">鄭和</th><th scope="col">比較項目</th><th scope="col">哥倫布</th></tr></thead>'
  const body=add('tbody','','',table)
  rows.slice(0,page+1).forEach(([title,left,right],i)=>{
   const row=add('tr',i===page?'new-row':'','',body)
-  add('th','',title,row).scope='row'
-  for(const [name,text] of [['鄭和',left],['哥倫布',right]]){
-   const cell=add('td','',text,row)
-   zoomable(cell,title+' · '+name,text)
-  }
+  const leftCell=add('td','compare-left',left,row)
+  zoomable(leftCell,title+' · 鄭和',left)
+  add('th','compare-topic',title,row).scope='row'
+  const rightCell=add('td','compare-right',right,row)
+  zoomable(rightCell,title+' · 哥倫布',right)
  })
  add('div','comparison-progress','已顯示 '+(page+1)+' / '+rows.length+' 項',panel)
  wrap.scrollTop=wrap.scrollHeight
