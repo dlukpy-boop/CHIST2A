@@ -39,6 +39,7 @@ function openSeaRoute(event){
   seaRouteFrame=document.createElement('iframe');seaRouteFrame.title='原有鄭和航海路線圖'
   seaRouteFrame.src=originals.map
   seaRouteFrame.onload=()=>{
+   seaRouteFrame.contentDocument.querySelector('.maptools')?.style.setProperty('display','none')
    seaRouteFrame.contentWindow.showRoute(4)
    seaRouteFrame.contentDocument.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&!seaRouteFrame.contentDocument.querySelector('dialog[open]')){e.preventDefault();e.stopPropagation();closeSeaRoute()}
