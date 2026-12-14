@@ -317,7 +317,12 @@ function draw(enter=false){
  button('scene-label',title,()=>{if(copyOpen)return reset();sheetAnchor={...anchor};copyOpen=true;draw(true)})
  if(copyOpen){
  const panel=sheet(title,body,ids,enter)
- if(bg==='conflict')button('event-link','錫蘭山國事件',()=>choose(0),panel)
+ if(bg==='conflict'){
+  const events=add('div','conflict-events','',panel)
+  events.style.cssText='display:flex;flex-wrap:wrap;gap:1cqw'
+  button('event-link','掃平海盜，維護航道',()=>choose(0,0),events)
+  button('event-link','錫蘭山國事件',()=>choose(0,1),events)
+ }
  revealSheet(panel)
  }
  }
