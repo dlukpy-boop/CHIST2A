@@ -176,7 +176,8 @@ function zoomable(el,title,body){
 function plates(ids,parent){
  // Source metadata stays in config and the teaching reference, outside the display.
  if(!Array.isArray(ids))return
- ids=ids.filter(id=>id!=='thorn')
+ const mapOnly=ids.includes(37)&&ids.includes(38)
+ ids=ids.filter(id=>id!=='thorn'&&!(mapOnly&&id===38))
  if(!ids.length)return
  const gallery=add('div','gallery','',parent)
  const hero=button('plate','',()=>enlarge(ids[selected]),gallery)
@@ -190,10 +191,10 @@ function plates(ids,parent){
   caption.hidden=!title
  }
  paint()
- if(ids.length>1){
+ if(ids.length>1||mapOnly){
   const picks=add('div','image-picks','',gallery)
   ids.forEach((id,i)=>{
-   const b=button('',captions[id],()=>{selected=i;paint();[...picks.children].forEach((el,j)=>el.setAttribute('aria-pressed',j===i))},picks)
+   const b=button('',captions[id],()=>{if(mapOnly)return enlarge(id);selected=i;paint();[...picks.children].forEach((el,j)=>el.setAttribute('aria-pressed',j===i))},picks)
    b.setAttribute('aria-pressed',i===0)
   })
  }
