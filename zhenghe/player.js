@@ -230,12 +230,12 @@ function detail(s,enter=false){
 }
 function drawComparison(enter=false){
  const rows=comparison.slice(1)
- const panel=add('article','study comparison-study','')
- panel.setAttribute('aria-label','鄭和與哥倫布比較表')
- if(enter)panel.dataset.enter='true'
- button('close','×',reset,panel).setAttribute('aria-label','收起')
- add('h2','','鄭和與哥倫布',panel)
- const wrap=add('div','comparison-scroll','',panel)
+ const overlay=add('article','comparison-overlay','')
+ overlay.setAttribute('aria-label','鄭和與哥倫布比較')
+ if(enter)overlay.dataset.enter='true'
+ button('close','×',reset,overlay).setAttribute('aria-label','收起比較')
+ add('h2','comparison-title','鄭和與哥倫布',overlay)
+ const wrap=add('div','comparison-scroll','',overlay)
  const table=add('table','voyage-comparison','',wrap)
  table.innerHTML='<colgroup><col class="compare-person-col"><col class="compare-topic-col"><col class="compare-person-col"></colgroup><thead><tr><th scope="col">鄭和</th><th scope="col">比較項目</th><th scope="col">哥倫布</th></tr></thead>'
  const body=add('tbody','','',table)
@@ -247,9 +247,8 @@ function drawComparison(enter=false){
   const rightCell=add('td','compare-right',right,row)
   zoomable(rightCell,title+' · 哥倫布',right)
  })
- add('div','comparison-progress','已顯示 '+(page+1)+' / '+rows.length+' 項',panel)
+ add('div','comparison-progress','已顯示 '+(page+1)+' / '+rows.length+' 項',overlay)
  wrap.scrollTop=wrap.scrollHeight
- revealSheet(panel)
 }
 function chapter(s){
  if(s.logo===undefined)return
