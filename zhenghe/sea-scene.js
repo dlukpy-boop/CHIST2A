@@ -128,18 +128,37 @@ function drawSea(enter=false){
  panel.querySelector('.close').onclick=closeSeaPanel
  const prose=panel.querySelector('.prose')
  if(seaStage===2){
-  const timeline=add('div','sea-timeline','',panel)
-  timeline.setAttribute('aria-label','七次下西洋起訖年份時間軸')
-  const selection=add('div','sea-selected-voyage',seaVoyage<0?'':('第'+(seaVoyage+1)+'次遠航　<strong>'+seaVoyages[seaVoyage].join(' — ')+'年</strong>'),panel)
+  const scale=year=>(Number(year)-1405)/28*100
+  const chart=add('div','scaled-voyages','',panel)
+  chart.setAttribute('aria-label','按實際年份比例排列的七次下西洋時間線')
+  const rulers=add('div','ruler-portraits','',chart)
+  const reigns=[['明成祖','1402–1424','chengzuSticker',1405,1424,34],['明仁宗','1424–1425','renzongSticker',1424,1425,69.64],['明宣宗','1425–1435','xuanzongSticker',1425,1433,86]]
+  for(const [name,years,id,start,end,x] of reigns){
+   const b=button('ruler-portrait','<img src="'+source(id)+'" alt="'+name+'"><b>'+name+'</b><small>'+years+'</small>',()=>enlarge(id),rulers)
+   b.style.left=x+'%';b.setAttribute('aria-label','放大'+name+'頭像')
+  }
+  const reignBand=add('div','reign-band','',chart)
+  reigns.forEach(([name,years,id,start,end],i)=>{
+   const bar=add('div','reign-segment reign-'+i,'',reignBand)
+   bar.style.left=scale(start)+'%';bar.style.width=(scale(end)-scale(start))+'%';bar.title=name+' '+years
+  })
+  const axis=add('div','voyage-axis','',chart)
+  const selection=add('div','sea-selected-voyage',seaVoyage<0?'點按航次查看年份':('第'+(seaVoyage+1)+'次遠航　<strong>'+seaVoyages[seaVoyage].join(' — ')+'年</strong>'),panel)
   seaVoyages.forEach(([start,end],i)=>{
-   const b=button(seaVoyage===i?'selected':'','<b>第'+(i+1)+'次</b><span>'+start+' — '+end+'</span>',()=>{
+   const b=button('voyage-bar'+(seaVoyage===i?' selected':''),'第'+(i+1)+'次',()=>{
     seaVoyage=i
     selection.innerHTML='第'+(i+1)+'次遠航　<strong>'+start+' — '+end+'年</strong>'
-    for(const [j,item] of [...timeline.children].entries()){item.classList.toggle('selected',j===i);item.setAttribute('aria-pressed',j===i)}
-   },timeline)
-   b.setAttribute('aria-pressed',seaVoyage===i)
-   b.setAttribute('aria-label','第'+(i+1)+'次下西洋，'+start+'至'+end+'年')
+    for(const [j,item] of [...axis.querySelectorAll('.voyage-bar')].entries()){item.classList.toggle('selected',j===i);item.setAttribute('aria-pressed',j===i)}
+   },axis)
+   b.style.left=scale(start)+'%';b.style.width=(scale(end)-scale(start))+'%';b.setAttribute('aria-pressed',seaVoyage===i)
+   b.setAttribute('aria-label','第'+(i+1)+'次下西洋，'+start+'至'+end+'年');b.title=start+'–'+end
   })
+  const pause=add('span','voyage-pause','遠航暫停',axis)
+  pause.style.left=scale(1422)+'%';pause.style.width=(scale(1431)-scale(1422))+'%'
+  const ticks=add('div','voyage-ticks','',chart)
+  for(const year of [1405,1410,1415,1420,1425,1430,1433]){
+   const tick=add('span','',String(year),ticks);tick.style.left=scale(year)+'%'
+  }
  }
  if(seaStage===3){
   prose.replaceChildren()

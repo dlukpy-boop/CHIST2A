@@ -85,7 +85,7 @@ async function prepare(key){
    d[i+3]=Math.min(255,Math.max(0,(249-white)*10))
   }
   g.putImageData(pixels,0,0)
-  c.id=key;c.setAttribute('aria-label','鄭和下西洋');el.replaceWith(c)
+  c.id=key;c.setAttribute('aria-label','鄭和下西洋：點按開始');c.setAttribute('role','button');c.tabIndex=0;c.onclick=()=>{if(index===0)forward()};c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();if(index===0)forward()}};el.replaceWith(c)
   media[key]=c;return c
  }
  media[key]=el
@@ -288,7 +288,7 @@ function draw(enter=false){
  thorn.setAttribute('aria-label','心中之刺')
  }
  if(group!==null){detail(s,enter);chapter(s);return}
- if(!index)return button('start','開始',forward)
+ if(!index)return
  if(bg==='gate')return button('gate','進入朝堂',forward)
  chapter(s)
  for(const [x,y,i,name,w,h] of s.spots||[]){
@@ -363,6 +363,7 @@ function show(key){
  const active=name===key||key==='cover'&&name==='title'
  el.classList.toggle('active',active)
  el.inert=!active
+ if(name==='title')el.tabIndex=active?0:-1
  if(!active&&el.tagName==='VIDEO')el.pause()
  }
 }

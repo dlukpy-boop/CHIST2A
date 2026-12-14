@@ -8,6 +8,7 @@ const files = {
  voyage:'V03_朝堂至大海.mp4',
  ocean:'BG01_大明船隊_海面循環.mp4'
 }
+Object.assign(files,{chengzuSticker:'emperor-chengzu.png',renzongSticker:'emperor-renzong.png',xuanzongSticker:'emperor-xuanzong.png',chenZuyi:'chen-zuyi.webp'})
 const originals={map:'map/index.html?v=33',fleet:'fleet/index.html?v=33'}
 const scenes=['封面','步入皇宮','永樂朝堂','大海及航海地圖','大明船隊']
 files.hull='13.webp'
@@ -38,7 +39,7 @@ const pictures={"76":"history/slide-38-image76.png","39": "history/slide-14-imag
 const comparison=[["項目", "鄭和", "哥倫布"], ["首航年份", "1405", "1492"], ["航行次數", "七次", "四次"], ["船隊規模", "最少60餘艘，最多200餘艘", "最少3艘，最多17艘"], ["船隊人數", "每次二至三萬人", "最少約90人，最多千餘人"], ["航線", "中國至東南亞、西亞、非洲東岸", "西班牙至中南美洲"], ["影響", "宣揚明朝國威；建立朝貢貿易制度；積極拓展天朝朝貢體系", "「發現」中南美洲新大陸；開拓歐洲的殖民事業"]]
 Object.assign(files,{edict:'edict-renewed.webp',conflict:'n7.webp',arrival:'n10.webp',tribute:'n9.webp',pair:'n5.png',near:'formation-landing.jpg',far:'bow-landing.jpg',fleetFormation:'fleet-to-formation.mp4',formationBow:'formation-to-bow.mp4',envoys:'n11.mp4',dispute:'edict-to-conflict-confirmed.mp4'})
 const captions={
- zhengStatue:'鄭和石像',
+ zhengStatue:'鄭和石像',chenZuyi:'鄭和擒獲陳祖義',chengzuSticker:'明成祖',renzongSticker:'明仁宗',xuanzongSticker:'明宣宗',
  76:'明代長頸鹿古畫（局部）',
  27:'鄭和像',28:'明成祖像',31:'西洋的範圍',32:'明太祖像',34:'明成祖像',35:'宋代海外交通路線略圖',37:'明朝形勢圖（1433年）',38:'明朝形勢圖圖例',39:'遠航船隻復原示意',40:'水密隔艙示意',41:'航海圖',42:'羅盤',43:'鄭和航海路線略圖',49:'飛燕式陣形示意',50:'飛燕',51:'鄭和下西洋浮雕',61:'蘇祿國王墓',62:'各國來朝圖',63:'「萬國來朝」印文',64:'「萬國來朝」印',65:'泉州市舶司遺址',69:'絲織品',70:'青花瓷',78:'鄭和航海圖',79:'東南亞',80:'印尼爪哇島三寶廟',
  hull:'水密隔艙剖面',compass:'水羅盤',thorn:'心中之刺'
@@ -77,7 +78,7 @@ const fleetNotes=[
 ]
 const conflict=[
  ['平息糾紛','遇有不順從的，鄭和會以武力降服。他也曾協助各國掃除盜賊、平息內亂。'],
- ['掃平海盜，維護航道','鄭和第一次下西洋期間，在舊港擊敗海盜首領陳祖義，將他擒獲並押回中國，有助維護東南亞航道安全。'],
+ ['掃平海盜，維護航道','鄭和第一次下西洋期間，在舊港擊敗海盜首領陳祖義，將他擒獲並押回中國，有助維護東南亞航道安全。',['chenZuyi']],
  ['錫蘭山國事件','錫蘭山國是南亞強國，經常欺負鄰國。鄭和船隊到訪時，國王亞烈苦奈兒發兵圍攻船隊。鄭和發起反擊，俘獲國王及其家屬，押回中國。明成祖其後釋放他們，另選賢者為新王。此事使各國認識明朝的軍力，以及明成祖寬待被俘國王的做法，明朝聲威因而遠播海外。']
 ]
 const lesson=[
