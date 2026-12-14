@@ -1,0 +1,100 @@
+/* Preview only. Keep the existing stage anchors and animation transforms. */
+.paper-preview #content[data-scene=conflict] .study {
+  background:none;
+  box-shadow:none;
+  border:0;
+  border-radius:0;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  overflow:visible;
+  isolation:isolate;
+  padding:0 3.2cqw 5.6cqw;
+  gap:.95cqw;
+  min-height:10cqw;
+  color:#103534;
+}
+/* 1436 × 802, waves start near y=598. Round the central wave band
+   horizontally, keeping the clouds intact at both ends. */
+.paper-preview #content[data-scene=conflict] .study::before {
+  inset:0;
+  z-index:-1;
+  border:0;
+  border-radius:0;
+  border-image:url("assets/ui/paper.png") 110 340 212 fill /
+      2.75cqw 8.5cqw 5.3cqw / 0 round stretch;
+  filter:drop-shadow(0 .35cqw .38cqw #35170480);
+}
+.paper-preview #content[data-scene=conflict] .study::after {content:none}
+.paper-preview #content[data-scene=conflict] .study h2 {
+  width:fit-content;
+  max-width:calc(100% - 3cqw);
+  margin:-3.55cqw 0 0 -1.6cqw;
+  padding:1.04cqw 5.9cqw 1.66cqw;
+  font:700 3cqw/1.2 "Noto Serif TC","Songti TC","Noto Serif CJK TC",serif;
+  text-shadow:none;
+  color:#a32b18;
+  border:0;
+  position:relative;
+  isolation:isolate;
+}
+/* 2022 × 417, end caps 385px, scaled to the 6.3cqw title height. */
+.paper-preview #content[data-scene=conflict] h2::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  border-image:url("assets/ui/title.png") 0 385 fill / 0 5.82cqw stretch;
+  filter:drop-shadow(0 .2cqw .14cqw #673a1460);
+}
+.paper-preview #content[data-scene=conflict] .sheet-layout {
+  flex:auto;
+  overflow-y:auto;
+  scrollbar-color:#a03720 transparent;
+  align-items:safe center;
+}
+.paper-preview #content[data-scene=conflict] .prose p {
+  margin:0;
+  padding:0;
+  color:#103534;
+  line-height:1.55;
+}
+.paper-preview #content[data-scene=conflict] .study .close {
+  background:none;
+  border:0;
+  color:#972c17;
+  right:2.1cqw;
+  top:1cqw;
+  font-size:2.6cqw;
+}
+.paper-preview #content[data-scene=conflict] .tabs {border:0;padding:0;gap:.8cqw}
+.paper-preview #content[data-scene=conflict] .tabs:empty {display:none}
+/* 2144 × 438, use 330px on each side for clouds and scroll ends. */
+.paper-preview #content[data-scene=conflict] :is(.event-link,.tabs button) {
+  font:700 1.86cqw/1.2 "Noto Serif TC","Songti TC",serif;
+  letter-spacing:.04em;
+  color:#fff3d4;
+  text-shadow:0 .08em .12em #681608;
+  background:none;
+  box-shadow:none;
+  border:0;
+  border-image:url("assets/ui/action.png") 0 330 fill / 0 3.45cqw stretch;
+  padding:.94cqw 3.65cqw 1.4cqw;
+  width:fit-content;
+  flex:none;
+  filter:drop-shadow(0 .16cqw .12cqw #52270755);
+}
+.paper-preview #content[data-scene=conflict] :is(.event-link,.tabs button):is(:hover,:focus-visible,.selected){
+  filter:brightness(1.14) drop-shadow(0 .2cqw .16cqw #63361488);
+  outline:2px solid #88331c;
+  outline-offset:.1cqw;
+  border-radius:2cqw;
+}
+/* Shrink very short cards while retaining the two existing width limits. */
+.paper-preview #content[data-scene=conflict] .study {
+  width:fit-content;
+  min-width:36%;
+  max-width:80%;
+}
+.paper-preview #content[data-scene=conflict] .study:not(:has(.tabs)) {
+  max-width:62%;
+}
