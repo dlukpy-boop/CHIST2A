@@ -12,7 +12,7 @@ const originals={map:'map/index.html?v=20',fleet:'fleet/index.html?v=23'}
 const scenes=['封面','步入皇宮','永樂朝堂','大海及航海地圖','大明船隊']
 files.hull='13.webp'
 files.compass='14.webp'
-files.court='court.png'
+files.court='court-paper-20261214.png'
 const topics=[
  [
  ['宣揚國威','明太祖實行海禁，不准國人私自出海通商。'],
