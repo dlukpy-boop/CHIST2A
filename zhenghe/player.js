@@ -34,7 +34,7 @@ async function prepare(key){
   const doc=el.contentDocument
   if(key==='map'){
    const style=doc.createElement('style')
-   style.textContent=`.sheet{border-radius:1.2cqw;width:80cqw!important;min-height:32cqw;max-height:45cqw;background:rgba(5,29,34,.82)!important;backdrop-filter:blur(3px);border:1px solid #e7c98a88;padding:2.5cqw 3cqw}.sheet p,.sheet li{font-size:2.35cqw!important;line-height:1.45}.sheet h2{font-size:3.3cqw}.sheet .credit{display:none!important}.sheet img{height:28cqw;cursor:zoom-in}.atlas .maptools button{font-size:1.52cqw;padding:.45em .55em}.maphead p{font-size:1.32cqw}`
+   style.textContent=`.sheet{border-radius:1.2cqw;width:80cqw!important;min-height:32cqw;max-height:45cqw;}.sheet p,.sheet li{font-size:2.35cqw!important;line-height:1.45}.sheet h2{font-size:3.3cqw}.sheet .credit{display:none!important}.sheet img{height:28cqw;cursor:zoom-in}.atlas .maptools button{font-size:1.52cqw;padding:.45em .55em}.maphead p{font-size:1.32cqw}`
    doc.head.append(style)
   }
   if(key==='fleet'){
@@ -145,7 +145,7 @@ function choose(i,j=0){
  group=i;page=j;draw(fresh)
 }
 const textDialog=document.createElement('dialog')
-textDialog.className='text-dialog'
+textDialog.className='text-dialog paper'
 textDialog.setAttribute('aria-label','放大文字')
 $('main').append(textDialog)
 function magnify(title,body){
@@ -199,7 +199,7 @@ function plates(ids,parent){
  }
 }
 function sheet(title,body,ids,enter=false){
- const panel=add('article','study','')
+ const panel=add('article','study paper','')
  panel.setAttribute('aria-label',title)
  if(enter)panel.dataset.enter='true'
  button('close','×',reset,panel).setAttribute('aria-label','收起')
@@ -313,9 +313,9 @@ function draw(enter=false){
  }
  }
  if(bg==='review'){
- const end=add('article','review','<h2>鄭和下西洋</h2>')
+ const end=add('article','review paper','<h2>鄭和下西洋</h2>')
  summary.forEach(([k,v],i)=>button('row','<b>'+k+'</b><span>'+v+'</span>',()=>go(lesson.findIndex(s=>s.bg===['court','ocean','tribute'][i]),true),end))
- button('','返回封面',()=>go(0),end)
+ button('home-link','返回封面',()=>go(0),end)
  }
 }
 async function reset(){

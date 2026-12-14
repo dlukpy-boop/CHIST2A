@@ -28,11 +28,11 @@ footer{pointer-events:none}#fleet-overview{pointer-events:auto;font-size:1.65cqw
 #overview h2{font-size:2.5cqw;color:#ffdc99;border:0;padding-right:1cqw}#overview p{font-size:2cqw;line-height:1.8;min-height:0;margin-bottom:0}#overview b{color:#ffdc99;margin-right:.5em}
 #overview{z-index:3}.focus footer{visibility:hidden}
 .ship-hotspot{position:absolute;opacity:0;z-index:1;pointer-events:auto;background:transparent;border:0;padding:0;font-size:0}.ship-hotspot:focus-visible{opacity:1;outline:2px solid #ffdc99;font-size:1.5cqw;color:#ffe9b7}.focus #ship-controls{display:none}
-</style>
+</style><link rel="stylesheet" href="../paper-card.css?v=2">
 <main><div id="camera"><canvas width="1920" height="1080" aria-label="選擇船隻查看介紹"></canvas></div>
 <header><small>鄭和下西洋</small><h1>船隊陣容 <i>大明</i></h1></header>
-<footer><strong>船隊分工</strong><button id="fleet-overview" aria-expanded="false">船隊規模與組成</button></footer><article id="overview" hidden><button aria-label="收起船隊規模">×</button><h2>船隊規模與組成</h2><p><b>40至60艘</b>寶船<br><b>百多艘</b>其他船隻<br><b>近三萬人</b>隨行軍民</p></article>
-<div id="tag"></div><aside inert><small></small><h2></h2><p tabindex="0" role="button" aria-label="放大船隻介紹"></p><details id="ship-extra"><summary>寶船尺寸</summary><p>長約146米，寬約50米。</p></details><button aria-label="收起船隻介紹">×</button></aside><div id="ship-controls" role="group" aria-label="選擇船隻"></div></main>
+<footer><strong>船隊分工</strong><button id="fleet-overview" aria-expanded="false">船隊規模與組成</button></footer><article class="paper" id="overview" hidden><button aria-label="收起船隊規模">×</button><h2>船隊規模與組成</h2><p><b>40至60艘</b>寶船<br><b>百多艘</b>其他船隻<br><b>近三萬人</b>隨行軍民</p></article>
+<div id="tag"></div><aside class="paper" inert><small></small><h2></h2><p tabindex="0" role="button" aria-label="放大船隻介紹"></p><details id="ship-extra"><summary>寶船尺寸</summary><p>長約146米，寬約50米。</p></details><button aria-label="收起船隻介紹">×</button></aside><div id="ship-controls" role="group" aria-label="選擇船隻"></div></main>
 <script>
 const $=s=>document.querySelector(s),main=$('main'),c=$('canvas'),ctx=c.getContext('2d'),card=$('aside'),tag=$('#tag')
 const pics=Array.from({length:6},(_,i)=>{let a=new Image;a.src=i+'.png';return a})

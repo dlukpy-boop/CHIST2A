@@ -1,5 +1,5 @@
-/* Preview only. Keep the existing stage anchors and animation transforms. */
-.paper-preview #content[data-scene=conflict] .study {
+/* Shared by the lesson stage, fleet and route map. */
+:root :is(#content,body) .paper {
   background:none;
   box-shadow:none;
   border:0;
@@ -15,7 +15,10 @@
 }
 /* 1436 × 802, waves start near y=598. Round the central wave band
    horizontally, keeping the clouds intact at both ends. */
-.paper-preview #content[data-scene=conflict] .study::before {
+:root :is(#content,body) .paper::before {
+  content:"";
+  position:absolute;
+  pointer-events:none;
   inset:0;
   z-index:-1;
   border:0;
@@ -24,8 +27,8 @@
       2.75cqw 8.5cqw 5.3cqw / 0 round stretch;
   filter:drop-shadow(0 .35cqw .38cqw #35170480);
 }
-.paper-preview #content[data-scene=conflict] .study::after {content:none}
-.paper-preview #content[data-scene=conflict] .study h2 {
+:root :is(#content,body) .paper::after {content:none}
+:root :is(#content,body) .paper h2 {
   width:fit-content;
   max-width:calc(100% - 3cqw);
   margin:-3.55cqw 0 0 -1.6cqw;
@@ -38,7 +41,7 @@
   isolation:isolate;
 }
 /* 2022 × 417, end caps 385px, scaled to the 6.3cqw title height. */
-.paper-preview #content[data-scene=conflict] h2::before {
+:root :is(#content,body) .paper h2::before {
   content:"";
   position:absolute;
   inset:0;
@@ -46,19 +49,22 @@
   border-image:url("assets/ui/title.png") 0 385 fill / 0 5.82cqw stretch;
   filter:drop-shadow(0 .2cqw .14cqw #673a1460);
 }
-.paper-preview #content[data-scene=conflict] .sheet-layout {
+:root :is(#content,body) .paper .sheet-layout {
   flex:auto;
   overflow-y:auto;
   scrollbar-color:#a03720 transparent;
   align-items:safe center;
 }
-.paper-preview #content[data-scene=conflict] .prose p {
+:root :is(#content,body) .paper .prose p {
   margin:0;
   padding:0;
   color:#103534;
   line-height:1.55;
 }
-.paper-preview #content[data-scene=conflict] .study .close {
+:root :is(#content,body) .paper .close {
+  font-family:Arial,sans-serif;
+  line-height:1;
+  box-shadow:none;
   background:none;
   border:0;
   color:#972c17;
@@ -66,10 +72,10 @@
   top:1cqw;
   font-size:2.6cqw;
 }
-.paper-preview #content[data-scene=conflict] .tabs {border:0;padding:0;gap:.8cqw}
-.paper-preview #content[data-scene=conflict] .tabs:empty {display:none}
+:root :is(#content,body) .paper .tabs {border:0;padding:0;gap:.8cqw}
+:root :is(#content,body) .paper .tabs:empty {display:none}
 /* 2144 × 438, use 330px on each side for clouds and scroll ends. */
-.paper-preview #content[data-scene=conflict] :is(.event-link,.tabs button) {
+:root :is(#content,body) .paper :is(.event-link,.tabs button,.sea-open-map,.sea-to-fleet,.image-picks button,.home-link,button[data-info],summary) {
   font:700 1.86cqw/1.2 "Noto Serif TC","Songti TC",serif;
   letter-spacing:.04em;
   color:#fff3d4;
@@ -83,18 +89,90 @@
   flex:none;
   filter:drop-shadow(0 .16cqw .12cqw #52270755);
 }
-.paper-preview #content[data-scene=conflict] :is(.event-link,.tabs button):is(:hover,:focus-visible,.selected){
+:root :is(#content,body) .paper :is(.event-link,.tabs button,.sea-open-map,.sea-to-fleet,.image-picks button,.home-link,button[data-info],summary):is(:hover,:focus-visible,.selected){
   filter:brightness(1.14) drop-shadow(0 .2cqw .16cqw #63361488);
   outline:2px solid #88331c;
   outline-offset:.1cqw;
   border-radius:2cqw;
 }
-/* Shrink very short cards while retaining the two existing width limits. */
-.paper-preview #content[data-scene=conflict] .study {
+/* Retain original anchors. Short text-only cards may contract. */
+#content .paper.study:not(.has-picture,.sea-study){
   width:fit-content;
   min-width:36%;
   max-width:80%;
 }
-.paper-preview #content[data-scene=conflict] .study:not(:has(.tabs)) {
-  max-width:62%;
+#content:is([data-scene=edict],[data-scene=conflict]) .study:not(:has(.tabs)){max-width:62%}
+#content .paper .plate{background:#ffedc455;box-shadow:none;border:1px solid #a87b45}
+#content .paper .plate-caption{color:#663019;font-weight:600}
+#content .paper .gallery{grid-template-rows:minmax(0,1fr) auto auto}
+#content .paper .image-picks{gap:.35cqw}
+:root #content .paper :is(.tabs,.image-picks) button{
+  font-size:1.55cqw;letter-spacing:0;padding:.72cqw 2.85cqw 1cqw;
+  border-image-width:0 2.7cqw;
 }
+:root #content .paper .image-picks button{
+  font-size:1.38cqw;padding:.55cqw 2.4cqw .92cqw;
+  border-image-width:0 2.35cqw;
+}
+#content .paper .image-picks button[aria-pressed=true],
+#content .paper .tabs button.selected{outline:.16cqw solid #79311e;outline-offset:.04cqw;border-radius:2cqw}
+#content .paper .tabs{gap:.6cqw}
+#content .paper .prose p{font-size:2.35cqw}
+#content .paper.has-picture .sheet-layout{grid-template-columns:1.12fr 1fr}
+#content .paper .sea-selected-voyage,#content .paper .sea-stats strong{color:#952917}
+#content .paper .sea-stats>div{border-color:#aa743e}
+#content .paper .sea-timeline{border-color:#96532c;height:6.8cqw}
+#content .paper .sea-timeline button{
+  background:#fae3b2;border:1px solid #b97d44;color:#153a38;gap:.1cqw;padding:.3cqw 0;
+}
+#content .sea-timeline :is(b,span){color:inherit}
+#content .paper .sea-timeline button:is(.selected,:hover){background:#982e1c;color:#fff4d5}
+#content .paper .sea-stats strong{font-size:3.35cqw}
+#content .paper.sea-stage-2 .sheet-layout{flex:auto}
+#content .paper .sea-selected-voyage{margin:0;padding:0;min-height:3.1cqw}
+#content .review.paper{justify-content:flex-start;height:fit-content;margin-block:auto}
+#content .paper .row{color:#113631;border-color:#ab834d;padding:.8cqw .5cqw;font-size:2.15cqw}
+#content .paper .row b{color:#9e291c}
+#content .paper .row:hover{background:#c2723722}
+#content .paper .home-link{align-self:center}
+main .paper :is(.zoomable,button):focus-visible{outline:2px solid #902f1c}
+main .paper .zoomable:hover{background:#b7783822}
+
+/* The enlargement dialogs keep their original zoom and close actions. */
+main dialog.paper p{color:#153937}
+main dialog.text-dialog.paper p{max-height:37cqw;overflow:auto;line-height:1.52}
+main dialog.image-dialog.paper{padding-top:2cqw}
+main dialog.image-dialog.paper img{height:36cqw}
+main dialog.image-dialog.paper p{font-weight:600}
+main dialog.image-dialog.paper button{background:#95301c}
+
+/* The fleet and map run inside independent 16:9 stages. */
+:root body main :is(aside.paper,#overview.paper){
+  padding:0 2.1cqw 4.65cqw;
+}
+:root body main :is(aside.paper,#overview.paper) h2{
+  padding:.7cqw 3.8cqw 1.1cqw;margin:-2.3cqw 0 .4cqw -.8cqw;
+  letter-spacing:.025em;font-size:1.95cqw;max-width:100%;
+}
+:root body main :is(aside.paper,#overview.paper) h2::before{border-image-width:0 3.82cqw}
+:root body main aside.paper small{display:block;margin:0;color:#764626;position:absolute;top:2.4cqw;line-height:1.3}
+:root body main :is(aside.paper,#overview.paper) :is(button,b){color:#922f1c}
+:root body main aside.paper summary{font-size:1.55cqw;padding:.7cqw 2.9cqw 1cqw;border-image-width:0 2.7cqw}
+:root body #detail.paper{
+  display:block;position:relative;max-height:44cqw;overflow:visible;
+  padding:0 3.4cqw 5.6cqw;min-height:0;
+}
+:root body #detail.paper .map-body{max-height:34cqw;overflow:auto}
+#detail.paper :is(p,li,td,a,.credit){color:#113735}
+#detail.paper .eyebrow{color:#8f301b}
+#detail.paper #close{background:none;border:none;color:#882b19;box-shadow:none}
+#detail.paper:is(.art,.artifact) img{float:right;width:44%;margin-left:2cqw;max-height:28cqw}
+#detail.paper .compare-table td{border-color:#b38656;background:none}
+#detail.paper .map-body p{line-height:1.48;font-size:2.1cqw}
+:root body main aside.paper>p{margin-top:3.2cqw}
+:root body main aside.paper details p{margin-bottom:0}
+:root body main :is(aside.paper,#overview.paper)::before{border-image-width:2cqw 6.12cqw 3.82cqw}
+:root body #detail.paper .map-body{display:flow-root}
+:root body #detail.paper #close{font-size:1.5cqw;top:.9cqw;right:2cqw;padding:.4em}
+:root body #detail.paper h2{margin-bottom:1cqw}
+:root body #detail.paper .map-body :is(b,strong){color:#922f1c}
