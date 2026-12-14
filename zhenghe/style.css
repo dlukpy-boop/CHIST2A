@@ -144,3 +144,8 @@ main:has(.comparison-overlay) #pair{filter:brightness(.74);transition:filter .35
 
 .comparison-title{top:1%;left:30%;width:40%;height:21%;filter:drop-shadow(0 .3cqw .22cqw #17180bcc)}
 .comparison-title img{display:block;width:100%;height:100%;object-fit:contain}
+
+.formation-tags{position:absolute;left:1.6%;top:22%;display:grid;gap:.72cqw}
+.formation-tag{display:flex;align-items:center;justify-content:center;gap:.35cqw;flex-direction:column;width:8cqw;height:6.9cqw;padding:.3cqw;background:#08272bea;border:1px solid #e4c384a6;border-radius:.6cqw;color:#ffdfa0;font-size:1.65cqw;line-height:1.1;letter-spacing:.1em;box-shadow:0 .25cqw .6cqw #00171c66}
+.formation-tag img{width:6.8cqw;height:3.85cqw;object-fit:contain}
+.formation-tag:is(:hover,:focus-visible){background:#87351e;border-color:#ffdfa0}
