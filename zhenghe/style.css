@@ -9,7 +9,7 @@ section{pointer-events:none}
 button{pointer-events:auto;font:inherit;cursor:pointer;background:rgba(12,38,42,.92);color:#fff0c8;border:1px solid rgba(230,191,119,.72);border-radius:2em;padding:.35em .8em;font-size:1.75cqw;touch-action:manipulation;transition:background-color .22s ease,border-color .22s ease,color .22s ease,transform .18s ease,box-shadow .22s ease}
 button:hover,button:focus-visible{background:#8d3820;border-color:#ffe4a3;color:#fff8e6;outline:2px solid rgba(255,230,170,.75);outline-offset:.12cqw}
 nav,#skip{position:absolute;right:2%;bottom:3%;z-index:25;transition:opacity .25s ease}
-main:has(#content:empty) nav{opacity:0;pointer-events:none}
+main:has(#content:empty:not([data-scene="fleet"])) nav{opacity:0;pointer-events:none}
 nav{display:flex;gap:.55cqw;pointer-events:none}
 nav button,#skip,.close{width:3.5cqw;height:3.5cqw;font-size:2cqw;padding:0;display:grid;place-items:center;box-shadow:0 .2cqw .8cqw rgba(0,0,0,.45)}
 .start,.retry{position:absolute;bottom:5.5%;left:50%;transform:translateX(-50%);letter-spacing:.22em;padding:.48em 1.8em}
