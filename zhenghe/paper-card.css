@@ -176,3 +176,9 @@ main dialog.image-dialog.paper button{background:#95301c}
 :root body #detail.paper #close{font-size:1.5cqw;top:.9cqw;right:2cqw;padding:.4em}
 :root body #detail.paper h2{margin-bottom:1cqw}
 :root body #detail.paper .map-body :is(b,strong){color:#922f1c}
+
+#atlas .maptools{display:none}
+#content .sea-stage-4.paper.study{width:88%;left:6%;height:80%;top:11%}
+#content .sea-stage-4.paper .prose p{font-size:1.94cqw;line-height:1.45}
+#content .sea-stage-4 .voyage-actions{display:flex;gap:1cqw}
+#content .sea-stage-4 .voyage-actions button{margin:0}
