@@ -304,6 +304,21 @@ function draw(enter=false){
  button('','展開航海圖',forward,seaPanel)
  }
  if(bg==='pair')button('compare-open','比較航行事蹟',()=>choose(0))
+ if(bg==='near'&&!copyOpen){
+  const legend=add('div','formation-tags','')
+  legend.setAttribute('role','group')
+  legend.setAttribute('aria-label','船隊分工')
+  for(const [id,name] of [[5,'寶船'],[4,'馬船'],[3,'糧船'],[2,'座船'],[1,'戰船']]){
+   const src='fleet/'+id+'.png'
+   button('formation-tag','<img alt="" src="'+src+'"><span>'+name+'</span>',()=>{
+    const image=modal.querySelector('img')
+    image.src=src
+    image.alt=name
+    modal.querySelector('p').textContent=name
+    modal.showModal()
+   },legend)
+  }
+ }
  if(s.copy){
  const [title,body,ids]=s.copy
  button('scene-label',title,()=>{if(copyOpen)return reset();sheetAnchor={...anchor};copyOpen=true;draw(true)})
