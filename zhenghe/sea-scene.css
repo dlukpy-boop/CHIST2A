@@ -36,3 +36,22 @@
 main:has(.sea-scope) nav{top:3%;bottom:auto;right:2%}
 .sea-scope .sea-heading{top:0;height:22%;width:32%}
 .sea-heading img{width:100%;height:100%;object-fit:contain}
+
+/* Overview topics use the same central, rounded study card as the lesson. */
+.sea-scope:has(.sea-study)>.sea-heading{opacity:.35}
+.sea-study:not([data-enter]){animation:none}
+.sea-study .sea-timeline{position:relative;inset:auto;left:auto;right:auto;bottom:auto;height:8cqw;flex-shrink:0;margin-top:auto}
+.sea-study .sea-selected-voyage{margin:0;min-height:3cqw;font-size:2cqw;text-align:center;padding-top:.45cqw;flex-shrink:0}
+.sea-study .sea-selected-voyage strong{font-size:2.2cqw}
+.sea-stage-2 .sheet-layout{flex:1}
+.sea-stage-3 .sea-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5cqw;text-align:center}
+.sea-stage-3 .sea-stats>div{display:flex;flex-direction:column;align-items:center;gap:1cqw;border:0;border-right:1px solid #e8c68a55;padding:1.5cqw .5cqw}
+.sea-stage-3 .sea-stats>div:last-child{border:0}
+.sea-stage-3 .sea-stats strong{font-size:3.8cqw}
+.sea-stage-3 .sea-stats span{font-size:2.5cqw}
+.sea-study .sea-open-map{align-self:flex-start;border-radius:.7cqw;font-size:2.2cqw}
+.sea-study .sea-to-fleet{align-self:flex-start;font-size:1.9cqw}
+.sea-preview{position:absolute;inset:0;z-index:1;pointer-events:none;container-type:inline-size}
+.sea-preview .sea-person{pointer-events:auto}
+.sea-steps button{border-radius:.6cqw!important}
+.tabs:empty{display:none}

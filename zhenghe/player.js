@@ -218,7 +218,6 @@ function detail(s,enter=false){
   if(rows.length===1)return
   if(timeline)label=label.slice(0,3)
   if(s.bg==='court'&&group<3)label=[['海禁政策','海禁含義','朝貢貿易','冊封與賞賜','個人威望'],['宋元海貿','陸路受阻','海上商機'],['造船','隔艙','揭示結果','導航']][group][i]
-  if(s.bg==='conflict')label=['錫蘭山國','處置','推論'][i]
   if(s.bg==='fleet')label=['船隊規模','組成','寶船尺寸'][i]
   button(i===page?'selected':'',label,()=>choose(group,i),tabs).setAttribute('aria-pressed',i===page)
  })
@@ -266,7 +265,7 @@ function openIndex(s){
  const existing=content.querySelector('.topic-index');if(existing){existing.remove();return}
  const menu=add('div','topic-index','')
  if(s.bg==='court'){
-  ['宣揚國威','拓展貿易','航海技術先進','鄭和受命'].forEach((t,i)=>button('',t,()=>choose(i),menu))
+  ['宣揚國威','拓展貿易','航海技術先進'].forEach((t,i)=>button('',t,()=>choose(i),menu))
  }
 }
 function draw(enter=false){
@@ -360,7 +359,7 @@ filmPlayer.setAttribute('playsinline','');filmPlayer.setAttribute('webkit-playsi
 filmPlayer.preload='auto'
 filmLayer.append(filmPlayer);$('main').append(filmLayer)
 let movieTicket=0
-function hideFilm(){delete filmLayer.dataset.phase;filmPlayer.pause();filmLayer.hidden=true;filmLayer.style.opacity='';filmLayer.querySelector('.play-film')?.remove();$('#skip').hidden=true}
+function hideFilm(){filmLayer.querySelector('.sea-preview')?.remove();delete filmLayer.dataset.phase;filmPlayer.pause();filmLayer.hidden=true;filmLayer.style.opacity='';filmLayer.querySelector('.play-film')?.remove();$('#skip').hidden=true}
 // A seekable local copy avoids replaying the opening zoom on servers without byte ranges.
 let returnSource
 function preloadReturn(){
@@ -386,8 +385,9 @@ async function movie(name){
   function finish(cancel=false){
    if(done||ticket!==movieTicket)return
    done=true;clearTimeout(timer);clip.pause()
-   clip.onended=clip.onerror=clip.onplaying=clip.onwaiting=clip.onstalled=clip.onloadedmetadata=null
+   clip.onended=clip.onerror=clip.onplaying=clip.onwaiting=clip.onstalled=clip.onloadedmetadata=clip.ontimeupdate=null
    control?.remove();playing=null;$('#skip').hidden=true
+   if(cancel===true)seaQueuedStage=0
    resolve(cancel===true)
   }
   function offer(label='播放影片'){
@@ -397,6 +397,7 @@ async function movie(name){
   }
   function start(){clip.muted=true;clip.play().catch(()=>offer())}
   $('#skip').onclick=finish
+  clip.ontimeupdate=()=>{if(name==='seaTransition'&&clip.duration&&clip.currentTime>=clip.duration-2)previewSea(filmLayer)}
   clip.onended=()=>finish()
   clip.onerror=()=>offer('影片載入失敗，點按重試')
   clip.onplaying=()=>{
@@ -438,6 +439,7 @@ async function go(to,animate=false){
   hideFilm();content.hidden=$('nav').hidden=false;loading=false;content.inert=false;delete pending[layer]
   button('retry','重新載入場景',()=>go(to,animate));return
  }
+ const immediateSea=s.bg==='ocean'&&seaQueuedStage>0
  const changing=index!==to
  index=to
  if(film||!changing)show(layer)
@@ -451,7 +453,7 @@ async function go(to,animate=false){
  if(s.bg==='map')media.map.contentWindow.showRoute(s.level)
  if(film){
   filmLayer.dataset.phase='dissolve'
-  await filmLayer.animate([{opacity:1},{opacity:0}],{duration:reduced?0:1050,easing:'ease-in-out',fill:'forwards'}).finished.catch(()=>{})
+  await filmLayer.animate([{opacity:1},{opacity:0}],{duration:reduced||immediateSea?0:1050,easing:'ease-in-out',fill:'forwards'}).finished.catch(()=>{})
   filmLayer.getAnimations().forEach(a=>a.cancel());hideFilm()
  }
  loading=false;content.inert=false
@@ -496,6 +498,7 @@ function back(){
 function keys(e){
  if(seaRouteDialog?.open)return
  if(e.repeat||closing||modal.open||textDialog.open)return
+ if(current().bg==='ocean'&&e.key==='Escape'&&seaStage){e.preventDefault();return closeSeaPanel()}
  if(current().bg==='map'&&media.map.contentDocument.querySelector('dialog[open]'))return
  if(e.key==='Escape'&&group===null&&current().bg==='fleet')return leaveFleet()
  if(!loading&&current().bg==='court'&&/^[123]$/.test(e.key))return choose(+e.key-1)
