@@ -180,10 +180,14 @@ function plates(ids,parent){
  if(!ids.length)return
  const gallery=add('div','gallery','',parent)
  const hero=button('plate','',()=>enlarge(ids[selected]),gallery)
+ const caption=add('div','plate-caption','',gallery)
  let selected=0
  function paint(){
-  hero.innerHTML='<img src="'+source(ids[selected])+'" alt="'+captions[ids[selected]]+'">'
-  hero.setAttribute('aria-label','放大圖片：'+captions[ids[selected]])
+  const title=captions[ids[selected]]||''
+  hero.innerHTML='<img src="'+source(ids[selected])+'" alt="'+title+'">'
+  hero.setAttribute('aria-label','放大圖片：'+title)
+  caption.textContent=title
+  caption.hidden=!title
  }
  paint()
  if(ids.length>1){
@@ -437,6 +441,7 @@ async function go(to,animate=false){
  const results=await ready
  if(results.some(x=>!x)){
   hideFilm();content.hidden=$('nav').hidden=false;loading=false;content.inert=false;delete pending[layer]
+  content.querySelector('.retry')?.remove()
   button('retry','重新載入場景',()=>go(to,animate));return
  }
  const immediateSea=s.bg==='ocean'&&seaQueuedStage>0

@@ -1,24 +1,25 @@
 /* Scoped to the replacement ocean scene and its route-map dialog. */
 .sea-scope .sea-heading{position:absolute;left:3%;top:4%;width:35%;pointer-events:none;text-shadow:0 .15cqw .25cqw #042b3299}
-.sea-scope .sea-heading h1{font:700 4cqw/1.18 "Songti TC","Noto Serif CJK TC",serif;color:#fff0c8;letter-spacing:.04em;margin:0}
+.sea-scope .sea-heading h1{font:700 4cqw/1.18 "Noto Serif TC","Songti TC","Noto Serif CJK TC",serif;color:#fff0c8;letter-spacing:.04em;margin:0}
 .sea-scope .sea-heading p{font-size:1.75cqw;color:#ffdd9c;margin-top:.5cqw;letter-spacing:.15em}
-.sea-scope .sea-steps{position:absolute;left:3%;top:22%;width:32%;display:grid;grid-template-columns:1fr 1fr;gap:.6cqw;pointer-events:auto}
-.sea-scope .sea-steps button{border:1px solid #d5bc8580;border-radius:0;text-align:left;background:#08292be8;padding:.35em .5em;font-size:1.8cqw;white-space:nowrap}
+.sea-scope .sea-steps{position:absolute;left:3%;top:22%;width:32%;display:grid;grid-template-columns:1fr 1fr;gap:.65cqw;pointer-events:auto}
+.sea-scope .sea-steps button{border:1px solid rgba(213,188,133,.52);border-radius:.6cqw;text-align:left;background:rgba(7,37,40,.9);padding:.42em .62em;font-size:1.75cqw;white-space:nowrap;box-shadow:0 .25cqw .8cqw rgba(0,0,0,.35)}
 .sea-scope .sea-steps button span{display:inline-block;color:#e7ad70;font-size:1.2cqw;margin-right:.5cqw;vertical-align:middle}
-.sea-scope .sea-steps button.active{background:#933e26;color:#fff3ce;border-color:#ffe2a1}
+.sea-scope .sea-steps button.active{background:linear-gradient(180deg,#a23e24,#812d17);color:#fff6dc;border-color:#ffe2a1}
 .sea-scope .sea-panel{position:absolute;left:3%;top:39%;width:32%;padding:1.3cqw 1.4cqw;background:linear-gradient(90deg,#062a2ce8,#062a2cbb);border-left:.22cqw solid #efcc8d;pointer-events:auto;color:#fff0d4}
 .sea-scope .sea-panel h2{font-size:2.5cqw;line-height:1.2;margin-bottom:.7cqw;color:#ffdd9c}
 .sea-scope .sea-panel p{font-size:2.05cqw;line-height:1.5;text-wrap:pretty}
-.sea-scope .sea-person{position:absolute;left:62.5%;top:37%;width:11%;height:24%;background:transparent;border:0;border-radius:0;padding:0;cursor:pointer}
-.sea-scope .sea-person span{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:.2em .7em;border-bottom:.12cqw solid #efcc8d;background:#062a2ccf;font-size:1.6cqw;color:#ffe8b1}
-.sea-scope .sea-person:hover,.sea-scope .sea-person:focus-visible{background:#fff3cd0a;outline:1px solid #ffdc9999;box-shadow:0 0 1.5cqw #ffe1a133}
-.sea-scope .sea-timeline{position:absolute;left:3%;right:3%;bottom:1.5%;height:8.3cqw;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.5cqw;pointer-events:auto;border-top:.16cqw solid #e8c68a;padding-top:.7cqw}
-.sea-scope .sea-timeline button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.4cqw;border:1px solid #e8c68a77;border-radius:0;padding:.5cqw .2cqw;background:#062a2ce8;white-space:nowrap}
-.sea-scope .sea-timeline button:before{content:'';position:absolute;top:-1.1cqw;width:.65cqw;height:.65cqw;border-radius:50%;background:#c8572a;border:.12cqw solid #ffe2a7}
-.sea-scope .sea-timeline b{font-size:1.8cqw;color:#ffdf9c;font-weight:600}
-.sea-scope .sea-timeline span{font-size:1.8cqw;color:#fff0d4;font-variant-numeric:tabular-nums}
-.sea-scope .sea-timeline button.selected{background:#923d26}
-.sea-scope .sea-selected-voyage{margin-top:1cqw;border-top:1px solid #e8c68a77;padding-top:.7cqw;font-size:1.8cqw;line-height:1.45;color:#ffe2a7}
+.sea-scope .sea-person{position:absolute;left:62.5%;top:37%;width:11%;height:24%;background:transparent;border:0;border-radius:1cqw;padding:0;cursor:pointer}
+.sea-scope .sea-person span{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:.22em .75em;border:1px solid rgba(239,204,141,.55);border-radius:.45cqw;background:rgba(6,42,44,.9);font-size:1.55cqw;color:#ffe8b1;box-shadow:0 .25cqw .8cqw rgba(0,0,0,.45)}
+.sea-scope .sea-person:hover,.sea-scope .sea-person:focus-visible{background:radial-gradient(circle,rgba(255,243,205,.14),transparent 70%);outline:1px solid rgba(255,220,153,.65);box-shadow:0 0 1.8cqw rgba(255,225,161,.25)}
+.sea-scope .sea-timeline{position:absolute;left:3%;right:3%;bottom:1.5%;height:8.3cqw;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.55cqw;pointer-events:auto;border-top:.16cqw solid rgba(232,198,138,.65);padding-top:.7cqw}
+.sea-scope .sea-timeline button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.4cqw;border:1px solid rgba(232,198,138,.42);border-radius:.55cqw;padding:.5cqw .2cqw;background:rgba(6,38,41,.88);white-space:nowrap}
+.sea-scope .sea-timeline button:nth-child(7){border-style:dashed;border-color:rgba(243,200,122,.72)}
+.sea-scope .sea-timeline button:before{content:'';position:absolute;top:-1.12cqw;width:.7cqw;height:.7cqw;border-radius:50%;background:#c8572a;border:.13cqw solid #ffe2a7;box-shadow:0 0 .35cqw rgba(0,0,0,.45)}
+.sea-scope .sea-timeline b{font-size:1.75cqw;color:#ffdf9c;font-weight:600}
+.sea-scope .sea-timeline span{font-size:1.7cqw;color:#fff0d4;font-variant-numeric:tabular-nums}
+.sea-scope .sea-timeline button.selected{background:linear-gradient(180deg,#a23e24,#812d17);border-color:#f6ce83;border-style:solid}
+.sea-scope .sea-selected-voyage{margin-top:1cqw;border-top:1px solid rgba(232,198,138,.35);padding-top:.7cqw;font-size:1.8cqw;line-height:1.45;color:#ffe2a7}
 .sea-scope .sea-selected-voyage strong{font-size:2cqw;font-weight:600}
 .sea-scope .sea-stats{display:grid;gap:1cqw}
 .sea-scope .sea-stats>div{display:grid;grid-template-columns:1.2fr 1fr;align-items:baseline;border-bottom:1px solid #e8c68a55;padding-bottom:.6cqw;gap:.7cqw}
@@ -26,19 +27,20 @@
 .sea-scope .sea-stats span{font-size:1.8cqw}
 .sea-scope .sea-range{margin:0;padding-left:1.4em;font-size:2.05cqw;line-height:1.75}
 .sea-scope .sea-range strong{font-weight:600;color:#ffdc99}
-.sea-scope .sea-open-map{border-radius:0;font-size:1.85cqw;margin-top:1cqw;padding:.4em .8em;border-color:#e4c18b}
-.sea-scope .sea-to-fleet{display:block;border:0;border-radius:0;background:transparent;padding:.7em 0 0;font-size:1.65cqw;color:#ffe2a8}
+.sea-scope .sea-open-map{border-radius:.65cqw;font-size:1.85cqw;margin-top:1cqw;padding:.42em 1em;background:linear-gradient(180deg,#a23e24,#812d17);border:1.5px solid #f2c879;color:#fff6dc}
+.sea-scope .sea-to-fleet{display:inline-block;border:1px solid rgba(231,201,138,.4);border-radius:.65cqw;background:rgba(8,36,40,.65);padding:.38em .9em;margin-top:.7cqw;font-size:1.65cqw;color:#ffe2a8}
+.sea-scope .sea-to-fleet:hover,.sea-scope .sea-to-fleet:focus-visible{background:#8d3820;border-color:#ffe4a3}
 .sea-route-dialog{width:88cqw;height:49.5cqw;max-width:96vw;max-height:92dvh;padding:0;overflow:hidden;background:#08282d;border:1px solid #e7c98a99;box-shadow:0 1cqw 4cqw #0009}
 .sea-route-dialog iframe{display:block;width:100%;height:100%;border:0}
 .sea-route-dialog .sea-route-close{position:absolute;right:.7cqw;top:.7cqw;width:3.3cqw;height:3.3cqw;background:#062a2de8;border:1px solid #e4c18b;border-radius:50%;color:#ffe8b6;font-size:2.2cqw;padding:0;line-height:1}
-.sea-route-dialog::backdrop{background:#04121655}
+.sea-route-dialog::backdrop{background:rgba(3,14,17,.8);backdrop-filter:blur(5px)}
 
-main:has(.sea-scope) nav{top:3%;bottom:auto;right:2%}
 .sea-scope .sea-heading{top:0;height:22%;width:32%}
 .sea-heading img{width:100%;height:100%;object-fit:contain}
 
 /* Overview topics use the same central, rounded study card as the lesson. */
-.sea-scope:has(.sea-study)>.sea-heading{opacity:.35}
+.sea-scope:has(.sea-study)>.sea-heading{opacity:0;pointer-events:none;transition:opacity .25s ease}
+.sea-scope:has(.sea-study)>.sea-steps{opacity:0;pointer-events:none;transition:opacity .25s ease}
 .sea-study:not([data-enter]){animation:none}
 .sea-study .sea-timeline{position:relative;inset:auto;left:auto;right:auto;bottom:auto;height:8cqw;flex-shrink:0;margin-top:auto}
 .sea-study .sea-selected-voyage{margin:0;min-height:3cqw;font-size:2cqw;text-align:center;padding-top:.45cqw;flex-shrink:0}
@@ -49,8 +51,8 @@ main:has(.sea-scope) nav{top:3%;bottom:auto;right:2%}
 .sea-stage-3 .sea-stats>div:last-child{border:0}
 .sea-stage-3 .sea-stats strong{font-size:3.8cqw}
 .sea-stage-3 .sea-stats span{font-size:2.5cqw}
-.sea-study .sea-open-map{align-self:flex-start;border-radius:.7cqw;font-size:2.2cqw}
-.sea-study .sea-to-fleet{align-self:flex-start;font-size:1.9cqw}
+.sea-study .sea-open-map{align-self:flex-start;border-radius:.65cqw;font-size:2.1cqw}
+.sea-study .sea-to-fleet{align-self:flex-start;font-size:1.85cqw}
 .sea-preview{position:absolute;inset:0;z-index:1;pointer-events:none;container-type:inline-size}
 .sea-preview .sea-person{pointer-events:auto}
 .sea-steps button{border-radius:.6cqw!important}
