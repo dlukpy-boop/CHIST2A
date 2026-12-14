@@ -305,18 +305,11 @@ function draw(enter=false){
  }
  if(bg==='pair')button('compare-open','比較航行事蹟',()=>choose(0))
  if(bg==='near'&&!copyOpen){
-  const legend=add('div','formation-tags','')
-  legend.setAttribute('role','group')
-  legend.setAttribute('aria-label','船隊分工')
-  for(const [id,name] of [[5,'寶船'],[4,'馬船'],[3,'糧船'],[2,'座船'],[1,'戰船']]){
-   const src='fleet/'+id+'.png'
-   button('formation-tag','<img alt="" src="'+src+'"><span>'+name+'</span>',()=>{
-    const image=modal.querySelector('img')
-    image.src=src
-    image.alt=name
-    modal.querySelector('p').textContent=name
-    modal.showModal()
-   },legend)
+  const tags=add('div','formation-position-tags','')
+  tags.innerHTML='<svg viewBox="0 0 1000 562.5" preserveAspectRatio="none" aria-hidden="true"><path d="M470 175 L460 240 M750 300 L580 350 M790 400 L670 410 M340 470 L370 395 M190 160 L215 205"/></svg>'
+  for(const [name,x,y] of [['寶船',47,28],['座船',75,51],['糧船',79,70],['馬船',34,84],['戰船',19,25]]){
+   const tag=add('span','formation-position-tag',name,tags)
+   tag.style.left=x+'%';tag.style.top=y+'%'
   }
  }
  if(s.copy){
