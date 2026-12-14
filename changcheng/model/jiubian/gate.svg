@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 65"><defs><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#f6ce83"/><stop offset="1" stop-color="#a35b36"/></linearGradient></defs>
+<path d="M4 64L9 41H87L92 64Z" fill="url(#stone)" stroke="#4c301d" stroke-width="2"/><path stroke="#88522f" stroke-width="1.5" d="M8 50h80M6 57h84M15 50v7m9 0v7m52-14v7m-8 0v7"/>
+<path d="M35 64V54a13 12 0 0 1 26 0v10" fill="#331b14" stroke="#ffe0a2" stroke-width="3"/><path fill="#ffe5ab" stroke="#63321f" stroke-width="1.5" d="M7 43v-9h7v4h6v-4h7v4h42v-4h7v4h6v-4h7v9Z"/>
+<path fill="#aa3218" stroke="#45251b" stroke-width="2" d="M23 16h50v22H23z"/><path stroke="#ffc367" stroke-width="3" d="M28 20v17m12-17v17m16-17v17m12-17v17"/>
+<path fill="#1e4541" stroke="#1b2926" stroke-width="2" d="M6 21Q24 21 32 4H64Q72 21 90 21L83 26H13Z"/><path fill="none" stroke="#ffce76" stroke-width="2.7" d="M6 20q38 8 84 0M28 4h40"/></svg>

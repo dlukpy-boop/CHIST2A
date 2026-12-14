@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-HK"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>九邊重鎮｜國防建設 · 明長城</title><link rel="stylesheet" href="style.css">
+<main><article>
+<section id="map">
+<canvas id="ground"></canvas><canvas id="line" width="2700" height="1440"></canvas>
+<header><button id="seal" aria-label="明長城">明<br>長城</button><img style="height:5.4cqw" src="../../assets/t3.png" alt="九邊重鎮"></header>
+<div id="key"><i></i> 明長城　<i></i> 遼東邊牆</div>
+<div id="land"><span>黃　河</span><span>明</span><span>東　海</span><span>韃　靼</span></div><div class="sea">渤　海</div>
+<div id="legend">崇禎年間　九鎮兵員合計 <b>591,000</b> 人</div>
+<div id="focus" hidden></div>
+<div id="photo"><img alt="課本定位母本" src="02.webp" draggable="false"></div>
+<svg id="leaders" viewBox="0 0 900 480"></svg>
+<div id="marks"></div>
+<output id="call" hidden></output>
+<div id="loading">正在鋪設山河…</div>
+</section>
+<nav><a href="../">‹ 軍事設施</a><button id="play">開始演示</button><button id="gate">四關</button><button id="palace">京師</button><button id="troop">九鎮</button><button id="names">地名</button><button id="nums">兵員</button><button id="link">薊州與京師</button><button id="clear">重設</button><button id="full">全螢幕</button><button id="forward">影響 →</button></nav>
+</article></main>
+<aside hidden><div><b>教師校準</b><button id="move">換邊</button><button id="exit">完成</button></div>
+<label>課本疊圖 <input type="range" min="0" max="100" value="60" id="alpha"></label>
+<select id="pick"></select><div id="xy"></div>
+<label>圖示大小 <input id="size" type="range" min="50" max="160"></label>
+<div><label><input id="icon" type="checkbox">圖示</label><label><input id="name" type="checkbox">地名</label><label><input id="num" type="checkbox">數字</label></div>
+<div><button id="undo">復原此點</button><button id="out">匯出 JSON</button></div>
+<details id="places"><summary>其他地名</summary><label>黃河<input type="checkbox" checked></label><label>明<input type="checkbox" checked></label><label>東海<input type="checkbox" checked></label><label>韃靼<input type="checkbox" checked></label><label>渤海<input type="checkbox" checked></label></details><label>匯入 <input type="file" id="file" accept=".json"></label><small>可分開拖動圖示、地名和數字，方向鍵微調圖示。設定自動儲存在本機。</small>
+</aside>
+<script type="module" src="main.js"></script></html>

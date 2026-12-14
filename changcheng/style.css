@@ -1,0 +1,21 @@
+*{box-sizing:border-box}body{margin:0;background:#102821;display:grid;place-items:center;height:100dvh;color:#103e37;font-family:"Noto Serif CJK HK","Songti TC",serif}
+main{width:min(100vw,177.77778dvh);aspect-ratio:16/9;container-type:inline-size;position:relative;overflow:hidden;background:#f8e7c5}
+#scene,iframe,#layer{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+#scene{transition:transform 1s,transform-origin 1s;object-position:top}
+#scene.cover{width:101.4%;height:auto}
+#tools,nav{position:absolute;right:2%;display:flex;gap:.6cqw}
+#tools{top:3%}nav{bottom:3%}
+button{line-height:1.3;font-family:inherit;font-size:1.65cqw;font-weight:700;color:#fff4d8;background:#123f38;border:.12cqw solid #eed493;border-radius:.45cqw;padding:.65cqw 1.35cqw;cursor:pointer;box-shadow:0 .2cqw .5cqw #20170955;touch-action:manipulation}
+button:hover,button:focus-visible{outline:.25cqw solid #ffce67}
+#next{background:#a9321a}#full{padding-inline:1cqw}
+.title{position:absolute;top:4%;left:3%;height:6.1cqw;animation:slide .55s}
+.hero{position:absolute;left:43%;width:49%;bottom:17%;animation:lift .8s;filter:drop-shadow(0 .4cqw .35cqw #251a1180)}
+article,dialog{background:#fff4dcef;border:.18cqw solid #644125;outline:.1cqw solid #d59957;outline-offset:-.62cqw;box-shadow:0 .5cqw 1.2cqw #251a1159;color:#123f38}
+article{position:absolute;width:39%;padding:1.65cqw 2.05cqw;font:bold 1.86cqw/1.58 "Noto Serif CJK HK",serif;animation:lift .55s}
+h2{margin:0 0 .5cqw;color:#a3331e;font-size:2.25cqw}
+small{display:block;font:700 1.32cqw sans-serif;letter-spacing:.12em;margin-bottom:.45cqw}
+svg{position:absolute;inset:0;width:100%;filter:drop-shadow(0 1px 2px #392306);animation:draw .75s}
+dialog{padding:4cqw 2cqw 2cqw;background:#ffefd1}dialog[open]{display:grid;gap:.6cqw;animation:lift .3s}dialog::backdrop{background:#092f2ac2}dialog img{width:26cqw;display:block;margin:auto}dialog button{padding:.2cqw;background:transparent;color:inherit;box-shadow:none;border:0}#close{position:absolute;top:.7cqw;right:1cqw;width:3cqw}
+main.module :is(nav,#tools){display:none}
+@keyframes lift{from{transform:translateY(65vh)}}@keyframes slide{from{transform:translateX(-120%)}}@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
