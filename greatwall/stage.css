@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#0a201f;display:grid;place-items:center;height:100dvh;color:#143e39;font-family:"Noto Serif CJK HK","Songti TC","PMingLiU",serif;overflow:hidden}
+main{width:min(100vw,177.7777778dvh);aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size;background:#f6e8c8}
+section,iframe,svg,.view{position:absolute;inset:0;width:100%;height:100%;border:0}
+.view{object-fit:cover;transition:transform 1.15s cubic-bezier(.22,.7,.25,1);user-select:none;pointer-events:none}
+#heading{position:absolute;left:3.3%;top:5%;width:26%;filter:drop-shadow(.15cqw .38cqw .24cqw #3725104d)}
+.cover .view{width:101.6%;height:auto;object-position:top left}
+.cover #heading{top:29%;left:33%;width:74%;filter:drop-shadow(0 .6cqw .4cqw #1d21198f)}
+button{cursor:pointer;touch-action:manipulation;color:#ffefcc;background:#123d38;border:1px solid #e6bc80;box-shadow:0 .25cqw .55cqw #13120852;padding:.7cqw 1.35cqw;line-height:1.35;letter-spacing:.07em;font-family:inherit;font-size:1.55cqw;font-weight:bold}
+button:hover,button:focus-visible,#go{background:#9e351e}
+#go:hover{background:#722616}
+nav{position:absolute;bottom:4%;left:3.25%;right:3.25%;display:flex;justify-content:space-between}
+.cover nav{left:60%;right:auto;bottom:23%}
+.cover #go{font-size:1.86cqw;letter-spacing:.18em;padding:.9cqw 2.45cqw;border:3px double #f7d790}
+#screen{position:absolute;right:2%;top:3%;padding:.4cqw .88cqw;background:#113a36dc}
+article{position:absolute;width:37%;background:linear-gradient(112deg,#fff3d8,#f7e6bf);border-left:.42cqw solid #a0371d;box-shadow:0 .65cqw 1.4cqw #37230b47;outline:1px solid #c4975c;outline-offset:-.55cqw;padding:1.75cqw 2.1cqw 1.9cqw}
+small{font-size:1.32cqw;font-weight:700;letter-spacing:.14em;color:#8d361e}
+h2{font-size:2.65cqw;margin:.32em 0;letter-spacing:.05em;line-height:1.15}
+p{font:500 1.75cqw/1.62 "Noto Sans CJK HK","Microsoft JhengHei",sans-serif;margin:.45em 0 0;text-wrap:pretty}
+b{color:#a3361d}
+svg{pointer-events:none;filter:drop-shadow(1px 2px 2px #402713)}
+path,circle{fill:none;stroke:#ffedbb;stroke-width:3.4}
+circle{fill:#b6381b}
+@media(prefers-reduced-motion:reduce){.view{transition:none}}
+.cover #heading{top:40%;left:33.5%;width:73%}
+.cover nav{bottom:13%}
