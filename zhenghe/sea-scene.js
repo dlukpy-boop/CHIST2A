@@ -51,7 +51,7 @@ function openSeaRoute(event){
   seaRouteDialog.setAttribute('aria-label','航海路線圖')
   const close=document.createElement('button');close.className='sea-route-close';close.textContent='×';close.setAttribute('aria-label','關閉航海路線圖');close.onclick=closeSeaRoute
   seaRouteFrame=document.createElement('iframe');seaRouteFrame.title='原有鄭和航海路線圖'
-  seaRouteFrame.src=originals.map.split('?')[0]+'?v=photos20261215'
+  seaRouteFrame.src=originals.map.split('?')[0]+'?v=42'
   seaRouteFrame.onload=()=>{
    seaRouteFrame.contentDocument.querySelector('.maptools')?.style.setProperty('display','none')
    replay.disabled=false
@@ -162,6 +162,7 @@ function drawSea(enter=false){
  }
  if(seaStage===3){
   prose.replaceChildren()
+  add('p','size-total','各次船隊有六十餘至二百餘艘船。',prose)
   const stats=add('div','sea-stats','',prose)
   for(const [number,label] of [['40至60艘','寶船'],['百多艘','其他船隻'],['近三萬人','隨行軍民']])add('div','','<strong>'+number+'</strong><span>'+label+'</span>',stats)
  }

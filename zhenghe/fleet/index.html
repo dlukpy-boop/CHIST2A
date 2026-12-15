@@ -20,18 +20,16 @@ button{cursor:pointer}button:hover{background:#8b321d}
 aside{width:32%;top:22%;padding:2.2cqw 2.4cqw;border:1px solid #e7c98a99;border-radius:1.2cqw;outline:none;background:rgba(5,29,34,.88);color:#fff0d4;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 .7cqw 2.5cqw #02111366;transform-origin:center;overflow:hidden}
 aside small{color:#e8c994;font-size:1.2cqw}aside h2{color:#ffdc99;font-size:3.1cqw;border:0;letter-spacing:.08em;padding-right:2cqw}
 aside p{font-size:2.15cqw;line-height:1.5;min-height:0;margin:.7em 0;cursor:zoom-in}
-aside button,#overview>button{position:absolute;top:.7cqw;right:.7cqw;width:3cqw;height:3cqw;padding:0;border:0;border-radius:50%;font-size:2cqw;background:transparent}
+aside button{position:absolute;top:.7cqw;right:.7cqw;width:3cqw;height:3cqw;padding:0;border:0;border-radius:50%;font-size:2cqw;background:transparent}
 .focus aside{transition-delay:0s}.focus footer{opacity:0;pointer-events:none}
 details{border-top:1px solid #e7c98a55;padding-top:.7cqw;font-size:1.7cqw}summary{cursor:pointer;color:#ffdc99}details p{font-size:2cqw}
-footer{pointer-events:none}#fleet-overview{pointer-events:auto;font-size:1.65cqw;border-radius:.7cqw;margin-left:1cqw}
-#overview{position:absolute;left:4%;top:20%;width:30%;padding:2cqw 2.3cqw;border:1px solid #e7c98a99;border-radius:1.2cqw;background:#051d22ed;box-shadow:0 .7cqw 2.5cqw #02111366}
-#overview h2{font-size:2.5cqw;color:#ffdc99;border:0;padding-right:1cqw}#overview p{font-size:2cqw;line-height:1.8;min-height:0;margin-bottom:0}#overview b{color:#ffdc99;margin-right:.5em}
-#overview{z-index:3}.focus footer{visibility:hidden}
+footer{pointer-events:none}
+.focus footer{visibility:hidden}
 .ship-hotspot{position:absolute;opacity:0;z-index:1;pointer-events:auto;background:transparent;border:0;padding:0;font-size:0}.ship-hotspot:focus-visible{opacity:1;outline:2px solid #ffdc99;font-size:1.5cqw;color:#ffe9b7}.focus #ship-controls{display:none}
 </style><link rel="stylesheet" href="../paper-card.css?v=2">
 <main><div id="camera"><canvas width="1920" height="1080" aria-label="選擇船隻查看介紹"></canvas></div>
 <header><small>鄭和下西洋</small><h1>船隊陣容 <i>大明</i></h1></header>
-<footer><strong>船隊分工</strong><button id="fleet-overview" aria-expanded="false">船隊規模與組成</button></footer><article class="paper" id="overview" hidden><button aria-label="收起船隊規模">×</button><h2>船隊規模與組成</h2><p><b>40至60艘</b>寶船<br><b>百多艘</b>其他船隻<br><b>近三萬人</b>隨行軍民</p></article>
+<footer><strong>船隊分工　·　點選船隻了解職責</strong></footer>
 <div id="tag"></div><aside class="paper" inert><small></small><h2></h2><p tabindex="0" role="button" aria-label="放大船隻介紹"></p><details id="ship-extra"><summary>寶船尺寸</summary><p>長約146米，寬約50米。</p></details><button aria-label="收起船隻介紹">×</button></aside><div id="ship-controls" role="group" aria-label="選擇船隻"></div></main>
 <script>
 const $=s=>document.querySelector(s),main=$('main'),c=$('canvas'),ctx=c.getContext('2d'),card=$('aside'),tag=$('#tag')
@@ -40,7 +38,7 @@ const pics=Array.from({length:6},(_,i)=>{let a=new Image;a.src=i+'.png';return a
 const ships=[
 [3,'糧船','運載糧食。',.63,.156,.704,81,12,1386,983],
 [4,'馬船','運輸軍需物資。',.83,.817,.694,84,21,1767,757],
-[5,'寶船','船隊中最重要的船隻，主要供明朝官員及外國使節乘坐。',1,.474,.867,52,4,1415,991],
+[5,'寶船','主艦，主要供明朝官員及外國使節乘坐。',1,.474,.867,52,4,1415,991],
 [2,'座船','負責護航及作戰。',.54,.204,.909,43,2,1715,878],
 [1,'戰船','負責軍事作戰及保護船隊。',.41,.806,.925,102,12,1566,869]
 ].map(([id,name,info,r,x,y,l,u,w,h])=>({id,name,info,x:x*1920,y:y*1080,w:r*768,h:r*768*h/w,l,u,scale:r*768/w}))
@@ -89,7 +87,7 @@ function frame(ms){
 // 後續拉高鏡頭及飛燕陣形可獨立調用此函式
 function cameraTo(z,x,y){$('#camera').style.transform='translate('+x*100+'%,'+y*100+'%) scale('+z+')'}
 function select(s){
- overview(false);active=s;hover=null;tag.style.opacity=0;c.style.cursor='default'
+ active=s;hover=null;tag.style.opacity=0;c.style.cursor='default'
  main.classList.toggle('focus',!!s);card.inert=!s
  if(!s)return cameraTo(1,0,0)
  let left=s.x<700,z=Math.min(3.6,1070/s.w),clamp=v=>Math.max(1-z,Math.min(0,v))
@@ -117,10 +115,7 @@ c.onpointermove=e=>{
 c.onpointerleave=()=>{hover=null;tag.style.opacity=0}
 c.onclick=e=>{if(!active&&hit(e))select(hit(e))}
 $('aside button').onclick=()=>select(null)
-function overview(open){$('#overview').hidden=!open;$('#fleet-overview').setAttribute('aria-expanded',open)}
-$('#fleet-overview').onclick=()=>overview($('#overview').hidden)
-$('#overview button').onclick=()=>overview(false)
-onkeydown=e=>{if(e.key==='Escape'){select(null);overview(false)}}
+onkeydown=e=>{if(e.key==='Escape'){select(null)}}
 Promise.all(pics.map(a=>a.decode())).then(()=>{
  for(let s of ships){
  let a=pics[s.id],m=document.createElement('canvas');m.width=a.width;m.height=a.height

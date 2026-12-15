@@ -125,7 +125,7 @@ function enlarge(id){
  $('dialog p').textContent=captions[id]||''
  modal.showModal()
 }
-modal.onclick=()=>modal.close()
+modal.querySelector('button').onclick=()=>modal.close()
 modal.setAttribute('aria-label','圖片放大')
 function add(tag,cls,html,parent=content){
  const el=document.createElement(tag)
@@ -218,13 +218,14 @@ function detail(s,enter=false){
  if(s.bg==='pair')return drawComparison(enter)
  const rows=s.groups[group], [title,body,ids]=rows[page]
  const panel=sheet(title,s.bg==='pair'?'':body,s.bg==='pair'?null:ids,enter)
+ if(ids?.includes(32))panel.classList.add('taizu')
  const tabs=add('div','tabs','',panel)
  const timeline=s.bg==='ocean'&&!group
  rows.forEach(([label],i)=>{
   if(rows.length===1)return
   if(timeline)label=label.slice(0,3)
   if(s.bg==='court'&&group<3)label=[['海禁政策','海禁含義','朝貢貿易','冊封與賞賜','個人威望'],['宋元海貿','陸路受阻','海上商機'],['造船','隔艙','揭示結果','導航']][group][i]
-  if(s.bg==='fleet')label=['船隊規模','組成','寶船尺寸'][i]
+  if(s.bg==='conflict')label=['陳祖義','圍攻','反擊','處置','影響'][i]
   button(i===page?'selected':'',label,()=>choose(group,i),tabs).setAttribute('aria-pressed',i===page)
  })
  if(timeline){
@@ -488,7 +489,7 @@ async function go(to,animate=false){
 function leaveFleet(){
  if(current().bg!=='fleet')return false
  const doc=media.fleet.contentDocument
- if(!doc.querySelector('#overview').hidden){doc.querySelector('#overview button').click();return true}
+
  if(doc.querySelector('aside').inert)return false
  doc.querySelector('aside button').click()
  return true

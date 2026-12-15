@@ -8,8 +8,8 @@ const files = {
  voyage:'V03_朝堂至大海.mp4',
  ocean:'BG01_大明船隊_海面循環.mp4'
 }
-Object.assign(files,{chengzuSticker:'emperor-chengzu.png',renzongSticker:'emperor-renzong.png',xuanzongSticker:'emperor-xuanzong.png',chenZuyi:'chen-zuyi.webp'})
-const originals={map:'map/index.html?v=33',fleet:'fleet/index.html?v=33'}
+Object.assign(files,{chengzuSticker:'emperor-chengzu.png',renzongSticker:'emperor-renzong.png',xuanzongSticker:'emperor-xuanzong.png?portrait=467be39',chenZuyi:'chen-zuyi.webp'})
+const originals={map:'map/index.html?v=42',fleet:'fleet/index.html?v=42'}
 const scenes=['封面','步入皇宮','永樂朝堂','大海及航海地圖','大明船隊']
 files.hull='13.webp'
 files.compass='14.webp'
@@ -71,15 +71,13 @@ const sea=[
  ['西洋','當時的「西洋」是指南海、印度洋、波斯灣一帶。',[31]],
  ['航程範圍','船隊從劉家港南下東南亞，西經印度洋，分航波斯灣，最遠到達非洲東岸，走訪三十餘國。總航程七萬多里。',[43]]
 ]
-const fleetNotes=[
- ['船隊陣容','船隊最少60餘艘，最多200餘艘，每次二至三萬人。船隊約二百多艘，隨行軍民近三萬人，組織嚴密。',[51]],
- ['寶船與護航船隻','主艦寶船約四十至六十艘，另有戰船、運輸船、糧船等百多艘，配備精良。'],
- ['寶船有多大？','寶船作戰能力強，主要供明朝官員及外國使節乘坐。長約146米、寬約50米。']
-]
 const conflict=[
  ['平息糾紛','遇有不順從的，鄭和會以武力降服。他也曾協助各國掃除盜賊、平息內亂。'],
  ['掃平海盜，維護航道','鄭和第一次下西洋期間，在舊港擊敗海盜首領陳祖義，將他擒獲並押回中國，有助維護東南亞航道安全。',['chenZuyi']],
- ['錫蘭山國事件','錫蘭山國是南亞強國，經常欺負鄰國。鄭和船隊到訪時，國王亞烈苦奈兒發兵圍攻船隊。鄭和發起反擊，俘獲國王及其家屬，押回中國。明成祖其後釋放他們，另選賢者為新王。此事使各國認識明朝的軍力，以及明成祖寬待被俘國王的做法，明朝聲威因而遠播海外。',['z02']]
+ ["錫蘭山國事件｜圍攻", "錫蘭山國是南亞強國，經常欺負鄰國。鄭和船隊到訪時，國王亞烈苦奈兒派兵圍攻。", ["z02"]],
+ ["錫蘭山國事件｜反擊", "鄭和發起反擊，俘獲國王及其家屬，並將他們押回中國。", ["z02"]],
+ ["錫蘭山國事件｜處置", "明成祖釋放亞烈苦奈兒及其家屬，另選賢者為新王。", ["z02"]],
+ ["錫蘭山國事件｜影響", "事件為鄰國帶來和平。各國明白明朝並非為侵略而遠航，也佩服其軍力，明朝因而聲威遠播。", ["z02"]]
 ]
 const lesson=[
  {bg:'cover'},
@@ -87,7 +85,7 @@ const lesson=[
  {bg:'court',logo:4,groups:topics,spots:[[50,23,0,'明成祖',17,21],[71,38,1,'地圖',15,18],[50,41,2,'寶船模型',18,14]]},
  {bg:'ocean',film:'voyage',logo:3,groups:[sea.slice(1,4),sea.slice(4)]},
  ...Array.from({length:5},(_,level)=>({bg:'map',level})),
- {bg:'fleet',groups:[fleetNotes]},
+ {bg:'fleet'},
  {bg:'near',film:'fleetFormation',copy:['飛燕式陣形','中央為紅帆寶船，各類船隻分層護航，移動靈活，外圍另有小型船隊列。',[49,50]]},
  {bg:'edict',film:'formationBow',copy:['詔諭各國','鄭和每到一國，便向君主宣讀明帝詔諭，贈送禮物，邀請各國使節隨船隊訪華。']},
  {bg:'conflict',film:'dispute',groups:[conflict.slice(1)],copy:conflict[0]},
@@ -104,3 +102,6 @@ const summary=[
 
 Object.assign(pictures,{"z01":"https://upload.wikimedia.org/wikipedia/commons/7/78/ShenDuGiraffePainting.jpg","z02":"https://upload.wikimedia.org/wikipedia/commons/5/5e/Gall_Trilingual_Inscription.jpg","z03":"photos/z03.jpg","z04":"photos/z04.jpg","z05":"photos/z05.jpg","z06":"photos/z06.jpg","z07":"photos/z07.jpg","z08":"photos/z08.jpg"});
 Object.assign(captions,{"z01":"明代麒麟圖（全幅）","z02":"錫蘭山三語布施碑","z03":"鄭和航海圖：印度及非洲","z04":"鄭和航海圖：蘇門答臘及暹羅","z05":"馬六甲海峽衛星圖","z06":"霍爾木茲海峽衛星圖","z07":"加勒古城（現代實景）","z08":"馬林迪海岸（現代實景，非抵達史證）"});
+
+Object.assign(pictures,{76:'photos/z01.jpg',z01:'photos/z01.jpg',z02:'photos/z02.jpg'})
+pictures[32]='assets/taizu-sticker.png'
