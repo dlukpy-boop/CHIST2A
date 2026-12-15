@@ -118,6 +118,7 @@ function revealSheet(panel){
 const current=()=>lesson[index]
 const source=id=>pictures[id]||'assets/'+files[id]
 function enlarge(id){
+ if(typeof showPhoto==='function'&&(id===76||String(id)==='76'||String(id).startsWith('z')&&photoData.some(p=>p.key===id))){showPhoto(String(id)==='76'?'z01':id);return}
  const picture=$('dialog img')
  picture.src=source(id)
  picture.alt=captions[id]

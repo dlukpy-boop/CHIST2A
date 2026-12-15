@@ -47,6 +47,7 @@ function moduleView(map){
   frame.contentWindow.addEventListener('keydown',e=>{
    if(!d.body.classList.contains('edit')&&!d.body.classList.contains('detail')&&!e.key.startsWith(' '))keys(e)
   })
+  wallModulePhotos(frame,map)
   frame.contentWindow.focus()
  }
  layer.append(frame)
@@ -71,6 +72,7 @@ function show(n){
  const lines=(targets||[]).map(([a,b])=>'<path d="M'+(x+19)*10+' '+(y+19)*5.625+' L'+a*10+' '+b*5.625+'"/><circle cx="'+a*10+'" cy="'+b*5.625+'" r="34"/>').join('')
  layer.innerHTML=title(c)+(lines?'<svg viewBox="0 0 1000 562.5" stroke="#fff3ad" stroke-width="3" fill="none">'+lines+'</svg>':'')+
  '<article style="left:'+x+'%;top:'+y+'%"><small>'+period+'</small><h2>'+heading+'</h2>'+body+'</article>'
+ wallScenePhotos(n)
 }
 show(0)
 // Warm the next illustration without competing with the cover or WebGL model.
