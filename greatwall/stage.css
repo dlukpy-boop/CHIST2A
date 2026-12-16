@@ -25,3 +25,14 @@ circle{fill:#b6381b}
 @media(prefers-reduced-motion:reduce){.view{transition:none}}
 .cover #heading{top:40%;left:33.5%;width:73%}
 .cover nav{bottom:13%}
+.media-actions{margin-top:1cqw;display:flex;flex-wrap:wrap;gap:.6cqw}
+.media-actions button{font-size:1.35cqw;padding:.45cqw .95cqw;background:#9e351e}
+.media-actions button:hover,.media-actions button:focus-visible{background:#722616}
+#videoDialog{width:min(90vw,960px);max-height:92vh;padding:1.4cqw 1.6cqw;background:#fff3d8;color:#143e39;border:2px solid #9a7849;box-shadow:0 12px 50px #0008;text-align:center}
+#videoDialog::backdrop{background:#0a201fc2}
+#videoDialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+#videoDialog h3{margin:0;font-size:clamp(18px,2vw,28px);color:#a3361d}
+#videoDialog iframe{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;background:#000}
+#videoDialog footer{margin-top:10px;font-size:13px}
+#videoDialog footer a{color:#123d38}
+

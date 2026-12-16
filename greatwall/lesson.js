@@ -74,15 +74,56 @@ function move(d){
  if(index===17&&d>0){for(let f of [fort,board]){f.removeAttribute('src')}show(0);return}
  show(index+d)
 }
+function openVideoModal(embedUrl,watchUrl,title){
+ let dlg=$('#videoDialog')
+ if(!dlg){
+  dlg=document.createElement('dialog')
+  dlg.id='videoDialog'
+  dlg.innerHTML='<header><h3></h3><button type="button" id="closeVideo">關閉 ×</button></header><div class="frame-host"></div><footer><a target="_blank" rel="noopener">在 YouTube 開啟原片</a></footer>'
+  document.body.append(dlg)
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})
+  dlg.addEventListener('close',()=>{$('#videoDialog .frame-host').replaceChildren()})
+  $('#closeVideo').onclick=()=>dlg.close()
+ }
+ dlg.querySelector('h3').textContent=title
+ dlg.querySelector('footer a').href=watchUrl
+ const frame=document.createElement('iframe')
+ frame.title=title
+ frame.src=embedUrl
+ frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+ frame.referrerPolicy='strict-origin-when-cross-origin'
+ frame.allowFullscreen=true
+ dlg.querySelector('.frame-host').replaceChildren(frame)
+ if(!dlg.open)dlg.showModal()
+}
+function updateVideoButton(to){
+ const old=paper.querySelector('.media-actions')
+ if(old)old.remove()
+ if(to!==4)return
+ const wrap=document.createElement('div')
+ wrap.className='media-actions'
+ const btn=document.createElement('button')
+ btn.type='button'
+ btn.textContent='影片：土木堡之變（6:12）'
+ btn.onclick=()=>openVideoModal('https://www.youtube.com/embed/-OHPN72Hzkc?rel=0','https://youtu.be/-OHPN72Hzkc','土木堡之變')
+ wrap.append(btn)
+ paper.append(wrap)
+}
+const origShow=show
+show=function(to){
+ origShow(to)
+ if(index===to)updateVideoButton(to)
+}
 window.lessonMove=move
 window.expand=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})
 $('#prev').onclick=()=>move(-1)
 $('#go').onclick=()=>move(1)
 $('#screen').onclick=expand
 document.onkeydown=e=>{
- if(e.repeat)return
+ if(e.repeat||$('#videoDialog')?.open)return
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
  if(e.key.toLowerCase()==='f')expand()
 }
 show(0)
 for(const src of [...backdrops.filter(Boolean).slice(1),...[1,2,3,4].map(i=>'title'+i+'.png')]){const img=new Image();img.src='assets/'+src}
+
